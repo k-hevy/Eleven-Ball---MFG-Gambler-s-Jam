@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://367ye6ul6sqv"]
+
+[ext_resource type="Script" uid="uid://bq0hjkfgtfuf8" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="2_oo0fn"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1960305]
+script = ExtResource("1_ahhtf")
+
+[node name="CrankLabel" type="Label" parent="." unique_id=1805416102]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="HeartLabel" type="Label" parent="." unique_id=1844156861]
+offset_left = 576.0
+offset_top = 53.0
+offset_right = 735.0
+offset_bottom = 76.0
+
+[node name="TopRight" parent="HeartLabel" unique_id=259806868 instance=ExtResource("2_oo0fn")]
+position = Vector2(1223, 0)
+script = null
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1156148867]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -234.0
+offset_top = 17.0
+offset_right = 236.0
+offset_bottom = 44.0
+grow_horizontal = 2
+min_value = 1.0
+max_value = 11.0
+value = 1.0
+show_percentage = false

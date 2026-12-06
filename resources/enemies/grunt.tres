@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bh4lhywvktnwo"]
+
+[ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemy_data.gd" id="1_dx1bh"]
+
+[resource]
+script = ExtResource("1_dx1bh")
+color = Color(0.5920981, 0.00059441477, 0.6633274, 1)
+linear_damp = 0.8
+metadata/_custom_type_script = "uid://sxc4fltwtovq"

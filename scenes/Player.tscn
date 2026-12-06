@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://da3x3t4ytyc75"]
+
+[ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://bwdxqf3x4xmmu" path="res://scripts/player.gd" id="1_v6fml"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+friction = 0.0
+bounce = 0.8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="Player" type="RigidBody2D" unique_id=953388533 groups=["player"]]
+physics_material_override = SubResource("PhysicsMaterial_g4v7s")
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.8
+script = ExtResource("1_v6fml")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=919444447]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=116804766]
+position = Vector2(7.450581e-09, 5.9604645e-08)
+scale = Vector2(0.12304689, 0.13476563)
+texture = ExtResource("1_p0vlq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

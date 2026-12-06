@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bptb7y4o3b6q"]
+
+[ext_resource type="Script" uid="uid://c6s8qygkomrh6" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="2_4ra3w"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Enemy" type="RigidBody2D" unique_id=1468456205 groups=["enemy"]]
+physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+script = ExtResource("1_md0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108350126]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1394170232]
+position = Vector2(4.7683716e-07, -4.7683716e-07)
+rotation = 3.1415927
+scale = Vector2(0.20554617, 0.18749562)
+texture = ExtResource("2_4ra3w")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

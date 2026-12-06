@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dyn144wxrg2l5"]
+
+[ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemy_data.gd" id="1_3617l"]
+
+[resource]
+script = ExtResource("1_3617l")
+color = Color(0.68294114, 0.34140864, 0.58465886, 1)
+radius = 28.0
+stun_time = 2.0
+mass = 5.0
+walk_force = 150.0
+linear_damp = 0.8
+metadata/_custom_type_script = "uid://sxc4fltwtovq"

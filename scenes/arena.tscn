@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bvlvlcdc7f5yf"]
+
+[ext_resource type="Script" uid="uid://cakjoibn8p46b" path="res://scripts/arena.gd" id="1_7ft05"]
+[ext_resource type="PackedScene" uid="uid://da3x3t4ytyc75" path="res://scenes/Player.tscn" id="1_e05a3"]
+[ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="3_olpmc"]
+[ext_resource type="PackedScene" uid="uid://claa4c371uxx3" path="res://scenes/wave_spawner.tscn" id="4_xdvfk"]
+[ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/hud.tscn" id="5_7ft05"]
+[ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/upgrade_menu.tscn" id="6_4ag8t"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7gw"]
+size = Vector2(1301, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 745.25)
+
+[node name="Arena" type="Node2D" unique_id=631111559]
+script = ExtResource("1_7ft05")
+
+[node name="ArenaBounds" type="ReferenceRect" parent="." unique_id=623953069]
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 1269.0
+offset_bottom = 709.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1008281775]
+physics_material_override = SubResource("PhysicsMaterial_g4v7s")
+
+[node name="Top Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1445103837]
+position = Vector2(641, 0)
+shape = SubResource("RectangleShape2D_ug7gw")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1573763469]
+position = Vector2(0, 359.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=732636043]
+position = Vector2(1281, 357.375)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Bottom Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=933533152]
+position = Vector2(640.5, 720)
+shape = SubResource("RectangleShape2D_ug7gw")
+
+[node name="Pockets" type="Node2D" parent="." unique_id=645579139]
+position = Vector2(29, 30)
+
+[node name="TopLeft" parent="Pockets" unique_id=259806868 instance=ExtResource("3_olpmc")]
+
+[node name="TopRight" parent="Pockets" unique_id=386089411 instance=ExtResource("3_olpmc")]
+position = Vector2(1223, 0)
+
+[node name="BottomRight" parent="Pockets" unique_id=1135309330 instance=ExtResource("3_olpmc")]
+position = Vector2(1223, 661)
+
+[node name="BottomLeft" parent="Pockets" unique_id=131693871 instance=ExtResource("3_olpmc")]
+position = Vector2(1, 661)
+
+[node name="Player" parent="." unique_id=953388533 instance=ExtResource("1_e05a3")]
+position = Vector2(643, 386)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=143319639]
+
+[node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
+
+[node name="WaveSpawner" parent="." unique_id=1262236334 node_paths=PackedStringArray("upgrade_menu", "arena_bounds", "enemies_root") instance=ExtResource("4_xdvfk")]
+upgrade_menu = NodePath("../UpgradeMenu")
+arena_bounds = NodePath("../ArenaBounds")
+enemies_root = NodePath("../Enemies")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1872749728]
+
+[node name="UpgradeMenu" parent="." unique_id=6005457 instance=ExtResource("6_4ag8t")]
