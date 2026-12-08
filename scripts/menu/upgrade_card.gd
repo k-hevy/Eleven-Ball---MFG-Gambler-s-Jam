@@ -10,6 +10,7 @@ var upgrade: UpgradeData
 func _ready() -> void:
 	pressed.connect(func(): chosen.emit(upgrade))  
 
+
 func _setup(data : UpgradeData) -> void:
 	upgrade = data
 	title_label.text = data.title

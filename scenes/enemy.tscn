@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bptb7y4o3b6q"]
 
-[ext_resource type="Script" uid="uid://c6s8qygkomrh6" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://c6s8qygkomrh6" path="res://scripts/enemies/enemy.gd" id="1_md0e3"]
 [ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="2_4ra3w"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
@@ -9,6 +9,8 @@
 
 [node name="Enemy" type="RigidBody2D" unique_id=1468456205 groups=["enemy"]]
 physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("1_md0e3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108350126]

@@ -1,11 +1,13 @@
 class_name EnemyData
 extends Resource
 
-enum Special { NONE, SPLIT, EXPLODE }
+
+@export var behavior : EnemyBehavior
 
 @export var display_name := "Grunt"
 @export var color := Color.WHITE
 @export var radius := 16.0
+@export var points := 100
 
 @export_group("behavior")
 @export var stun_time = 1.0
@@ -18,8 +20,3 @@ enum Special { NONE, SPLIT, EXPLODE }
 
 @export_group("Crank")
 @export var crank_per_hit := 0.5
-
-@export_group("Special")
-@export var special := Special.NONE
-@export var split_speed := 500.0         # SPLIT: min speed to split
-@export var split_scene: EnemyData       # SPLIT: what it splits into

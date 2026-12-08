@@ -8,6 +8,7 @@ friction = 0.0
 bounce = 0.8
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 17.029387
 
 [node name="Player" type="RigidBody2D" unique_id=953388533 groups=["player"]]
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
@@ -21,8 +22,8 @@ script = ExtResource("1_v6fml")
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=116804766]
-position = Vector2(7.450581e-09, 5.9604645e-08)
-scale = Vector2(0.12304689, 0.13476563)
+position = Vector2(2.9802322e-08, 1.1920929e-07)
+scale = Vector2(0.22998047, 0.24072267)
 texture = ExtResource("1_p0vlq")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

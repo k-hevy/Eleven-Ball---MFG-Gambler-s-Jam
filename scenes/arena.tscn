@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://cakjoibn8p46b" path="res://scripts/arena.gd" id="1_7ft05"]
 [ext_resource type="PackedScene" uid="uid://da3x3t4ytyc75" path="res://scenes/Player.tscn" id="1_e05a3"]
 [ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="3_olpmc"]
+[ext_resource type="Script" uid="uid://cj60ofopq63dc" path="res://scripts/autoload/camera_shake.gd" id="4_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://claa4c371uxx3" path="res://scenes/wave_spawner.tscn" id="4_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/hud.tscn" id="5_7ft05"]
 [ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/upgrade_menu.tscn" id="6_4ag8t"]
+[ext_resource type="PackedScene" uid="uid://j1mebd21dgbt" path="res://scenes/bumper.tscn" id="8_oexds"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 
@@ -60,9 +62,36 @@ position = Vector2(1, 661)
 [node name="Player" parent="." unique_id=953388533 instance=ExtResource("1_e05a3")]
 position = Vector2(643, 386)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=143319639]
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=561454917]
+zoom = Vector2(1.4, 1.4)
+script = ExtResource("4_dpxgc")
 
-[node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
+[node name="Bumpers" type="Node2D" parent="." unique_id=1871120512]
+position = Vector2(643, 386)
+
+[node name="Bumper8" parent="Bumpers" unique_id=347915941 instance=ExtResource("8_oexds")]
+position = Vector2(2, 215)
+
+[node name="Bumper3" parent="Bumpers" unique_id=1416654306 instance=ExtResource("8_oexds")]
+position = Vector2(428, 145)
+
+[node name="Bumper7" parent="Bumpers" unique_id=137624950 instance=ExtResource("8_oexds")]
+position = Vector2(4, -217)
+
+[node name="Bumper" parent="Bumpers" unique_id=1367248155 instance=ExtResource("8_oexds")]
+position = Vector2(-437, -246)
+
+[node name="Bumper2" parent="Bumpers" unique_id=1672491324 instance=ExtResource("8_oexds")]
+position = Vector2(426, -253)
+
+[node name="Bumper4" parent="Bumpers" unique_id=790927988 instance=ExtResource("8_oexds")]
+position = Vector2(-426, 148)
+
+[node name="Bumper5" parent="Bumpers" unique_id=533753408 instance=ExtResource("8_oexds")]
+position = Vector2(-203, -44)
+
+[node name="Bumper6" parent="Bumpers" unique_id=1560736221 instance=ExtResource("8_oexds")]
+position = Vector2(197, -30)
 
 [node name="WaveSpawner" parent="." unique_id=1262236334 node_paths=PackedStringArray("upgrade_menu", "arena_bounds", "enemies_root") instance=ExtResource("4_xdvfk")]
 upgrade_menu = NodePath("../UpgradeMenu")
@@ -70,5 +99,7 @@ arena_bounds = NodePath("../ArenaBounds")
 enemies_root = NodePath("../Enemies")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1872749728]
+
+[node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
 
 [node name="UpgradeMenu" parent="." unique_id=6005457 instance=ExtResource("6_4ag8t")]

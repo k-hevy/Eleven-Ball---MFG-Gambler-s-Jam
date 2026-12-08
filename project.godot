@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Crank="*uid://g1xh6y7ehs72"
+Eventbus="*uid://bnic4x3ibslmv"
+Score="*uid://cx07qvsn5wiev"
 
 [display]
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dpcxxmmmoxd4x"]
+
+[ext_resource type="Script" uid="uid://du0lod5pgnqtm" path="res://scripts/enemies/charger_behavior.gd" id="1_iabtb"]
+[ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_iabtb"]
+
+[sub_resource type="Resource" id="Resource_iabtb"]
+script = ExtResource("1_iabtb")
+metadata/_custom_type_script = "uid://du0lod5pgnqtm"
+
+[resource]
+script = ExtResource("2_iabtb")
+behavior = SubResource("Resource_iabtb")
+display_name = "Charger"
+color = Color(0.8462887, 0.39187697, 0.30608308, 1)
+stun_time = 0.8
+max_walk_speed = 100.0
+mass = 0.8
+walk_force = 300.0
+linear_damp = 1.0
+metadata/_custom_type_script = "uid://sxc4fltwtovq"

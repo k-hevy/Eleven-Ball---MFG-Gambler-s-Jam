@@ -7,8 +7,7 @@ signal wave_cleared(number : int)
 @export var arena_bounds: ReferenceRect
 @export var enemies_root : Node2D
 @export var enemy_scene : PackedScene
-@export var grunt : EnemyData
-@export var heavy : EnemyData
+@export var entries : Array[WaveEntry]
 @export var min_spawning_distance := 250.0
 @export var max_enemies := 25
 @export var spawn_interval := 0.15
@@ -50,11 +49,9 @@ func _start_next_wave() -> void:
 
 func _build_wave(n : int) -> Array[EnemyData]:
 	var list :  Array[EnemyData] = []
-	for i in 1 + n * 1:
-		list.append(grunt)
-	if n >= 3:
-		for i in n-2:
-			list.append(heavy)
+	for entry in entries:
+		for i in entry.count_for(n):
+			list.append(entry.enemy)
 	list.shuffle()
 	return list
 

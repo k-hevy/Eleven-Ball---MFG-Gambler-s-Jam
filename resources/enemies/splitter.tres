@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ybepa1jau0al"]
+
+[ext_resource type="Script" uid="uid://bhc78apxyqxy1" path="res://scripts/enemies/splitter_behavior.gd" id="1_a3cts"]
+[ext_resource type="Resource" uid="uid://cd8dw5sfq5eof" path="res://resources/enemies/mini_splitter.tres" id="1_h7yqw"]
+[ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="1_j4bci"]
+
+[sub_resource type="Resource" id="Resource_cj31g"]
+script = ExtResource("1_a3cts")
+mini = ExtResource("1_h7yqw")
+metadata/_custom_type_script = "uid://bhc78apxyqxy1"
+
+[resource]
+script = ExtResource("1_j4bci")
+behavior = SubResource("Resource_cj31g")
+color = Color(0.108035676, 0.71764135, 0.42507666, 1)
+radius = 22.0
+max_walk_speed = 110.0
+mass = 0.9
+walk_force = 350.0
+linear_damp = 1.0
+metadata/_custom_type_script = "uid://sxc4fltwtovq"

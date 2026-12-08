@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bn8havqckgmj6"]
 
-[ext_resource type="Script" uid="uid://bc8mhjd335qs1" path="res://scripts/upgrade_menu.gd" id="1_e3qxy"]
-[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/upgrade_data.gd" id="2_chbti"]
+[ext_resource type="Script" uid="uid://bc8mhjd335qs1" path="res://scripts/menu/upgrade_menu.gd" id="1_e3qxy"]
+[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="2_chbti"]
 [ext_resource type="PackedScene" uid="uid://cr174gk05xs8x" path="res://scenes/upgrade_card.tscn" id="2_ksfom"]
 [ext_resource type="Resource" uid="uid://buyqrpo5640qh" path="res://resources/upgrades/extra_hearts.tres" id="3_ethjp"]
 [ext_resource type="Resource" uid="uid://crnw81qtm8g8v" path="res://resources/upgrades/fast_recharge.tres" id="4_0isde"]

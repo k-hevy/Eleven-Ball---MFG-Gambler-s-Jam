@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://367ye6ul6sqv"]
 
-[ext_resource type="Script" uid="uid://bq0hjkfgtfuf8" path="res://scripts/hud.gd" id="1_ahhtf"]
-[ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="2_oo0fn"]
+[ext_resource type="Script" uid="uid://bq0hjkfgtfuf8" path="res://scripts/menu/hud.gd" id="1_ahhtf"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1960305]
 script = ExtResource("1_ahhtf")
@@ -14,16 +13,25 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 23.0
 grow_horizontal = 2
+text = "CRANK"
 
 [node name="HeartLabel" type="Label" parent="." unique_id=1844156861]
 offset_left = 576.0
 offset_top = 53.0
 offset_right = 735.0
 offset_bottom = 76.0
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="TopRight" parent="HeartLabel" unique_id=259806868 instance=ExtResource("2_oo0fn")]
-position = Vector2(1223, 0)
-script = null
+[node name="ScoreLabel" type="Label" parent="." unique_id=110637265]
+offset_left = 576.0
+offset_top = 79.0
+offset_right = 735.0
+offset_bottom = 102.0
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1156148867]
 anchors_preset = 5

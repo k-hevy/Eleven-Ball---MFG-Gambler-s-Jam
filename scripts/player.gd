@@ -7,6 +7,7 @@ signal died
 # state
 enum State { IDLE, CHARGING, DASHING } 
 var _state = State.IDLE
+var _last_speed := 1.0
 
 # variables
 @export_group("Movement")
@@ -39,12 +40,15 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var speed_now := linear_velocity.length()
 	invul_timer = max(0.0, invul_timer - delta)
 	
 	for body in get_colliding_bodies():
-		if body.is_in_group("enemy") and not body.is_launched():
-			take_damage()
-			_knockback_from(body)
+		if body.is_in_group("enemy") and body.can_hurt() and not is_invulnerable(): 
+			var strength := clampf((body.linear_velocity - linear_velocity).length() / 900.0, 0.25, 1.0) 
+			_lose_heart()
+			_knockback_from(body, strength)
+			Eventbus.player_hurt.emit(global_position, strength)
 			break
 	
 	_cooldown = max(0.0, _cooldown - delta) # cooldown for dash
@@ -55,6 +59,8 @@ func _physics_process(delta: float) -> void:
 			_process_charging(delta)
 		State.DASHING:
 			_process_dashing(delta)
+			
+	_last_speed = speed_now
 
 
 func _process_moving(_delta: float)-> void:
@@ -87,12 +93,13 @@ func _enter_charging() -> void:
 func _enter_dashing() -> void:
 	_state = State.DASHING
 	_dash_timer = _dash_duration
-	_cooldown = _dash_cooldown
+	_cooldown = 0.0 if Crank.overdrive else _dash_cooldown
 	_hit_this_dash = false
 	var direction := (get_global_mouse_position() - global_position).normalized()
 	var power := lerpf(_min_power, _max_power, _charge)
 	power *= lerpf(1.0, 1.5, Crank.normalized())  # stronger dash at high crank
 	power *= _power_mulitplier
+	if Crank.overdrive: power *= 1.4
 	linear_velocity = direction * power
 
 
@@ -106,6 +113,7 @@ func _on_body_entered(body: Node) -> void:
 	if _state == State.DASHING and body.is_in_group("enemy") and body.can_hurt():
 		_hit_this_dash = true
 		Crank.add(1)
+		Eventbus.enemy_hit.emit(body.global_position, clampf(_last_speed / _max_power, 0.0, 1.0))
 
 
 # HEALTH AND DAMAGE
@@ -113,20 +121,13 @@ func is_invulnerable() -> bool:
 	return _state == State.DASHING or  invul_timer > 0.0
 
 
-func _knockback_from(source: Node2D) -> void:
-	if invul_timer <= 0.0:
-		return
+func _knockback_from(source: Node2D, strength : float = 0.5) -> void:
 	var away := (global_position - source.global_position).normalized()
-	linear_velocity = away * 500
-
-
-func take_damage() -> void:
-	if is_invulnerable():
-		return
-	_lose_heart()
+	linear_velocity = away * (350.0 + 750.0 * strength)
 
 
 func fall() -> void:
+	Eventbus.player_fell.emit(global_position)
 	_lose_heart() 
 	respawn()
 
@@ -157,7 +158,7 @@ func apply_upgrade(u: UpgradeData) -> void:
 			hearts += int(u.amount)
 			health_changed.emit(hearts)
 		UpgradeData.Stat.MOVE_FORCE:
-			_move_force *= int(u.amount)
+			_move_force *= u.amount
 		UpgradeData.Stat.DASH_COOLDOWN:
 			_dash_cooldown *= 1.0 - u.amount
 		UpgradeData.Stat.KNOCKBACK:

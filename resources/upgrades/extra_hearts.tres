@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://buyqrpo5640qh"]
 
-[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/upgrade_data.gd" id="1_0lqa2"]
+[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_0lqa2"]
 
 [resource]
 script = ExtResource("1_0lqa2")
-title = "Heavy Hitter"
-description = "Stronger knockback
+title = "Extra Hearts"
+description = "An additional heart starting each round
 "
-stat = 3
-amount = 0.2
+amount = 1.0
 metadata/_custom_type_script = "uid://c81jiufbngtha"

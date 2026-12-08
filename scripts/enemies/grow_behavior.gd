@@ -1,0 +1,34 @@
+class_name GrowBehavior
+extends EnemyBehavior
+
+@export_file("*.tres") var adult_path := ""   # a path, not a direct reference (see note below)
+@export var grow_time := 9.0
+@export var warn_time := 2.0                  # last seconds: pulse + swell
+@export var max_generation := 3             # minis of generation >= this never grow
+
+var _age := 0.0
+
+func tick(e: Enemy, delta: float) -> void:
+	if not e.is_stunned():
+		e.chase()
+	if adult_path == "" or e.generation >= max_generation:
+		return
+
+	_age += delta
+	var left := grow_time - _age
+	if left <= warn_time:
+		var p := 1.0 - left / warn_time
+		var base := e.data.radius * 2.0 / 128.0
+		e.sprite.scale = Vector2.ONE * base * (1.0 + 0.35 * p)
+		var adult: EnemyData = load(adult_path)
+		var pulse := sin(Time.get_ticks_msec() * (0.01 + 0.03 * p)) > 0.0
+		e.sprite.modulate = adult.color if pulse else e.data.color
+	if left <= 0.0:
+		_grow(e)
+
+
+func _grow(e: Enemy) -> void:
+	e.morph(load(adult_path))
+	var target := e.sprite.scale
+	e.sprite.scale = target * 1.4                 # little pop
+	e.create_tween().tween_property(e.sprite, "scale", target, 0.2)
