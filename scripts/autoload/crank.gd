@@ -12,6 +12,7 @@ var overdrive_time := 7.0     # time for overdrive
 var overdrive_resume := 7.0   # dial value after Overdrive ends
 var value := MIN_VALUE
 var overdrive := false
+var permanent := false
 
 var _timer := 0.0 # actual window between combos
 var _od_left := 0.0
@@ -19,6 +20,8 @@ var _od_left := 0.0
 
 func _process(delta: float) -> void:
 	if overdrive:
+		if permanent:
+			return
 		_od_left -= delta
 		if _od_left <= 0.0:
 			overdrive = false
@@ -54,8 +57,21 @@ func drop(amount: float = 2.0) -> void:
 		_set_value(value - amount)
 
 
+func lock_overdrive() -> void:
+	permanent = true
+	_set_value(MAX_VALUE)
+	if not overdrive:
+		overdrive = true
+		overdrive_started.emit()
+	_od_left = 1e9
+
+
 func reset() -> void:
+	var was := overdrive
+	permanent = false
 	overdrive = false
+	if was:
+		overdrive_ended.emit()
 	_set_value(MIN_VALUE)
 
 

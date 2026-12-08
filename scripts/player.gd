@@ -9,6 +9,7 @@ enum State { IDLE, CHARGING, DASHING }
 var _state = State.IDLE
 var _last_speed := 1.0
 
+
 # variables
 @export_group("Movement")
 @export var _move_force := 1200.0 # move speed
@@ -35,8 +36,10 @@ var _hit_this_dash := false # did this dash hit an enemy?
 var _power_mulitplier := 1.0
 
 func _ready() -> void:
+	Eventbus.wave_started.connect(wave_start)
 	hearts = max_hearts
 	respawn_point = global_position
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -116,7 +119,7 @@ func _on_body_entered(body: Node) -> void:
 		Eventbus.enemy_hit.emit(body.global_position, clampf(_last_speed / _max_power, 0.0, 1.0))
 
 
-# HEALTH AND DAMAGE
+
 func is_invulnerable() -> bool:
 	return _state == State.DASHING or  invul_timer > 0.0
 
@@ -140,14 +143,22 @@ func _lose_heart() -> void:
 	invul_timer = respawn_invuln
 	if hearts <= 0:
 		died.emit()
-		Crank.reset()
-		get_tree().reload_current_scene.call_deferred()
+		Run._end_run(false)
 
 
 func respawn() -> void:
 	_state = State.IDLE
 	linear_velocity = Vector2.ZERO
 	set_deferred("global_position", respawn_point)
+	health_changed.emit(hearts)
+
+
+func wave_start() -> void:
+	_state = State.IDLE
+	linear_velocity = Vector2.ZERO
+	set_deferred("global_position", respawn_point)
+	hearts = max_hearts
+	health_changed.emit(hearts)
 
 
 # UPGRADES

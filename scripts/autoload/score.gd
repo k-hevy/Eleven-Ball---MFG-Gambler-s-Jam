@@ -10,3 +10,7 @@ func _ready() -> void:
 func add(base : int) -> void:
 	total += int(base * Crank.score_multiplier())
 	changed.emit(total)
+
+func reset() -> void:
+	total = 0
+	changed.emit(total)

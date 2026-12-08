@@ -47,7 +47,7 @@ base_count = 2
 per_wave = 0.8
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
-[node name="WaveSpawner" type="Node2D" unique_id=1262236334]
+[node name="WaveSpawner" type="Node2D" unique_id=164940172]
 script = ExtResource("1_ab10t")
 enemy_scene = ExtResource("2_a3crk")
 entries = Array[ExtResource("3_m5u0p")]([SubResource("Resource_w1tnr"), SubResource("Resource_vtds5"), SubResource("Resource_u3je4"), SubResource("Resource_cbxp0"), SubResource("Resource_h7yqw")])

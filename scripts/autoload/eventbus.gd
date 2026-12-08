@@ -13,3 +13,9 @@ signal bumper_hit(position: Vector2)
 signal player_hurt(position : Vector2, strength : float)
 @warning_ignore("unused_signal")
 signal explosion(position: Vector2, radius: float)
+
+
+@warning_ignore("unused_signal")
+signal wave_started(number : int)
+@warning_ignore("unused_signal")
+signal wave_cleared(number : int)

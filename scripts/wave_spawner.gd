@@ -1,7 +1,9 @@
 extends Node2D
 
-signal wave_started(number : int)
-signal wave_cleared(number : int)
+@export_group("Wave 11 Tease")
+@export var tease_lines : PackedStringArray = ["VICTORY!", "...WAIT...", "Somethings wrong?", "...", "THE DIAL GOES TO ELEVEN"]
+@export var tease_colors : Array[Color] = [Color("ffd34d"), Color("ff3b3b"), Color("ffd34d"), Color("ffd34d"), Color("ff3b3b")]
+@export var tease_hold_times : PackedFloat32Array = [2.6, 1.8, 2.5, 1.0, 5.0]
 
 @export var upgrade_menu : CanvasLayer
 @export var arena_bounds: ReferenceRect
@@ -9,10 +11,13 @@ signal wave_cleared(number : int)
 @export var enemy_scene : PackedScene
 @export var entries : Array[WaveEntry]
 @export var min_spawning_distance := 250.0
-@export var max_enemies := 25
 @export var spawn_interval := 0.15
 @export var between_waves := 1.5
 
+@export var max_enemies := 40
+
+@export var final_wave := 2
+@export var final_max_enemies := 40
 
 var wave := 0
 var spawning := false
@@ -28,29 +33,37 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if wave > 0 and not spawning and not waiting_for_pick and get_tree().get_nodes_in_group("enemy").is_empty():
 		waiting_for_pick = true
-		wave_cleared.emit(wave)
-		upgrade_menu.open()
+		Eventbus.wave_cleared.emit(wave)
+		if wave >= final_wave:
+			Run._end_run(true)
+		elif wave == final_wave -1:
+			_fake_victory()
+		else:
+			upgrade_menu.open()
 
 
 func _start_next_wave() -> void:
 	waiting_for_pick = false
 	spawning = true
 	wave += 1
-	wave_started.emit(wave)
-	
+	Run.wave = wave
+	Eventbus.wave_started.emit(wave)
+	var cap := final_max_enemies if wave >= final_wave else max_enemies
 	for data in _build_wave(wave):
-		while get_tree().get_nodes_in_group("enemy").size() >= max_enemies:
+		while get_tree().get_nodes_in_group("enemy").size() >= cap:
 			await get_tree().create_timer(0.3).timeout
 		_spawn(data)
 		await get_tree().create_timer(spawn_interval).timeout
-	
 	spawning = false
 
 
 func _build_wave(n : int) -> Array[EnemyData]:
-	var list :  Array[EnemyData] = []
+	var list : Array[EnemyData] = []
 	for entry in entries:
-		for i in entry.count_for(n):
+		var count := entry.count_for(n)
+		if n >= final_wave:  # wave 11: everything spawns
+			count = maxi(count, maxi(entry.base_count, 3))
+		for i in count:
 			list.append(entry.enemy)
 	list.shuffle()
 	return list
@@ -74,3 +87,12 @@ func _random_spawn_point() -> Vector2:
 		if player == null or p.distance_to(player.global_position) >= min_spawning_distance:
 			return p
 	return rect.get_center()
+
+
+func _fake_victory() -> void:
+	for i in tease_lines.size():
+		Run.banner(tease_lines[i], tease_hold_times[i], tease_colors[i])
+		if i == tease_lines.size() - 1:
+			Crank.lock_overdrive()
+		await get_tree().create_timer(tease_hold_times[i]).timeout
+	_start_next_wave()

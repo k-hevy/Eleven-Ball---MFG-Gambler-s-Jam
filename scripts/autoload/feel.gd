@@ -5,7 +5,7 @@ var _stopping := false
 
 func _ready() -> void:
 	Eventbus.enemy_hit.connect(func(_p, strength): hit_stop(0.04 + 0.06 * strength))
-	Eventbus.player_hurt.connect(func(_p, s): hit_stop(0.08 + 0.14 * s))
+	Eventbus.player_hurt.connect(func(_p, s): hit_stop(0.08 + 0.3 * s))
 	Eventbus.explosion.connect(func(_p, _r): hit_stop(0.1))
 
 
