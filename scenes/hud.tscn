@@ -46,3 +46,24 @@ min_value = 1.0
 max_value = 11.0
 value = 1.0
 show_percentage = false
+
+[node name="HintLabel" type="Label" parent="." unique_id=104076036]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -638.0
+offset_top = -75.0
+offset_right = 641.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press [p] to pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1428077865]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

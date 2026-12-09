@@ -1,0 +1,180 @@
+class_name Player
+extends RigidBody2D
+
+enum State { IDLE, CHARGING, DASHING }
+
+@onready var health : HealthComponent = $Health
+@onready var stats : StatModifiers = $Stats
+
+@export_group("Movement")
+@export var move_force := 1200.0
+@export var charge_move_multiplier := 0.4
+
+@export_group("Dash")
+@export var min_power := 600.0
+@export var max_power := 1800.0
+@export var charge_time := 0.6        # seconds to reach full charge
+@export var dash_duration := 0.25
+@export var dash_cooldown := 1.2
+
+@export_group("Falling")
+@export var fall_sink_time := 0.55
+@export var fall_pop_time := 0.35
+
+var respawn_point := Vector2.ZERO
+var power_multiplier := 1.0
+
+var _state := State.IDLE
+var _last_speed := 1.0
+var _charge := 0.0
+var _cooldown := 0.0
+var _dash_timer := 0.0
+var _hit_this_dash := false
+var _falling := false
+
+
+func _ready() -> void:
+	respawn_point = global_position
+	health.damaged.connect(func(): Crank.drop())
+	health.died.connect(func(): RunState.end_run(false))
+	Events.wave_started.connect(_on_wave_started)
+	var listener := AudioListener2D.new()
+	add_child(listener)
+	listener.make_current()
+
+
+func _physics_process(delta: float) -> void:
+	var speed_now := linear_velocity.length()
+
+	for body in get_colliding_bodies():
+		if body.is_in_group("enemy") and body.can_hurt() and not is_invulnerable():
+			var strength := clampf((body.linear_velocity - linear_velocity).length() / 900.0, 0.25, 1.0)
+			health.damage()
+			_knockback_from(body, strength)
+			Events.player_hurt.emit(global_position, strength)
+			break
+
+	var was_cooling := _cooldown > 0.0
+	_cooldown = maxf(0.0, _cooldown - delta)
+	if was_cooling and _cooldown <= 0.0:
+		Audio.play("dash_ready", 1.0, -8.0)
+
+	match _state:
+		State.IDLE:
+			_process_moving()
+		State.CHARGING:
+			_process_charging(delta)
+		State.DASHING:
+			_process_dashing(delta)
+
+	_last_speed = speed_now
+
+
+func is_invulnerable() -> bool:
+	return _state == State.DASHING or health.is_invulnerable()
+
+
+func _move_input() -> Vector2:
+	return Input.get_vector("move_left", "move_right", "move_top", "move_down")
+
+
+func _process_moving() -> void:
+	apply_central_force(move_force * _move_input())
+	if Input.is_action_just_pressed("dash") and _cooldown <= 0.0:
+		_enter_charging()
+
+
+func _process_charging(delta: float) -> void:
+	apply_central_force(move_force * _move_input() * charge_move_multiplier)
+	_charge = minf(_charge + delta / charge_time, 1.0)
+	if Input.is_action_just_released("dash"):
+		_enter_dashing()
+
+
+func _process_dashing(delta: float) -> void:
+	_dash_timer -= delta
+	if _dash_timer <= 0.0:
+		_exit_dashing()
+
+
+func _enter_charging() -> void:
+	_state = State.CHARGING
+	_charge = 0.0
+
+
+func _enter_dashing() -> void:
+	_state = State.DASHING
+	_dash_timer = dash_duration
+	_cooldown = 0.0 if Crank.overdrive else dash_cooldown
+	_hit_this_dash = false
+	var direction := (get_global_mouse_position() - global_position).normalized()
+	var power := lerpf(min_power, max_power, _charge)
+	power *= lerpf(1.0, 1.5, Crank.normalized())   # stronger dash at high crank
+	power *= power_multiplier
+	if Crank.overdrive:
+		power *= 1.4
+	linear_velocity = direction * power
+	Audio.play("dash", lerpf(0.85, 1.3, _charge), 0.0, global_position)
+
+
+func _exit_dashing() -> void:
+	_state = State.IDLE
+	if not _hit_this_dash:
+		Crank.drop()
+
+
+func _on_body_entered(body: Node) -> void:
+	if body.is_in_group("wall"):
+		var s := clampf(linear_velocity.length() / 1800.0, 0.0, 1.0)
+		if s > 0.12:
+			Events.wall_hit.emit(global_position, s)
+	if _state == State.DASHING and body.is_in_group("enemy") and body.can_hurt():
+		_hit_this_dash = true
+		Crank.add(1)
+		Events.enemy_hit.emit(body.global_position, clampf(_last_speed / max_power, 0.0, 1.0))
+
+
+func _knockback_from(source: Node2D, strength := 0.5) -> void:
+	var away := (global_position - source.global_position).normalized()
+	linear_velocity = away * (350.0 + 750.0 * strength)
+
+
+func fall(hole := Vector2.INF) -> void:
+	if _falling or RunState.ended:
+		return
+	_falling = true
+	Audio.set_loop("charge", false)
+	Audio.set_loop("roll", false)
+	Events.player_fell.emit(global_position)
+	get_tree().paused = true
+	await FallAnim.sink_paused(self, hole, fall_sink_time)
+	health.damage()          # may end the run, which shows the summary
+	if RunState.ended:
+		return
+	_respawn()
+	await FallAnim.pop_in_paused(self, fall_pop_time)
+	_falling = false
+	get_tree().paused = false
+
+
+func _respawn() -> void:
+	_state = State.IDLE
+	linear_velocity = Vector2.ZERO
+	set_deferred("global_position", respawn_point)
+	Audio.play("respawn", 1.0, 0.0, respawn_point)
+
+
+func _on_wave_started(_number: int) -> void:
+	_respawn()
+	health.heal_full()
+
+func charge_ratio() -> float:
+	return _charge if _state == State.CHARGING else 0.0
+
+
+func is_charging() -> bool:
+	return _state == State.CHARGING
+
+
+func is_dashing() -> bool:
+	return _state == State.DASHING

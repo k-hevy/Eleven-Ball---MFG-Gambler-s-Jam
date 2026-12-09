@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_7qnjy")
 title = "Heavy Hitter"
-description = "Hist enemies farther
-"
+description = "Dashes launch 15% harder"
 stat = 3
-amount = 0.2
+amount = 0.15
+max_stacks = 5
 metadata/_custom_type_script = "uid://c81jiufbngtha"

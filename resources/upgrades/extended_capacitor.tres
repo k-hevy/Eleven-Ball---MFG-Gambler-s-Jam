@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cfetaf7ur8dan"]
+
+[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_lj6gk"]
+
+[resource]
+script = ExtResource("1_lj6gk")
+title = "Extended Capacitor"
+description = "Dial waits 1s longer before dropping"
+stat = 4
+amount = 1.0
+max_stacks = 3
+metadata/_custom_type_script = "uid://c81jiufbngtha"

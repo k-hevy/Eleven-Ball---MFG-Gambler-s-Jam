@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6s8qygkomrh6" path="res://scripts/enemies/enemy.gd" id="1_md0e3"]
 [ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://bn3ek3nbd3w2n" path="res://scripts/components/squash_stretch.gd" id="3_4ra3w"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
 
@@ -21,5 +22,9 @@ position = Vector2(4.7683716e-07, -4.7683716e-07)
 rotation = 3.1415927
 scale = Vector2(0.20554617, 0.18749562)
 texture = ExtResource("2_4ra3w")
+
+[node name="SquashStretch" type="Node" parent="." unique_id=1004460494]
+script = ExtResource("3_4ra3w")
+metadata/_custom_type_script = "uid://bn3ek3nbd3w2n"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

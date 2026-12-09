@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CrankConfig" format=3 uid="uid://da4r4a8awbbyw"]
+
+[ext_resource type="Script" uid="uid://brbpc621xigge" path="res://scripts/crank_config.gd" id="1_jyphs"]
+
+[resource]
+script = ExtResource("1_jyphs")
+metadata/_custom_type_script = "uid://brbpc621xigge"

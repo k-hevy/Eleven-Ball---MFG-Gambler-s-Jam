@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_yo08l")
 title = "Quick Feet"
-description = "Faster movement
-"
+description = "Move 30% faster"
 stat = 1
 amount = 1.3
+max_stacks = 3
 metadata/_custom_type_script = "uid://c81jiufbngtha"

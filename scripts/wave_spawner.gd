@@ -5,12 +5,14 @@ extends Node2D
 @export var tease_colors : Array[Color] = [Color("ffd34d"), Color("ff3b3b"), Color("ffd34d"), Color("ffd34d"), Color("ff3b3b")]
 @export var tease_hold_times : PackedFloat32Array = [2.6, 1.8, 2.5, 1.0, 5.0]
 
+@export var min_spawning_distance := 300.0
+@export var bumper_clearance := 48.0
+
 @export var upgrade_menu : CanvasLayer
 @export var arena_bounds: ReferenceRect
 @export var enemies_root : Node2D
 @export var enemy_scene : PackedScene
 @export var entries : Array[WaveEntry]
-@export var min_spawning_distance := 250.0
 @export var spawn_interval := 0.15
 @export var between_waves := 1.5
 
@@ -33,9 +35,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if wave > 0 and not spawning and not waiting_for_pick and get_tree().get_nodes_in_group("enemy").is_empty():
 		waiting_for_pick = true
-		Eventbus.wave_cleared.emit(wave)
+		Events.wave_cleared.emit(wave)
 		if wave >= final_wave:
-			Run._end_run(true)
+			RunState.end_run(true)
 		elif wave == final_wave -1:
 			_fake_victory()
 		else:
@@ -46,8 +48,8 @@ func _start_next_wave() -> void:
 	waiting_for_pick = false
 	spawning = true
 	wave += 1
-	Run.wave = wave
-	Eventbus.wave_started.emit(wave)
+	RunState.wave = wave
+	Events.wave_started.emit(wave)
 	var cap := final_max_enemies if wave >= final_wave else max_enemies
 	for data in _build_wave(wave):
 		while get_tree().get_nodes_in_group("enemy").size() >= cap:
@@ -74,24 +76,39 @@ func _spawn(data : EnemyData) -> void:
 	enemy.data = data
 	enemy.global_position = _random_spawn_point()
 	enemies_root.add_child(enemy)
+	Audio.play("spawn", randf_range(0.9, 1.2), -10.0, enemy.global_position)
 
 
 func _random_spawn_point() -> Vector2:
 	var player := get_tree().get_first_node_in_group("player") as Player
 	var rect := arena_bounds.get_global_rect()
+	var bumpers := get_tree().get_nodes_in_group("bumpers")
 	for i in 20:
 		var p  := Vector2(
 			randf_range(rect.position.x, rect.end.x),
 			randf_range(rect.position.y, rect.end.y)
 		)
-		if player == null or p.distance_to(player.global_position) >= min_spawning_distance:
-			return p
+		if player != null and p.distance_to(player.global_position) < min_spawning_distance:
+			continue
+		if not _is_clear_of_bumpers(p, bumpers):
+			continue
+			
+		return p
 	return rect.get_center()
+
+
+func _is_clear_of_bumpers(p: Vector2, bumpers: Array[Node]) -> bool:
+	for bumper in bumpers:
+		var node := bumper as Node2D
+		if node != null and p.distance_to(node.global_position) < bumper_clearance:
+			return false
+	return true
 
 
 func _fake_victory() -> void:
 	for i in tease_lines.size():
-		Run.banner(tease_lines[i], tease_hold_times[i], tease_colors[i])
+		Audio.play(["fanfare", "scratch", "eleven"][mini(i, 2)])
+		RunState.banner(tease_lines[i], tease_hold_times[i], tease_colors[i])
 		if i == tease_lines.size() - 1:
 			Crank.lock_overdrive()
 		await get_tree().create_timer(tease_hold_times[i]).timeout

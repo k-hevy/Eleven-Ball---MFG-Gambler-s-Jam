@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctst12p7rx0gp"]
 
-[ext_resource type="Script" uid="uid://cb7jabjjbc1p" path="res://scripts/pocket.gd" id="1_o3jhw"]
+[ext_resource type="Script" uid="uid://cb7jabjjbc1p" path="res://scripts/objects/pocket.gd" id="1_o3jhw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 20.0

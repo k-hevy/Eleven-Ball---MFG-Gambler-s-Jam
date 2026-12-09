@@ -3,7 +3,7 @@ extends EnemyBehavior
 
 enum State { CHASE, SWELL }
 
-@export var mini: EnemyData
+@export var miniSplitter: EnemyData
 @export var split_speed := 450.0
 @export var swell_time := 0.12
 @export var pieces := 1.5
@@ -40,7 +40,7 @@ func _tick_swell(e : Enemy, delta : float) -> void:
 
 
 func _split(e: Enemy) -> void:
-	if e.is_queued_for_deletion() or mini == null:
+	if e.is_queued_for_deletion() or miniSplitter == null:
 		return
 	var scene: PackedScene = load(e.scene_file_path)
 	var vel := e.linear_velocity
@@ -51,15 +51,15 @@ func _split(e: Enemy) -> void:
 		var t := 0.0 if pieces == 1 else float(i) / (pieces - 1) - 0.5   # -0.5 .. 0.5
 		var piece_dir := dir.rotated(t * 2.0 * spread)
 		var m := scene.instantiate() as Enemy
-		m.data = mini
+		m.data = miniSplitter
 		m.generation = e.generation + 1
 		m.position = e.position + piece_dir * e.data.radius
 		var v := piece_dir * vel.length() * inherit
 		(func():
 			parent.add_child(m)
 			m.linear_velocity = v).call_deferred()
-
 	Crank.add(crank_gain)
-	Score.add(points)
+	RunState.add_score(points)
+	Audio.play("split", 1.0, 0.0, e.global_position)
 	e.queue_free()
 	

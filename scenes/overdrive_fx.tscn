@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8t0jedrk765o"]
+
+[ext_resource type="Script" uid="uid://u225g3a012oo" path="res://scripts/overdrive_fx.gd" id="1_dbc6u"]
+
+[node name="OverdriveFx" type="CanvasLayer" unique_id=801609004]
+layer = 5
+script = ExtResource("1_dbc6u")
+glow_speed = 8.0
+edge_color = Color(1, 0.628348, 0.5685075, 1)
+edge_strobe_speed = 4.0
+
+[node name="Edges" type="ColorRect" parent="." unique_id=1276424170]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

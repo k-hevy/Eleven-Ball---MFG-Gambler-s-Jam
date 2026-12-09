@@ -2,7 +2,7 @@ class_name GrowBehavior
 extends EnemyBehavior
 
 @export_file("*.tres") var adult_path := ""   # a path, not a direct reference (see note below)
-@export var grow_time := 9.0
+@export var grow_time := 5.0
 @export var warn_time := 2.0                  # last seconds: pulse + swell
 @export var max_generation := 3             # minis of generation >= this never grow
 
@@ -32,3 +32,4 @@ func _grow(e: Enemy) -> void:
 	var target := e.sprite.scale
 	e.sprite.scale = target * 1.4                 # little pop
 	e.create_tween().tween_property(e.sprite, "scale", target, 0.2)
+	Audio.play("grow", 1.0, 0.0, e.global_position)

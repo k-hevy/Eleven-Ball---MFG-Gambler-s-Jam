@@ -8,15 +8,12 @@ var trauma := 0.0
 
 func _ready() -> void:
 
-	Eventbus.player_hurt.connect(func(_p, s): _add_trauma(0.45 + 0.5 * s))
-
-	Eventbus.enemy_hit.connect(_on_enemy_hit)
-	Eventbus.enemy_fell.connect(func(_p): _add_trauma(0.3))
-	Eventbus.player_fell.connect(func(_p): _add_trauma(0.5))
-	Eventbus.bumper_hit.connect(func(_p): _add_trauma(0.55))
-	Eventbus.explosion.connect(func(_p, _r): _add_trauma(0.8))
-	
-	
+	Events.player_hurt.connect(func(_p, s): _add_trauma(0.45 + 0.5 * s))
+	Events.enemy_hit.connect(_on_enemy_hit)
+	Events.enemy_fell.connect(func(_p): _add_trauma(0.3))
+	Events.player_fell.connect(func(_p): _add_trauma(0.5))
+	Events.bumper_hit.connect(func(_p): _add_trauma(0.55))
+	Events.explosion.connect(func(_p, _r): _add_trauma(0.8))
 
 
 func _on_enemy_hit(_pos: Vector2, strength: float) -> void:

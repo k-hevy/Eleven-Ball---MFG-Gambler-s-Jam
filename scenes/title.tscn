@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dtghvsokxnayb"]
+
+[ext_resource type="Script" uid="uid://be7yag353tc5h" path="res://scripts/menu/title.gd" id="1_4ignj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 96
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
+font_size = 22
+
+[node name="Title" type="Control" unique_id=562949150]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ignj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=306709348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=258102948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=246319882]
+layout_mode = 2
+text = "ELEVEN BALL"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="VBoxContainer" unique_id=1889683218]
+layout_mode = 2
+text = "Subtitle"
+label_settings = SubResource("LabelSettings_yf5fn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1666358028]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=399277059]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "START"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1332374273]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "QUIT
+"
+
+[node name="HowToLabel" type="Label" parent="VBoxContainer" unique_id=1888263073]
+layout_mode = 2
+text = "[WASD] Move      [HOLD LEFT CLICK] Charge      [RELEASE] Dash at the cursor
+Knock enemies into the pockets. The pockets are deadly for you too.
+Chain hits to crank the dial to 11."
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_button_pressed"]

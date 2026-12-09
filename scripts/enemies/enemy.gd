@@ -5,9 +5,12 @@ const LAUNCHED_SPEED := 250.0   # above this, the enemy can't steer
 const CRANK_SPEED := 300.0      # min speed for a collision to add crank
 
 @export var data: EnemyData
+@export var sink_time := 0.35
+
 @onready var shape : CollisionShape2D = $CollisionShape2D
 @onready var sprite : Sprite2D = $Sprite2D
 
+var _falling := false
 var behavior : EnemyBehavior
 var stun_timer := 0.0
 var player : Node2D
@@ -64,9 +67,16 @@ func morph(new_data : EnemyData) -> void:
 	
 
 func _on_body_entered(body: Node) -> void:
+	
+	if body.is_in_group("wall"):
+		var s := clampf(linear_velocity.length() / 1800.0, 0.0, 1.0)
+		if s > 0.12:
+			Events.wall_hit.emit(global_position, s)
+
 	if body.is_in_group("player"):
 		return
 	if body.is_in_group("enemy") and body.get_instance_id() < get_instance_id():
+		Audio.play("clack", randf_range(0.9, 1.2), -4.0, global_position)
 		return
 	var  impact_speed := _last_speed
 	if body is Enemy:
@@ -77,7 +87,7 @@ func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("enemy") and impact_speed >= SHAKE_MIN_SPEED:
 		var strength := clampf((impact_speed - SHAKE_MIN_SPEED) / (SHAKE_MAX_SPEED - SHAKE_MIN_SPEED), 0.0, 1.0)
 		var hit_pos := (global_position + (body as Node2D).global_position) * 0.5
-		Eventbus.enemy_hit.emit(hit_pos, strength)
+		Events.enemy_hit.emit(hit_pos, strength)
 
 
 func is_launched() -> bool:
@@ -92,9 +102,12 @@ func can_hurt() -> bool:
 	return dangerous or not is_stunned()
 
 
-func fall() -> void:
+func fall(hole := Vector2.INF) -> void:
+	if _falling:
+		return
+	_falling = true
 	behavior.on_fall(self)
 	Crank.add(1)
-	Score.add(data.points)
-	Eventbus.enemy_fell.emit(global_position)
-	queue_free()
+	RunState.add_score(data.points)
+	Events.enemy_fell.emit(global_position)
+	FallAnim.sink_and_free(self, hole, sink_time)

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_ei3et")
 title = "Fast Recharge"
-description = "A shorter dash cooldown
-"
+description = "Dash cooldown -15%"
 stat = 2
-amount = 0.25
+amount = 0.15
+max_stacks = 4
 metadata/_custom_type_script = "uid://c81jiufbngtha"

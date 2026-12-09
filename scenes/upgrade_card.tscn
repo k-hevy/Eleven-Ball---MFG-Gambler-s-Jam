@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://lrvogrgc307y" path="res://scripts/menu/upgrade_card.gd" id="1_62kwj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ew4bf"]
-font_size = 22
+font_size = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_2g4tv"]
+font_size = 12
 
 [node name="UpgradeCard" type="Button" unique_id=1724631500]
 custom_minimum_size = Vector2(140, 220)
@@ -12,10 +15,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -110.0
-offset_right = 70.0
-offset_bottom = 110.0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -442.0
+offset_bottom = -85.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -37,15 +40,19 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=230771014]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
-text = "UPGRADE"
+text = "TITLETITLETITLETITLETITLETITLETITLETITLETITLETITLE"
 label_settings = SubResource("LabelSettings_ew4bf")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="Description" type="Label" parent="VBoxContainer" unique_id=1702389336]
 custom_minimum_size = Vector2(120, 100)
 layout_mode = 2
-text = "TITLE"
+text = "DESCRIPTION DESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTION"
+label_settings = SubResource("LabelSettings_2g4tv")
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3

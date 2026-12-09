@@ -8,4 +8,5 @@ title = "Extra Hearts"
 description = "An additional heart starting each round
 "
 amount = 1.0
+max_stacks = 3
 metadata/_custom_type_script = "uid://c81jiufbngtha"

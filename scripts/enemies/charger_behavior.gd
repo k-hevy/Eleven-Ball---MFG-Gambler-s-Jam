@@ -31,7 +31,6 @@ func tick(e : Enemy, delta : float) -> void:
 
 
 func _tick_chase(e : Enemy) -> void:
-
 	if e.is_stunned():
 		print("STUNNED")
 		return
@@ -41,6 +40,7 @@ func _tick_chase(e : Enemy) -> void:
 		_state = State.WINDUP
 		_t = windup_time
 		_ensure_line(e)
+		Audio.play("windup", 1.0, 0.0, e.global_position)
 
 
 func _tick_windup(e : Enemy, delta : float) -> void:
@@ -51,7 +51,6 @@ func _tick_windup(e : Enemy, delta : float) -> void:
 	var locked := _t <= lock_time
 	if not locked:
 		_dir = (e.player.global_position - e.global_position).normalized()
-	
 	e.linear_velocity = e.linear_velocity.lerp(Vector2.ZERO, 10.0 * delta)   # brake
 	
 	# telegraph: pulsing red body, line turns white when the aim is locked
@@ -69,11 +68,13 @@ func _tick_windup(e : Enemy, delta : float) -> void:
 
 
 func _tick_lunge(e : Enemy) -> void:
+	
 	e.sprite.modulate = Color.WHITE
 	if e.linear_velocity.length() < Enemy.LAUNCHED_SPEED:
 		e.dangerous = false
 		_state = State.CHASE
 		_cd = cooldown
+		Audio.play("lunge", 1.0, 0.0, e.global_position)
 
 
 

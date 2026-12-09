@@ -40,6 +40,7 @@ func _tick_chase(e : Enemy) -> void:
 		_panic_t = 0.0
 		_contact_grace = 0.0
 		_base_scale = e.sprite.scale.x
+		Audio.play("fuse", 1.0, 0.0, e.global_position)
 	elif not e.is_stunned():
 		e.chase()
 
@@ -101,8 +102,8 @@ func _explode(e: Enemy) -> void:
 		p.apply_central_impulse((p.global_position - pos).normalized() * player_push * p.mass)
 
 	Crank.add(crank_spike)
-	Score.add(points)
-	Eventbus.explosion.emit(pos, blast_radius)
+	RunState.add_score(points)
+	Events.explosion.emit(pos, blast_radius)
 	_spawn_flash(e, pos)
 	_reset(e)
 

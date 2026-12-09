@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://bvlvlcdc7f5yf"]
 
-[ext_resource type="Script" uid="uid://cakjoibn8p46b" path="res://scripts/arena.gd" id="1_7ft05"]
-[ext_resource type="PackedScene" uid="uid://da3x3t4ytyc75" path="res://scenes/Player.tscn" id="1_e05a3"]
+[ext_resource type="PackedScene" uid="uid://da3x3t4ytyc75" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="3_olpmc"]
 [ext_resource type="Script" uid="uid://cj60ofopq63dc" path="res://scripts/autoload/camera_shake.gd" id="4_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://claa4c371uxx3" path="res://scenes/wave_spawner.tscn" id="4_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/hud.tscn" id="5_7ft05"]
 [ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/upgrade_menu.tscn" id="6_4ag8t"]
 [ext_resource type="PackedScene" uid="uid://j1mebd21dgbt" path="res://scenes/bumper.tscn" id="8_oexds"]
+[ext_resource type="PackedScene" uid="uid://c8t0jedrk765o" path="res://scenes/overdrive_fx.tscn" id="9_41jku"]
+[ext_resource type="PackedScene" uid="uid://ccrx1npv8kwn5" path="res://scenes/run_menu.tscn" id="9_naajo"]
+[ext_resource type="Script" uid="uid://csfb0sblhx88p" path="res://scripts/popup_spawner.gd" id="10_41jku"]
+[ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/pause_menu.tscn" id="12_8vbsj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 
@@ -18,7 +21,6 @@ size = Vector2(1301, 20)
 size = Vector2(20, 745.25)
 
 [node name="Arena" type="Node2D" unique_id=631111559]
-script = ExtResource("1_7ft05")
 
 [node name="ArenaBounds" type="ReferenceRect" parent="." unique_id=623953069]
 offset_left = 11.0
@@ -26,22 +28,22 @@ offset_top = 11.0
 offset_right = 1269.0
 offset_bottom = 709.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1008281775]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1008281775 groups=["wall"]]
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 
-[node name="Top Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1445103837]
+[node name="Top Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1445103837 groups=["wall"]]
 position = Vector2(641, 0)
 shape = SubResource("RectangleShape2D_ug7gw")
 
-[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1573763469]
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1573763469 groups=["wall"]]
 position = Vector2(0, 359.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=732636043]
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=732636043 groups=["wall"]]
 position = Vector2(1281, 357.375)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Bottom Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=933533152]
+[node name="Bottom Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=933533152 groups=["wall"]]
 position = Vector2(640.5, 720)
 shape = SubResource("RectangleShape2D_ug7gw")
 
@@ -103,3 +105,16 @@ enemies_root = NodePath("../Enemies")
 [node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
 
 [node name="UpgradeMenu" parent="." unique_id=6005457 instance=ExtResource("6_4ag8t")]
+
+[node name="Run" parent="." unique_id=2028891975 instance=ExtResource("9_naajo")]
+
+[node name="OverdriveFx" parent="." unique_id=801609004 instance=ExtResource("9_41jku")]
+edge_color = Color(0.8374577, 0.04404801, 0, 0.5058824)
+edge_strobe_speed = 5.0
+banner_color = Color(1.1901761, 0.39958805, 0.39958805, 0.69411767)
+
+[node name="PauseMenu" parent="." unique_id=31827418 instance=ExtResource("12_8vbsj")]
+
+[node name="PopupSpawner" type="Node" parent="." unique_id=1132812255]
+script = ExtResource("10_41jku")
+metadata/_custom_type_script = "uid://csfb0sblhx88p"

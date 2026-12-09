@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bk8ta80a5y4ds"]
+
+[ext_resource type="Script" uid="uid://bjnpodeuybx06" path="res://scripts/menu/pause_menu.gd" id="1_n87rw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 72
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1968078257]
+process_mode = 3
+layer = 90
+script = ExtResource("1_n87rw")
+
+[node name="Control" type="Control" parent="." unique_id=1730773210]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=53529980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6745098)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1594975637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Paused" type="Label" parent="Control/VBoxContainer" unique_id=1849653693]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="Control/VBoxContainer" unique_id=1885811103]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 6
+text = "RESUME"
+
+[node name="Restart" type="Button" parent="Control/VBoxContainer" unique_id=1948746854]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "RESTART"
+
+[node name="Quit" type="Button" parent="Control/VBoxContainer" unique_id=563148048]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "QUIT TO TITLE"
+
+[node name="Sfx" type="Label" parent="Control/VBoxContainer" unique_id=332418559]
+layout_mode = 2
+text = "SFX VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Control/VBoxContainer" unique_id=486853040]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(350, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[connection signal="pressed" from="Control/VBoxContainer/Resume" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Restart" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Quit" to="." method="_on_title_button_pressed"]
+[connection signal="value_changed" from="Control/VBoxContainer/Slider" to="." method="_on_volume_slider_value_changed"]
