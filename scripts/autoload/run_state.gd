@@ -60,6 +60,7 @@ func restart() -> void:
 	_reset()
 	Audio.play("restart")
 	get_tree().reload_current_scene()
+	get_tree().paused = true
 
 
 func go_to_title() -> void:
@@ -76,6 +77,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_K:
 			kill_all_enemies()
+
 
 func kill_all_enemies() -> void:
 	for enemy in get_tree().get_nodes_in_group("enemy"):

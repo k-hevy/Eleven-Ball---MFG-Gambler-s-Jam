@@ -92,7 +92,7 @@ func _ensure_line(e : Enemy) -> void:
 	_line = Line2D.new()
 	_line.top_level = true
 	_line.width = 6.0
-	_line.z_index = -1
+	_line.z_index = 1
 	_line.add_point(Vector2.ZERO)
 	_line.add_point(Vector2.ZERO)
 	e.add_child(_line)

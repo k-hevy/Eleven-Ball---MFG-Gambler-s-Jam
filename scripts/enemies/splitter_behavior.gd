@@ -52,6 +52,7 @@ func _split(e: Enemy) -> void:
 		var piece_dir := dir.rotated(t * 2.0 * spread)
 		var m := scene.instantiate() as Enemy
 		m.data = miniSplitter
+		m.setup(m.data)
 		m.generation = e.generation + 1
 		m.position = e.position + piece_dir * e.data.radius
 		var v := piece_dir * vel.length() * inherit

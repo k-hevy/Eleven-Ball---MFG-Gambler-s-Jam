@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bhc78apxyqxy1" path="res://scripts/enemies/splitter_behavior.gd" id="1_a3cts"]
 [ext_resource type="Resource" uid="uid://cd8dw5sfq5eof" path="res://resources/enemies/mini_splitter.tres" id="1_h7yqw"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="1_j4bci"]
+[ext_resource type="Texture2D" uid="uid://c8isl1jv3raa6" path="res://art/enemies/splitter.png" id="3_a3v2l"]
+[ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="4_r7r52"]
+[ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="5_6jq4y"]
 
 [sub_resource type="Resource" id="Resource_cj31g"]
 script = ExtResource("1_a3cts")
@@ -11,6 +14,10 @@ metadata/_custom_type_script = "uid://bhc78apxyqxy1"
 
 [resource]
 script = ExtResource("1_j4bci")
+body_texture = ExtResource("3_a3v2l")
+eyes_idle = ExtResource("5_6jq4y")
+eyes_angry = ExtResource("4_r7r52")
+eyes_hurt = ExtResource("4_r7r52")
 behavior = SubResource("Resource_cj31g")
 color = Color(0.108035676, 0.71764135, 0.42507666, 1)
 radius = 22.0

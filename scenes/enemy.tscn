@@ -13,11 +13,18 @@ physics_material_override = SubResource("PhysicsMaterial_yf5fn")
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_md0e3")
+sink_time = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108350126]
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1394170232]
+[node name="Body" type="Sprite2D" parent="." unique_id=1394170232]
+position = Vector2(4.7683716e-07, -4.7683716e-07)
+rotation = 3.1415927
+scale = Vector2(0.20554617, 0.18749562)
+texture = ExtResource("2_4ra3w")
+
+[node name="Eyes" type="Sprite2D" parent="." unique_id=1103542448]
 position = Vector2(4.7683716e-07, -4.7683716e-07)
 rotation = 3.1415927
 scale = Vector2(0.20554617, 0.18749562)

@@ -53,6 +53,10 @@ enemy=""
 bumpers=""
 wall=""
 
+[gui]
+
+theme/custom_font="uid://dulylh4mfyuhi"
+
 [input]
 
 dash={

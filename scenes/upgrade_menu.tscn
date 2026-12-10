@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://bvu5id8yqupba" path="res://resources/upgrades/voltage_amplifier.tres" id="10_o1026"]
 
 [node name="UpgradeMenu" type="CanvasLayer" unique_id=6005457]
+visible = false
 script = ExtResource("1_e3qxy")
 pool = Array[ExtResource("2_chbti")]([ExtResource("3_3rs5v"), ExtResource("3_ethjp"), ExtResource("4_0isde"), ExtResource("5_he6dt"), ExtResource("7_h8ffg"), ExtResource("8_1eg5u"), ExtResource("6_3rs5v"), ExtResource("10_o1026")])
 card_scene = ExtResource("2_ksfom")
@@ -24,6 +25,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1557983840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70000005)
 
 [node name="Choices" type="HBoxContainer" parent="Control" unique_id=1095770276]
 layout_mode = 1

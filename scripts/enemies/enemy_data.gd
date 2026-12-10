@@ -2,6 +2,13 @@ class_name EnemyData
 extends Resource
 
 
+@export_group("textures")
+@export var body_texture: Texture2D
+@export var eyes_idle: Texture2D
+@export var eyes_angry: Texture2D
+@export var eyes_hurt: Texture2D
+
+
 @export var behavior : EnemyBehavior
 
 @export var display_name := "Grunt"

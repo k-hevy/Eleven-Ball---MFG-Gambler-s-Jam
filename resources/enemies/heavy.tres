@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dyn144wxrg2l5"]
 
+[ext_resource type="Texture2D" uid="uid://by6o1qu6x2nul" path="res://art/enemies/Heavy.png" id="1_npjmo"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_ebya7"]
+[ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="2_jodoi"]
+[ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="3_dhna3"]
 
 [resource]
 script = ExtResource("2_ebya7")
+body_texture = ExtResource("1_npjmo")
+eyes_idle = ExtResource("3_dhna3")
+eyes_angry = ExtResource("2_jodoi")
+eyes_hurt = ExtResource("2_jodoi")
 color = Color(0.68294114, 0.34140864, 0.58465886, 1)
 radius = 28.0
 stun_time = 2.0

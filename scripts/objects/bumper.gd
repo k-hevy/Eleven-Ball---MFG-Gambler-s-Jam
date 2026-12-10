@@ -5,14 +5,24 @@ extends StaticBody2D
 @export var kick := 1100.0
 @export var crack_gain := 0.5
 @export var points := 25
+@export var sprite : Sprite2D
+
+@export var bumper_png : Texture2D:
+	set(value):
+		bumper_png = value
+		if is_node_ready() and sprite != null:
+			sprite.texture = bumper_png
+
 
 @onready var kick_area : Area2D = $Kick
-@onready var sprite : Sprite2D = $Sprite2D
+
 
 var _punch_tween : Tween
 var _base_scale : Vector2
 
 func _ready() -> void:
+	if bumper_png != null:
+		sprite.texture = bumper_png
 	_base_scale = sprite.scale
 	kick_area.body_entered.connect(_on_kick_body_entered)
 

@@ -1,68 +1,79 @@
 [gd_scene format=3 uid="uid://bvlvlcdc7f5yf"]
 
+[ext_resource type="Texture2D" uid="uid://bpwwmmh5flwdh" path="res://art/area/arena.png" id="1_ajq0i"]
 [ext_resource type="PackedScene" uid="uid://da3x3t4ytyc75" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="3_olpmc"]
 [ext_resource type="Script" uid="uid://cj60ofopq63dc" path="res://scripts/autoload/camera_shake.gd" id="4_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://claa4c371uxx3" path="res://scenes/wave_spawner.tscn" id="4_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/hud.tscn" id="5_7ft05"]
 [ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/upgrade_menu.tscn" id="6_4ag8t"]
+[ext_resource type="Texture2D" uid="uid://u2hqpscs4b01" path="res://art/objects/bumper_blue.png" id="6_a43o1"]
+[ext_resource type="Texture2D" uid="uid://lc08amshf6g2" path="res://art/objects/bumper_green.png" id="7_ow1aj"]
+[ext_resource type="Texture2D" uid="uid://lg6j5knu2hhd" path="res://art/objects/bumper_red.png" id="8_6joey"]
 [ext_resource type="PackedScene" uid="uid://j1mebd21dgbt" path="res://scenes/bumper.tscn" id="8_oexds"]
+[ext_resource type="Texture2D" uid="uid://ceynl8xjgu32d" path="res://art/objects/bumper_yellow.png" id="9_7wjmx"]
 [ext_resource type="PackedScene" uid="uid://c8t0jedrk765o" path="res://scenes/overdrive_fx.tscn" id="9_41jku"]
 [ext_resource type="PackedScene" uid="uid://ccrx1npv8kwn5" path="res://scenes/run_menu.tscn" id="9_naajo"]
 [ext_resource type="Script" uid="uid://csfb0sblhx88p" path="res://scripts/popup_spawner.gd" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/pause_menu.tscn" id="12_8vbsj"]
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="17_ow1aj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7gw"]
-size = Vector2(1301, 20)
+size = Vector2(1351, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(20, 745.25)
+size = Vector2(44.75, 751)
 
 [node name="Arena" type="Node2D" unique_id=631111559]
 
-[node name="ArenaBounds" type="ReferenceRect" parent="." unique_id=623953069]
-offset_left = 11.0
-offset_top = 11.0
-offset_right = 1269.0
-offset_bottom = 709.0
+[node name="Sprite" type="Sprite2D" parent="." unique_id=222064266]
+texture = ExtResource("1_ajq0i")
+centered = false
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1008281775 groups=["wall"]]
+[node name="ArenaBounds" type="ReferenceRect" parent="." unique_id=623953069]
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 1284.0
+offset_bottom = 666.0
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1008281775 groups=["wall"]]
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 
-[node name="Top Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1445103837 groups=["wall"]]
-position = Vector2(641, 0)
+[node name="Top Wall" type="CollisionShape2D" parent="Walls" unique_id=1445103837 groups=["wall"]]
+position = Vector2(649, -3)
 shape = SubResource("RectangleShape2D_ug7gw")
 
-[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1573763469 groups=["wall"]]
-position = Vector2(0, 359.5)
+[node name="Left Wall" type="CollisionShape2D" parent="Walls" unique_id=1573763469 groups=["wall"]]
+position = Vector2(-2.25, 342)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=732636043 groups=["wall"]]
-position = Vector2(1281, 357.375)
+[node name="Right Wall" type="CollisionShape2D" parent="Walls" unique_id=732636043 groups=["wall"]]
+position = Vector2(1305.375, 344.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Bottom Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=933533152 groups=["wall"]]
-position = Vector2(640.5, 720)
+[node name="Bottom Wall" type="CollisionShape2D" parent="Walls" unique_id=933533152 groups=["wall"]]
+position = Vector2(649.5, 693)
 shape = SubResource("RectangleShape2D_ug7gw")
 
 [node name="Pockets" type="Node2D" parent="." unique_id=645579139]
 position = Vector2(29, 30)
 
 [node name="TopLeft" parent="Pockets" unique_id=259806868 instance=ExtResource("3_olpmc")]
+position = Vector2(-13, -3)
 
 [node name="TopRight" parent="Pockets" unique_id=386089411 instance=ExtResource("3_olpmc")]
-position = Vector2(1223, 0)
+position = Vector2(1231, 16)
 
 [node name="BottomRight" parent="Pockets" unique_id=1135309330 instance=ExtResource("3_olpmc")]
-position = Vector2(1223, 661)
+position = Vector2(1250, 635)
 
 [node name="BottomLeft" parent="Pockets" unique_id=131693871 instance=ExtResource("3_olpmc")]
-position = Vector2(1, 661)
+position = Vector2(-10, 639)
 
 [node name="Player" parent="." unique_id=953388533 instance=ExtResource("1_e05a3")]
-position = Vector2(643, 386)
+position = Vector2(650, 347)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=561454917]
 zoom = Vector2(1.4, 1.4)
@@ -73,27 +84,35 @@ position = Vector2(643, 386)
 
 [node name="Bumper8" parent="Bumpers" unique_id=347915941 instance=ExtResource("8_oexds")]
 position = Vector2(2, 215)
+bumper_png = ExtResource("6_a43o1")
 
 [node name="Bumper3" parent="Bumpers" unique_id=1416654306 instance=ExtResource("8_oexds")]
 position = Vector2(428, 145)
+bumper_png = ExtResource("7_ow1aj")
 
 [node name="Bumper7" parent="Bumpers" unique_id=137624950 instance=ExtResource("8_oexds")]
 position = Vector2(4, -217)
+bumper_png = ExtResource("6_a43o1")
 
 [node name="Bumper" parent="Bumpers" unique_id=1367248155 instance=ExtResource("8_oexds")]
 position = Vector2(-437, -246)
+bumper_png = ExtResource("8_6joey")
 
 [node name="Bumper2" parent="Bumpers" unique_id=1672491324 instance=ExtResource("8_oexds")]
 position = Vector2(426, -253)
+bumper_png = ExtResource("9_7wjmx")
 
 [node name="Bumper4" parent="Bumpers" unique_id=790927988 instance=ExtResource("8_oexds")]
 position = Vector2(-426, 148)
+bumper_png = ExtResource("9_7wjmx")
 
 [node name="Bumper5" parent="Bumpers" unique_id=533753408 instance=ExtResource("8_oexds")]
 position = Vector2(-203, -44)
+bumper_png = ExtResource("8_6joey")
 
 [node name="Bumper6" parent="Bumpers" unique_id=1560736221 instance=ExtResource("8_oexds")]
 position = Vector2(197, -30)
+bumper_png = ExtResource("6_a43o1")
 
 [node name="WaveSpawner" parent="." unique_id=1262236334 node_paths=PackedStringArray("upgrade_menu", "arena_bounds", "enemies_root") instance=ExtResource("4_xdvfk")]
 upgrade_menu = NodePath("../UpgradeMenu")
@@ -105,6 +124,7 @@ enemies_root = NodePath("../Enemies")
 [node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
 
 [node name="UpgradeMenu" parent="." unique_id=6005457 instance=ExtResource("6_4ag8t")]
+visible = true
 
 [node name="Run" parent="." unique_id=2028891975 instance=ExtResource("9_naajo")]
 
@@ -117,4 +137,6 @@ banner_color = Color(1.1901761, 0.39958805, 0.39958805, 0.69411767)
 
 [node name="PopupSpawner" type="Node" parent="." unique_id=1132812255]
 script = ExtResource("10_41jku")
+outline_color = Color(0.008236062, 0.082279004, 0.22536612, 1)
+custom_font = ExtResource("17_ow1aj")
 metadata/_custom_type_script = "uid://csfb0sblhx88p"

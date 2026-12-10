@@ -14,9 +14,11 @@ extends Node
 @export var every_hit_size := 26
 
 @export_group("Look")
-@export var color_low := Color("fff2b0")
-@export var color_high := Color("ff3b1f")
+@export var color_low := Color("ecf0ffff")
+@export var color_high := Color("ffffffff")
+@export var outline_color := Color.WHITE
 @export var outline := 8
+@export var custom_font : Font 
 
 @export_group("Motion")
 @export var rise := 80.0
@@ -61,9 +63,12 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 		return
 	var l := Label.new()
 	l.text = text
+	if custom_font:
+		l.add_theme_font_override("font", custom_font)
+	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
-	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_color_override("font_outline_color", outline_color)
 	l.add_theme_constant_override("outline_size", outline)
 	l.process_mode = Node.PROCESS_MODE_ALWAYS
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE

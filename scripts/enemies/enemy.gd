@@ -8,7 +8,7 @@ const CRANK_SPEED := 300.0      # min speed for a collision to add crank
 @export var sink_time := 0.35
 
 @onready var shape : CollisionShape2D = $CollisionShape2D
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var sprite : Sprite2D = $Body
 
 var _falling := false
 var behavior : EnemyBehavior
@@ -28,10 +28,16 @@ func _ready() -> void:
 	_apply_data()
 
 
+func setup(d: EnemyData) -> void:
+	$Body.texture = d.body_texture
+	$Eyes.texture = d.eyes_idle
+	# keep data around for swapping eyes later
+	data = d
+
+
 func _apply_data() -> void:
 	mass = data.mass
 	linear_damp = data.linear_damp
-	sprite.modulate = data.color
 	
 	var circle := CircleShape2D.new()
 	circle.radius = data.radius

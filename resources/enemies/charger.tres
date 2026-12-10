@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://du0lod5pgnqtm" path="res://scripts/enemies/charger_behavior.gd" id="1_iabtb"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_iabtb"]
+[ext_resource type="Texture2D" uid="uid://5su0muolepdd" path="res://art/enemies/charger.png" id="2_vab4v"]
+[ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="3_d4syu"]
+[ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="4_58j3d"]
 
 [sub_resource type="Resource" id="Resource_iabtb"]
 script = ExtResource("1_iabtb")
@@ -9,6 +12,10 @@ metadata/_custom_type_script = "uid://du0lod5pgnqtm"
 
 [resource]
 script = ExtResource("2_iabtb")
+body_texture = ExtResource("2_vab4v")
+eyes_idle = ExtResource("4_58j3d")
+eyes_angry = ExtResource("3_d4syu")
+eyes_hurt = ExtResource("3_d4syu")
 behavior = SubResource("Resource_iabtb")
 display_name = "Charger"
 color = Color(0.8462887, 0.39187697, 0.30608308, 1)

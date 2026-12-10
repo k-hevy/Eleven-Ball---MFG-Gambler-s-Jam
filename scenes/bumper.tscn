@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://j1mebd21dgbt"]
 
 [ext_resource type="Script" uid="uid://d0cm77lnr2r8t" path="res://scripts/objects/bumper.gd" id="1_63qnk"]
-[ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="1_y1o0u"]
+[ext_resource type="Texture2D" uid="uid://u2hqpscs4b01" path="res://art/objects/bumper_blue.png" id="2_63qnk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 25.0
@@ -9,8 +9,10 @@ radius = 25.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 100.0
 
-[node name="Bumper" type="StaticBody2D" unique_id=347915941 groups=["bumpers"]]
+[node name="Bumper" type="StaticBody2D" unique_id=347915941 node_paths=PackedStringArray("sprite") groups=["bumpers"]]
+scale = Vector2(0.8, 0.8)
 script = ExtResource("1_63qnk")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=636711385]
 shape = SubResource("CircleShape2D_g4v7s")
@@ -18,7 +20,7 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=974732172]
 position = Vector2(0, 9.536743e-07)
 scale = Vector2(0.33984375, 0.39453125)
-texture = ExtResource("1_y1o0u")
+texture = ExtResource("2_63qnk")
 
 [node name="Kick" type="Area2D" parent="." unique_id=992527729]
 position = Vector2(0, 9.536743e-07)

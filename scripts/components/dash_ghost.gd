@@ -6,7 +6,7 @@ extends Node
 @export var lifetime := 0.3
 @export var start_alpha := 0.45
 @export var color_low := Color(1.0, 1.0, 1.0, 1.0)
-@export var color_high := Color(0.894, 0.733, 0.132, 1.0)
+@export var color_high := Color(1.0, 1.0, 1.0, 1.0)
 @export var additive := true
 @export var trail_in_overdrive := true
 @export var overdrive_speed := 350.0

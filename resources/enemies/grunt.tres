@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bh4lhywvktnwo"]
 
+[ext_resource type="Texture2D" uid="uid://d3jj41ca4ju0t" path="res://art/enemies/Grunt.png" id="1_5hiom"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="1_dx1bh"]
+[ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="2_k00ia"]
+[ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="3_0t2y0"]
 
 [resource]
 script = ExtResource("1_dx1bh")
+body_texture = ExtResource("1_5hiom")
+eyes_idle = ExtResource("3_0t2y0")
+eyes_angry = ExtResource("2_k00ia")
+eyes_hurt = ExtResource("2_k00ia")
 color = Color(0.5920981, 0.00059441477, 0.6633274, 1)
 linear_damp = 0.8
 metadata/_custom_type_script = "uid://sxc4fltwtovq"

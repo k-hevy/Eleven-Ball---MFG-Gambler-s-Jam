@@ -10,10 +10,12 @@ signal picked()
 
 
 func _ready() -> void:
+	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func open() -> void:
+	visible = true
 	var player := get_tree().get_first_node_in_group("player") as Player
 	var options := pool.filter(func(u): return player.stats.can_offer(u))
 	if options.is_empty():

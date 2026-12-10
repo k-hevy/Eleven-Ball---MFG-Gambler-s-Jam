@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bii51uto1sbdw" path="res://scripts/enemies/exploder_behavior.gd" id="1_mtmse"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_4rh2y"]
+[ext_resource type="Texture2D" uid="uid://c8eh384slr4v2" path="res://art/enemies/exploder.png" id="2_keogo"]
+[ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="3_egf1b"]
+[ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="4_2moso"]
 
 [sub_resource type="Resource" id="Resource_hlu42"]
 script = ExtResource("1_mtmse")
@@ -9,6 +12,10 @@ metadata/_custom_type_script = "uid://bii51uto1sbdw"
 
 [resource]
 script = ExtResource("2_4rh2y")
+body_texture = ExtResource("2_keogo")
+eyes_idle = ExtResource("4_2moso")
+eyes_angry = ExtResource("3_egf1b")
+eyes_hurt = ExtResource("3_egf1b")
 behavior = SubResource("Resource_hlu42")
 display_name = "Exploder"
 color = Color(0.11742244, 0.04239355, 0.05774671, 1)

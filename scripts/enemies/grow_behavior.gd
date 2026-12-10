@@ -30,6 +30,7 @@ func tick(e: Enemy, delta: float) -> void:
 func _grow(e: Enemy) -> void:
 	e.morph(load(adult_path))
 	var target := e.sprite.scale
+	e.setup(e.data)
 	e.sprite.scale = target * 1.4                 # little pop
 	e.create_tween().tween_property(e.sprite, "scale", target, 0.2)
 	Audio.play("grow", 1.0, 0.0, e.global_position)

@@ -74,6 +74,7 @@ func _build_wave(n : int) -> Array[EnemyData]:
 func _spawn(data : EnemyData) -> void:
 	var enemy := enemy_scene.instantiate() as Enemy
 	enemy.data = data
+	enemy.setup(data)
 	enemy.global_position = _random_spawn_point()
 	enemies_root.add_child(enemy)
 	Audio.play("spawn", randf_range(0.9, 1.2), -10.0, enemy.global_position)
