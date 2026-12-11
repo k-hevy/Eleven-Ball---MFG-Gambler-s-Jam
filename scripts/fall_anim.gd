@@ -27,7 +27,7 @@ static func sink_and_free(body: RigidBody2D, hole: Vector2, time: float) -> void
 	_sink_tweens(tw, visual, hole, time)
 	var pos := hole if hole != Vector2.INF else body.global_position
 	tw.chain().tween_callback(func():
-		Audio.play("hit", randf_range(1.2, 1.6), 0.0, pos)
+		Audio.play("thump", randf_range(0.9, 1.1), -6.0, pos)
 		Fx.burst(pos, Color("4b4b4bff"), 0.6)   # small dust puff, delete if you don't want it
 		body.queue_free()
 	)

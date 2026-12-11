@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ccrx1npv8kwn5"]
+
+[ext_resource type="Script" uid="uid://clw6p407so423" path="res://scripts/menu/run_menu.gd" id="1_jij3i"]
+[ext_resource type="PackedScene" uid="uid://ciwhfnchkvhep" path="res://scenes/ui/win_menu.tscn" id="2_7sh1c"]
+[ext_resource type="PackedScene" uid="uid://dkjhiqvxexqub" path="res://scenes/ui/lose_menu.tscn" id="3_10xyu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cj31g"]
+font_size = 60
+
+[node name="RunMenu" type="CanvasLayer" unique_id=2028891975]
+script = ExtResource("1_jij3i")
+win_scene = ExtResource("2_7sh1c")
+lose_scene = ExtResource("3_10xyu")
+
+[node name="Banner" type="Label" parent="." unique_id=1719597289]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HHELLO?"
+label_settings = SubResource("LabelSettings_cj31g")
+horizontal_alignment = 1
+vertical_alignment = 1

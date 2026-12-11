@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://duvj7qitbdxj8"]
+
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="1_7eej7"]
+[ext_resource type="Script" uid="uid://bbfvv3r76ip8j" path="res://end_menu.gd" id="1_w81hq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34lu3"]
+bg_color = Color(0.106274, 0.09539225, 0.19525439, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9122889, 0.9122889, 0.9122887, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Animation" id="Animation_vs26c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Panel:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_7eej7"]
+resource_name = "intro"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Panel:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w81hq"]
+_data = {
+&"RESET": SubResource("Animation_vs26c"),
+&"intro": SubResource("Animation_7eej7")
+}
+
+[node name="EndMenu" type="CanvasLayer" unique_id=710295450]
+script = ExtResource("1_w81hq")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=890799625]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70000005)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=843325016]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=540002932]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_34lu3")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=2125303002]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=691791178]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox" unique_id=735973234]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7eej7")
+theme_override_font_sizes/font_size = 64
+text = "ELEVEN BALL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Story" type="Label" parent="Center/Panel/Margin/VBox" unique_id=628439713]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "STYORY  STYORY STYORY STYORY STYORY STYORY STYORY STYORY STYORY STYORY STYORY  STYORY STYORY STYORYSTYORY"
+autowrap_mode = 3
+
+[node name="Seperator1" type="HSeparator" parent="Center/Panel/Margin/VBox" unique_id=1163086309]
+layout_mode = 2
+
+[node name="Stats" type="GridContainer" parent="Center/Panel/Margin/VBox" unique_id=1438990316]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+columns = 2
+
+[node name="Score" type="Label" parent="Center/Panel/Margin/VBox/Stats" unique_id=1153459627]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chain" type="Label" parent="Center/Panel/Margin/VBox/Stats" unique_id=1073050174]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Knockouts" type="Label" parent="Center/Panel/Margin/VBox/Stats" unique_id=1550214992]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wave" type="Label" parent="Center/Panel/Margin/VBox/Stats" unique_id=957558094]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seperator2" type="HSeparator" parent="Center/Panel/Margin/VBox" unique_id=355654555]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/VBox" unique_id=1929236239]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=473128245]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RETRY WAVE"
+
+[node name="NewRunButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=871828847]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "NEW RUN"
+
+[node name="TitleButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=1144050444]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "TITLE"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=938042250]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_w81hq")
+autoplay = &"intro"

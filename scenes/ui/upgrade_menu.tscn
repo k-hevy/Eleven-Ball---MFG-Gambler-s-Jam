@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bn8havqckgmj6"]
+
+[ext_resource type="Script" uid="uid://bc8mhjd335qs1" path="res://scripts/menu/upgrade_menu.gd" id="1_plxom"]
+[ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="2_fpfux"]
+[ext_resource type="Resource" uid="uid://cfetaf7ur8dan" path="res://resources/upgrades/extended_capacitor.tres" id="3_wlhug"]
+[ext_resource type="Resource" uid="uid://buyqrpo5640qh" path="res://resources/upgrades/extra_hearts.tres" id="4_xigjm"]
+[ext_resource type="Resource" uid="uid://crnw81qtm8g8v" path="res://resources/upgrades/fast_recharge.tres" id="5_2o13q"]
+[ext_resource type="Resource" uid="uid://b32tx835iumgo" path="res://resources/upgrades/heavy_hitter.tres" id="6_8ir8l"]
+[ext_resource type="Resource" uid="uid://dgjvkphr1nr4d" path="res://resources/upgrades/overdrive_battery.tres" id="7_70xgw"]
+[ext_resource type="Resource" uid="uid://du804owo1huht" path="res://resources/upgrades/quick_charge.tres" id="8_qk78g"]
+[ext_resource type="Resource" uid="uid://bpkv18nslo8xl" path="res://resources/upgrades/quick_feet.tres" id="9_xb4tq"]
+[ext_resource type="Resource" uid="uid://bvu5id8yqupba" path="res://resources/upgrades/voltage_amplifier.tres" id="10_2s6n4"]
+[ext_resource type="PackedScene" uid="uid://cr174gk05xs8x" path="res://scenes/upgrade_card.tscn" id="11_u0k3r"]
+
+[node name="UpgradeMenu" type="CanvasLayer" unique_id=6005457]
+script = ExtResource("1_plxom")
+pool = Array[ExtResource("2_fpfux")]([ExtResource("3_wlhug"), ExtResource("4_xigjm"), ExtResource("5_2o13q"), ExtResource("6_8ir8l"), ExtResource("7_70xgw"), ExtResource("8_qk78g"), ExtResource("9_xb4tq"), ExtResource("10_2s6n4")])
+card_scene = ExtResource("11_u0k3r")
+
+[node name="Control" type="Control" parent="." unique_id=2020238569]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1557983840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70000005)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=1460293563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Choices" type="HBoxContainer" parent="Control/CenterContainer" unique_id=1095770276]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1

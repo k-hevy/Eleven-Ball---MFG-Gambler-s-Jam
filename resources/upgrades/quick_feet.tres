@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bpkv18nslo8xl"]
 
+[ext_resource type="Texture2D" uid="uid://b0usdb7l0awoj" path="res://art/objects/card_img/img_quick_feet.png" id="1_q6kj1"]
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_yo08l"]
 
 [resource]
 script = ExtResource("1_yo08l")
+icon = ExtResource("1_q6kj1")
 title = "Quick Feet"
 description = "Move 30% faster"
 stat = 1

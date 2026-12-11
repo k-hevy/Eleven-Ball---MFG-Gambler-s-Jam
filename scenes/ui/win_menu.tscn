@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ciwhfnchkvhep"]
+
+[ext_resource type="PackedScene" uid="uid://duvj7qitbdxj8" path="res://scenes/ui/end_menu.tscn" id="1_6jrcj"]
+[ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="2_2hvk1"]
+[ext_resource type="Texture2D" uid="uid://6p04j30i4aea" path="res://art/ui/win background.png" id="2_8ch8s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3v2l"]
+bg_color = Color(0.050266013, 0.055068053, 0.19376862, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.29803923, 0.8, 0.4745098, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="EndMenu" unique_id=710295450 instance=ExtResource("1_6jrcj")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=1021527155]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(638.5, 358.50003)
+scale = Vector2(0.6880208, 0.712037)
+texture = ExtResource("2_8ch8s")
+
+[node name="Panel" parent="Center" parent_id_path=PackedInt32Array(843325016) index="0" unique_id=1926692316]
+theme_override_styles/panel = SubResource("StyleBoxFlat_a3v2l")
+
+[node name="Title" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="0" unique_id=735973234]
+theme_override_colors/font_color = Color(0.31824222, 0.8745472, 0.5128616, 1)
+text = "ELEVEN BALL ClEARED"
+
+[node name="Story" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="1" unique_id=628439713]
+theme_override_font_sizes/font_size = 24
+text = "You defeated all the waves, thankyou for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" parent="Center/Panel/Margin/VBox/Stats" parent_id_path=PackedInt32Array(1438990316) index="0" unique_id=1153459627]
+theme_override_font_sizes/font_size = 32
+
+[node name="Chain" parent="Center/Panel/Margin/VBox/Stats" parent_id_path=PackedInt32Array(1438990316) index="1" unique_id=1073050174]
+theme_override_font_sizes/font_size = 32
+
+[node name="Knockouts" parent="Center/Panel/Margin/VBox/Stats" parent_id_path=PackedInt32Array(1438990316) index="2" unique_id=1550214992]
+theme_override_font_sizes/font_size = 32
+
+[node name="Wave" parent="Center/Panel/Margin/VBox/Stats" parent_id_path=PackedInt32Array(1438990316) index="3" unique_id=957558094]
+theme_override_font_sizes/font_size = 32
+
+[node name="RetryButton" parent="Center/Panel/Margin/VBox/Buttons" parent_id_path=PackedInt32Array(1929236239) index="0" unique_id=473128245]
+theme_override_font_sizes/font_size = 36
+
+[node name="NewRunButton" parent="Center/Panel/Margin/VBox/Buttons" parent_id_path=PackedInt32Array(1929236239) index="1" unique_id=871828847]
+theme_override_font_sizes/font_size = 36
+
+[node name="TitleButton" parent="Center/Panel/Margin/VBox/Buttons" parent_id_path=PackedInt32Array(1929236239) index="2" unique_id=1144050444]
+theme_override_font_sizes/font_size = 36
+
+[node name="Wobble" type="Node" parent="Center" parent_id_path=PackedInt32Array(843325016) index="1" unique_id=812919951]
+script = ExtResource("2_2hvk1")
+metadata/_custom_type_script = "uid://bg6uud2tx4hyg"

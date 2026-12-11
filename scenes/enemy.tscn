@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bptb7y4o3b6q"]
 
 [ext_resource type="Script" uid="uid://c6s8qygkomrh6" path="res://scripts/enemies/enemy.gd" id="1_md0e3"]
-[ext_resource type="Texture2D" uid="uid://dkyyeux1vq1qg" path="res://icon.svg" id="2_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://d3jj41ca4ju0t" path="res://art/enemies/Grunt.png" id="2_5uy6h"]
 [ext_resource type="Script" uid="uid://bn3ek3nbd3w2n" path="res://scripts/components/squash_stretch.gd" id="3_4ra3w"]
+[ext_resource type="Script" uid="uid://i6sguw75lki8" path="res://scripts/components/eyes.gd" id="3_5uy6h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
 
@@ -10,10 +11,10 @@
 
 [node name="Enemy" type="RigidBody2D" unique_id=1468456205 groups=["enemy"]]
 physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_md0e3")
-sink_time = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108350126]
 shape = SubResource("RectangleShape2D_g4v7s")
@@ -22,13 +23,11 @@ shape = SubResource("RectangleShape2D_g4v7s")
 position = Vector2(4.7683716e-07, -4.7683716e-07)
 rotation = 3.1415927
 scale = Vector2(0.20554617, 0.18749562)
-texture = ExtResource("2_4ra3w")
+texture = ExtResource("2_5uy6h")
 
-[node name="Eyes" type="Sprite2D" parent="." unique_id=1103542448]
-position = Vector2(4.7683716e-07, -4.7683716e-07)
-rotation = 3.1415927
-scale = Vector2(0.20554617, 0.18749562)
-texture = ExtResource("2_4ra3w")
+[node name="Eyes" type="Sprite2D" parent="Body" unique_id=908914526]
+script = ExtResource("3_5uy6h")
+metadata/_custom_type_script = "uid://i6sguw75lki8"
 
 [node name="SquashStretch" type="Node" parent="." unique_id=1004460494]
 script = ExtResource("3_4ra3w")

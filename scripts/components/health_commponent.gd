@@ -5,7 +5,7 @@ signal changed(hearts: int)
 signal damaged
 signal died
 
-@export var max_hearts := 10
+@export var max_hearts := 5
 @export var invuln_time := 1.5
 
 var hearts := 0
@@ -27,7 +27,7 @@ func is_invulnerable() -> bool:
 func damage(amount := 1) -> void:
 	hearts = maxi(hearts - amount, 0)
 	_invuln = invuln_time
-	changed.emit(hearts)
+	changed.emit(hearts, max_hearts)
 	damaged.emit()
 	if hearts <= 0:
 		died.emit()
@@ -35,7 +35,7 @@ func damage(amount := 1) -> void:
 
 func heal_full() -> void:
 	hearts = max_hearts
-	changed.emit(hearts)
+	changed.emit(hearts, max_hearts)
 
 
 func add_max(amount: int) -> void:

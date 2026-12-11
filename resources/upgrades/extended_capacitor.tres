@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cfetaf7ur8dan"]
 
+[ext_resource type="Texture2D" uid="uid://csgohtbsrim73" path="res://art/objects/card_img/img_extended_capacitator.png" id="1_0c1ag"]
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_lj6gk"]
 
 [resource]
 script = ExtResource("1_lj6gk")
+icon = ExtResource("1_0c1ag")
 title = "Extended Capacitor"
 description = "Dial waits 1s longer before dropping"
 stat = 4

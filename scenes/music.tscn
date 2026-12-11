@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://5xjksomepkk7"]
+
+[ext_resource type="Script" uid="uid://b5sg6rrccjuup" path="res://scripts/autoload/music.gd" id="1_05ggv"]
+[ext_resource type="AudioStream" uid="uid://21rb3ydykmti" path="res://audio/music/menu.ogg" id="2_mobtd"]
+[ext_resource type="AudioStream" uid="uid://6re0knuxw5n6" path="res://audio/music/bgm1.ogg" id="3_mobtd"]
+[ext_resource type="AudioStream" uid="uid://clixmqft6qn7d" path="res://audio/music/bgm2.ogg" id="4_keplp"]
+[ext_resource type="AudioStream" uid="uid://c083lsq20xs51" path="res://audio/music/bgm3.ogg" id="5_d6bcn"]
+[ext_resource type="AudioStream" uid="uid://bkowssohk30nf" path="res://audio/music/bgm4.ogg" id="6_okdju"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ibx2e"]
+stream_count = 4
+stream_0/stream = ExtResource("3_mobtd")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("4_keplp")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("5_d6bcn")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("6_okdju")
+stream_3/volume = 0.0
+
+[node name="Music" type="Node2D" unique_id=1501783432]
+process_mode = 3
+script = ExtResource("1_05ggv")
+
+[node name="MenuPlayer" type="AudioStreamPlayer" parent="." unique_id=1465776896]
+stream = ExtResource("2_mobtd")
+volume_db = -40.0
+autoplay = true
+bus = &"Music"
+
+[node name="GamePlayer" type="AudioStreamPlayer" parent="." unique_id=1524126881]
+stream = SubResource("AudioStreamSynchronized_ibx2e")
+volume_db = -10.0
+bus = &"Music"

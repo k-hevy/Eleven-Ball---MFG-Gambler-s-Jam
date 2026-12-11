@@ -27,3 +27,6 @@ extends Resource
 
 @export_group("Crank")
 @export var crank_per_hit := 0.5
+
+func eye_set() -> Dictionary:
+	return {&"idle": eyes_idle, &"angry": eyes_angry, &"hurt": eyes_hurt}

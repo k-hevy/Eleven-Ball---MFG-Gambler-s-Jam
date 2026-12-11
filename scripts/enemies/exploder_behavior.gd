@@ -51,7 +51,7 @@ func _tick_lit(e: Enemy, delta: float) -> void:
 	
 	var progress := 1.0 - _t / fuse_time
 	var flash := sin(Time.get_ticks_msec() * (0.02 + 0.04 * progress)) > 0.0
-	e.sprite.modulate = Color.WHITE if flash else Color.RED
+	e.sprite.self_modulate = Color.WHITE if flash else Color.RED
 	e.sprite.scale = Vector2.ONE * _base_scale * (1.0 + 0.5 * progress)
 
 	_panic_t -= delta
@@ -66,12 +66,12 @@ func _tick_lit(e: Enemy, delta: float) -> void:
 func _tick_burnout(e: Enemy, delta: float) -> void:
 	_t -= delta
 	# Keep scale back at normal and show a dim, scorched recovery tint
-	e.sprite.modulate = e.data.color.darkened(0.55)
+	e.sprite.self_modulate = e.data.color.darkened(0.55)
 
 	# Prevent immediate re-lighting while still flying outward from the blast
 	if _t <= 0.0 and not e.is_launched():
 		_state = State.CHASE
-		e.sprite.modulate = e.data.color
+		e.sprite.self_modulate = e.data.color
 
 
 func _panic_dir(e: Enemy) -> Vector2:
@@ -128,4 +128,4 @@ func _reset(e: Enemy) -> void:
 	_state = State.BURNOUT
 	_t = burnout_time
 	e.sprite.scale = Vector2.ONE * _base_scale
-	e.sprite.modulate = e.data.color.darkened(0.55)
+	e.sprite.self_modulate = e.data.color.darkened(0.55)

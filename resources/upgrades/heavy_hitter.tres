@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://b32tx835iumgo"]
 
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_7qnjy"]
+[ext_resource type="Texture2D" uid="uid://bivmee156dxaf" path="res://art/objects/card_img/img_heavy_hitter.png" id="1_ix4v4"]
 
 [resource]
 script = ExtResource("1_7qnjy")
+icon = ExtResource("1_ix4v4")
 title = "Heavy Hitter"
 description = "Dashes launch 15% harder"
 stat = 3

@@ -33,7 +33,7 @@ func _tick_chase(e : Enemy) -> void:
 
 func _tick_swell(e : Enemy, delta : float) -> void:
 	_t -= delta
-	e.sprite.modulate = Color.WHITE
+	e.self_modulate = Color.WHITE
 	e.sprite.scale = Vector2.ONE * _base_scale * (1.0 + 0.4 * (1.0 - _t / swell_time))
 	if _t <= 0.0:
 		_split(e)

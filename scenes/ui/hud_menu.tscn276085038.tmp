@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://367ye6ul6sqv"]
+
+[ext_resource type="Script" uid="uid://bq0hjkfgtfuf8" path="res://scripts/menu/hud.gd" id="1_hflnh"]
+[ext_resource type="PackedScene" uid="uid://mo2w4ul7hn0a" path="res://scenes/ui/hearts.tscn" id="2_eanca"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e4k04"]
+
+[sub_resource type="SystemFont" id="SystemFont_yte2n"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hflnh"]
+font = SubResource("SystemFont_yte2n")
+font_size = 24
+
+[node name="Hud" type="CanvasLayer" unique_id=1960305]
+script = ExtResource("1_hflnh")
+
+[node name="Timer" type="Timer" parent="." unique_id=1428077865]
+wait_time = 2.0
+autostart = true
+
+[node name="Control" type="Control" parent="." unique_id=1923012229]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=518200795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Control2" type="Control" parent="Control/VBoxContainer" unique_id=781170961]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="CrankLabel" type="Label" parent="Control/VBoxContainer" unique_id=1805416102]
+layout_mode = 2
+text = "CRANK"
+label_settings = SubResource("LabelSettings_e4k04")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1156148867]
+custom_minimum_size = Vector2(500, 20)
+custom_maximum_size = Vector2(600, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+value = 1.0
+rounded = true
+show_percentage = false
+
+[node name="Hearts" parent="Control/VBoxContainer" unique_id=541648072 instance=ExtResource("2_eanca")]
+layout_mode = 2
+alignment = 1
+heart_size = Vector2(24, 24)
+
+[node name="ScoreLabel" type="Label" parent="Control/VBoxContainer" unique_id=110637265]
+layout_mode = 2
+text = "SCORE"
+label_settings = SubResource("LabelSettings_hflnh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control/VBoxContainer" unique_id=5588682]
+custom_minimum_size = Vector2(0, 525)
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="Control/VBoxContainer" unique_id=104076036]
+layout_mode = 2
+text = "Press [p] to pause"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

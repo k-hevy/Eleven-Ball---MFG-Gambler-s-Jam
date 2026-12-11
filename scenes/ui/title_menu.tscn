@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://dtghvsokxnayb"]
 
 [ext_resource type="Script" uid="uid://be7yag353tc5h" path="res://scripts/menu/title.gd" id="1_4ignj"]
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_4uchd"]
+[ext_resource type="Texture2D" uid="uid://gd1dm440duqq" path="res://art/ui/title_background.png" id="2_o5ycs"]
+[ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="3_rn6uu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 96
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
 font_size = 36
-
-[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
-font_size = 22
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Title" type="Control" unique_id=562949150]
 layout_mode = 3
@@ -29,6 +33,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=97899906]
+position = Vector2(642.99994, 371)
+scale = Vector2(0.7896485, 0.7621528)
+texture = ExtResource("2_o5ycs")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=258102948]
 layout_mode = 1
 anchors_preset = 15
@@ -41,6 +50,9 @@ alignment = 1
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=246319882]
 layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("2_4uchd")
 text = "ELEVEN BALL"
 label_settings = SubResource("LabelSettings_g4v7s")
 horizontal_alignment = 1
@@ -48,13 +60,13 @@ vertical_alignment = 1
 
 [node name="Subtitle" type="Label" parent="VBoxContainer" unique_id=1889683218]
 layout_mode = 2
-text = "Subtitle"
+text = "Knock out every enemy!"
 label_settings = SubResource("LabelSettings_yf5fn")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=1666358028]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="Start" type="Button" parent="VBoxContainer" unique_id=399277059]
@@ -62,6 +74,8 @@ custom_minimum_size = Vector2(260, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
 text = "START"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1332374273]
@@ -69,17 +83,14 @@ custom_minimum_size = Vector2(260, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
 text = "QUIT
 "
 
-[node name="HowToLabel" type="Label" parent="VBoxContainer" unique_id=1888263073]
-layout_mode = 2
-text = "[WASD] Move      [HOLD LEFT CLICK] Charge      [RELEASE] Dash at the cursor
-Knock enemies into the pockets. The pockets are deadly for you too.
-Chain hits to crank the dial to 11."
-label_settings = SubResource("LabelSettings_57qmd")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Wobble" type="Node" parent="." unique_id=179894953]
+script = ExtResource("3_rn6uu")
+metadata/_custom_type_script = "uid://bg6uud2tx4hyg"
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_button_pressed"]

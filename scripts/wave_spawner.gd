@@ -18,7 +18,7 @@ extends Node2D
 
 @export var max_enemies := 40
 
-@export var final_wave := 2
+@export var final_wave := 11
 @export var final_max_enemies := 40
 
 var wave := 0
@@ -27,8 +27,13 @@ var waiting_for_pick := false
 
 
 func _ready() -> void:
+	Music.play_game()
+	wave = RunState.resume_wave
+	if wave >= final_wave - 1:
+		Crank.lock_overdrive()   # wave 11 needs the permanent overdrive the tease normally sets
 	upgrade_menu.picked.connect(_start_next_wave)
 	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	_start_next_wave()
 
 
@@ -53,9 +58,9 @@ func _start_next_wave() -> void:
 	var cap := final_max_enemies if wave >= final_wave else max_enemies
 	for data in _build_wave(wave):
 		while get_tree().get_nodes_in_group("enemy").size() >= cap:
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(0.3, false).timeout
 		_spawn(data)
-		await get_tree().create_timer(spawn_interval).timeout
+		await get_tree().create_timer(spawn_interval, false).timeout
 	spawning = false
 
 
@@ -112,5 +117,5 @@ func _fake_victory() -> void:
 		RunState.banner(tease_lines[i], tease_hold_times[i], tease_colors[i])
 		if i == tease_lines.size() - 1:
 			Crank.lock_overdrive()
-		await get_tree().create_timer(tease_hold_times[i]).timeout
+		await get_tree().create_timer(tease_hold_times[i], false).timeout
 	_start_next_wave()

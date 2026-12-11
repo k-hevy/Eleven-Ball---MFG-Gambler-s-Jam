@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dqgnkl3rhf658"]
+
+[ext_resource type="Script" uid="uid://tse8xokelvar" path="res://scripts/menu/tutorial.gd" id="1_k8r76"]
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_xlqdv"]
+[ext_resource type="Texture2D" uid="uid://5su0muolepdd" path="res://art/enemies/charger.png" id="3_6e533"]
+[ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="4_4de72"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpsjj"]
+bg_color = Color(0.105882354, 0.09411765, 0.19607843, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Theme" id="Theme_jpjvg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c27ap"]
+font_size = 32
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Tutorial" type="CanvasLayer" unique_id=815421110]
+script = ExtResource("1_k8r76")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=703564720]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70000005)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=945499680]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1790669470]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gpsjj")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=569635017]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1238069584]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1029325761]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xlqdv")
+theme_override_font_sizes/font_size = 32
+text = "TUTORIAL"
+horizontal_alignment = 1
+
+[node name="Pages" type="TabContainer" parent="Center/Panel/Margin/VBox" unique_id=2102807475]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 260)
+layout_mode = 2
+tab_alignment = 1
+current_tab = 0
+tabs_visible = false
+
+[node name="Page1" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Pages" unique_id=1048288996]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page1" unique_id=1972886371]
+layout_mode = 2
+texture = ExtResource("3_6e533")
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page1" unique_id=447232487]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = "MOVE & DASH: "
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page1" unique_id=1861135503]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = "WASD to move. Aim with the mouse. 
+Hold LEFT CLICK to charge, release to dash. You can't be hurt while dashing."
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Page2" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Pages" unique_id=1961632443]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page2" unique_id=804322206]
+layout_mode = 2
+texture = ExtResource("3_6e533")
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page2" unique_id=370726335]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = "KNOCK THEM OUT: "
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page2" unique_id=1608461966]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = "Launch enemies into the corner pockets. That's the only way they die. Don't fall in yourself!"
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Page3" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Pages" unique_id=922291209]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page3" unique_id=559291207]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+texture = ExtResource("3_6e533")
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page3" unique_id=1654293984]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = "CRANK IT TO 11:"
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page3" unique_id=712246450]
+layout_mode = 2
+theme = SubResource("Theme_jpjvg")
+theme_override_font_sizes/font_size = 32
+text = " Chains push the dial up. Whiffs and hits knock it down. Hit 11 for OVERDRIVE."
+label_settings = SubResource("LabelSettings_c27ap")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/VBox" unique_id=1261544433]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="SkipButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=1472209071]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SKIP"
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=2007061470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "BACK"
+
+[node name="NextButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons" unique_id=739520791]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "NEXT"
+
+[node name="Wobble" type="Node" parent="Center" unique_id=589103401]
+script = ExtResource("4_4de72")
+scale_amount = 0.015
+speed = 1.0
+metadata/_custom_type_script = "uid://bg6uud2tx4hyg"

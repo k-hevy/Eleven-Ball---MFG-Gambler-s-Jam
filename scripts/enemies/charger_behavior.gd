@@ -32,7 +32,6 @@ func tick(e : Enemy, delta : float) -> void:
 
 func _tick_chase(e : Enemy) -> void:
 	if e.is_stunned():
-		print("STUNNED")
 		return
 	e.chase()
 	var dist := e.global_position.distance_to(e.player.global_position)

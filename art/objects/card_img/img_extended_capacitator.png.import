@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u2hqpscs4b01"
-path="res://.godot/imported/bumper_blue.png-9c8f18c040bff87020d6b51d6bdbbd94.ctex"
+uid="uid://csgohtbsrim73"
+path="res://.godot/imported/img_extended_capacitator.png-efe878d2ffb4b11dde8ebfbe002ba751.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/objects/bumper_blue.png"
-dest_files=["res://.godot/imported/bumper_blue.png-9c8f18c040bff87020d6b51d6bdbbd94.ctex"]
+source_file="res://art/objects/card_img/img_extended_capacitator.png"
+dest_files=["res://.godot/imported/img_extended_capacitator.png-efe878d2ffb4b11dde8ebfbe002ba751.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

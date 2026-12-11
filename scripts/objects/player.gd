@@ -6,6 +6,13 @@ enum State { IDLE, CHARGING, DASHING }
 @onready var health : HealthComponent = $Health
 @onready var stats : StatModifiers = $Stats
 
+@export_group("Eyes")
+@export var eyes_idle: Texture2D   # drag idle.png / angry.png in the Inspector
+@export var eyes_angry: Texture2D
+@export var eyes_hurt: Texture2D
+@onready var eyes : Eyes = $Body/Eyes
+
+
 @export_group("Movement")
 @export var move_force := 1200.0
 @export var charge_move_multiplier := 0.4
@@ -41,6 +48,9 @@ func _ready() -> void:
 	var listener := AudioListener2D.new()
 	add_child(listener)
 	listener.make_current()
+	eyes.follow_mouse = true
+	eyes.setup({&"idle": eyes_idle, &"angry": eyes_angry, &"hurt": eyes_hurt})
+	for u in RunState.picked_upgrades: stats.apply(u)
 
 
 func _physics_process(delta: float) -> void:
@@ -67,7 +77,19 @@ func _physics_process(delta: float) -> void:
 		State.DASHING:
 			_process_dashing(delta)
 
+	if _state != State.IDLE:
+		eyes.set_state(&"angry")
+	elif health.is_invulnerable():
+		eyes.set_state(&"hurt")
+	else:
+		eyes.set_state(&"idle")
+	
 	_last_speed = speed_now
+	
+	linear_velocity = linear_velocity.limit_length(2200.0)
+	if not Rect2(-20, -20, 1340, 740).has_point(global_position):
+		global_position = global_position.clamp(Vector2(60, 60), Vector2(1240, 640))
+		linear_velocity *= 0.3	
 
 
 func is_invulnerable() -> bool:
@@ -148,7 +170,10 @@ func fall(hole := Vector2.INF) -> void:
 	Events.player_fell.emit(global_position)
 	get_tree().paused = true
 	await FallAnim.sink_paused(self, hole, fall_sink_time)
-	health.damage()          # may end the run, which shows the summary
+	print("BEFORE explosion play | _last explosion:", Time.get_ticks_msec() - Audio._last.get("explosion", -99999), " | stream count:", Audio._streams.get("explosion", []).size())
+	Audio.play("explosion", 1.0, 0.0)
+	# Temporarily comment out health.damage() to see if it cuts off the sound:
+	# health.damage()
 	if RunState.ended:
 		return
 	_respawn()

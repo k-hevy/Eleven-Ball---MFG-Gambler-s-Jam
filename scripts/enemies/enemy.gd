@@ -9,6 +9,7 @@ const CRANK_SPEED := 300.0      # min speed for a collision to add crank
 
 @onready var shape : CollisionShape2D = $CollisionShape2D
 @onready var sprite : Sprite2D = $Body
+@onready var eyes : Eyes = $Body/Eyes
 
 var _falling := false
 var behavior : EnemyBehavior
@@ -24,15 +25,16 @@ const SHAKE_MIN_SPEED := 150.0   # ignore tiny nudges below this speed
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
+	eyes.target = player
 	behavior = data.behavior.duplicate() if data.behavior else EnemyBehavior.new()
 	_apply_data()
 
 
+
 func setup(d: EnemyData) -> void:
-	$Body.texture = d.body_texture
-	$Eyes.texture = d.eyes_idle
-	# keep data around for swapping eyes later
 	data = d
+	$Body.texture = d.body_texture
+	$Body/Eyes.setup(d.eye_set())   # $ path, because the spawner calls this before add_child
 
 
 func _apply_data() -> void:
@@ -47,17 +49,29 @@ func _apply_data() -> void:
 
 func _physics_process(delta: float) -> void:
 
+	if is_stunned():
+		eyes.set_state(&"hurt")
+	elif player and global_position.distance_to(player.global_position) < 450.0:
+		eyes.set_state(&"angry")
+	else:
+		eyes.set_state(&"idle")
+	
 	if is_launched():
 		stun_timer = data.stun_time
 	else:
 		stun_timer = max(0.0, stun_timer - delta)
 
-	sprite.modulate = data.color.lightened(0.5) if is_stunned() else data.color
+	sprite.self_modulate = data.color.lightened(0.5) if is_stunned() else data.color
 
 	if player != null:
 		behavior.tick(self, delta)
 	
 	_last_speed = linear_velocity.length()
+	
+	linear_velocity = linear_velocity.limit_length(2200.0)
+	if not Rect2(-20, -20, 1340, 740).has_point(global_position):
+		global_position = global_position.clamp(Vector2(60, 60), Vector2(1240, 640))
+		linear_velocity *= 0.3
 
 
 func chase() -> void:

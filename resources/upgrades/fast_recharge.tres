@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://crnw81qtm8g8v"]
 
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_ei3et"]
+[ext_resource type="Texture2D" uid="uid://fcwuaggdbn5y" path="res://art/objects/card_img/img_fast_recharge.png" id="1_r6rbr"]
 
 [resource]
 script = ExtResource("1_ei3et")
+icon = ExtResource("1_r6rbr")
 title = "Fast Recharge"
 description = "Dash cooldown -15%"
 stat = 2

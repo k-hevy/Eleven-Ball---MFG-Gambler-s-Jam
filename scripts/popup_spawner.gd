@@ -63,8 +63,11 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 		return
 	var l := Label.new()
 	l.text = text
+	
 	if custom_font:
 		l.add_theme_font_override("font", custom_font)
+	else:
+		print("missing")
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)

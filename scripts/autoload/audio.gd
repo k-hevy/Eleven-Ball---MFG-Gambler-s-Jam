@@ -96,6 +96,7 @@ func _crank_pitch() -> float:
 
 func _make_player() -> AudioStreamPlayer2D:
 	var p := AudioStreamPlayer2D.new()
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
 	p.max_distance = max_distance
 	p.attenuation = attenuation
 	p.panning_strength = panning

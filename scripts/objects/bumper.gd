@@ -31,14 +31,14 @@ func _on_kick_body_entered(body: Node2D) -> void:
 	if not body is RigidBody2D:
 		return
 	var away := (body.global_position - global_position).normalized()
-	body.apply_central_impulse(away * kick * body.mass)
-	
+	var incoming := body.linear_velocity.length() as float
+	body.linear_velocity = away * maxf(kick, incoming * 1.1)
 	if body.is_in_group("enemy"):
 		Crank.add(crack_gain)
 		RunState.add_score(points)
 	Events.bumper_hit.emit(global_position)
 	_punch()
-	
+
 
 func _punch() -> void:
 	if _punch_tween and _punch_tween.is_valid():

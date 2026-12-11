@@ -1,3 +1,4 @@
+class_name Tutorial
 extends Node
 # Run-wide state and lifecycle. No UI lives here.
 
@@ -6,18 +7,24 @@ signal banner_requested(text: String, duration: float, color: Color)
 signal run_ended(victory: bool)
 signal score_gained(amount: int)
 
+var resume_wave := 0        # waves already cleared; 0 = fresh run
+var wave_start_score := 0
+var picked_upgrades: Array[UpgradeData] = []
+
 var score := 0
 var wave := 0
 var chain := 0
 var max_chain := 0
 var knockouts := 0
 var ended := false
+var tutorial_seen := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Events.enemy_fell.connect(func(_p): _bump_chain(); knockouts += 1)
 	Events.enemy_hit.connect(func(_p, _s): _bump_chain())
+	Events.wave_started.connect(func(_n): wave_start_score = score)
 	Crank.changed.connect(func(v): if v <= Crank.MIN_VALUE: chain = 0)
 
 
@@ -38,16 +45,21 @@ func end_run(victory: bool) -> void:
 	ended = true
 	Engine.time_scale = 1.0
 	get_tree().paused = true
+	resume_wave = 0 if victory else maxi(wave - 1, 0)
 	run_ended.emit(victory)
 
 
-func _reset() -> void:
+func _reset(keep := false) -> void:
 	ended = false
-	score = 0
 	wave = 0
 	chain = 0
 	max_chain = 0
 	knockouts = 0
+	score = wave_start_score if keep else 0
+	if not keep:
+		resume_wave = 0
+		picked_upgrades.clear()
+		wave_start_score = 0
 	score_changed.emit(score)
 	Crank.reset()
 	Audio.set_loop("charge", false)
@@ -56,16 +68,17 @@ func _reset() -> void:
 	get_tree().paused = false
 
 
-func restart() -> void:
-	_reset()
+func restart(keep_progress := false) -> void:
+	_reset(keep_progress)
 	Audio.play("restart")
-	get_tree().reload_current_scene()
-	get_tree().paused = true
+	Transition.reload()
+
 
 
 func go_to_title() -> void:
 	_reset()
-	get_tree().change_scene_to_file("res://scenes/title.tscn")
+	Transition.change_scene("res://scenes/ui/title_menu.tscn")
+
 
 
 func _bump_chain() -> void:

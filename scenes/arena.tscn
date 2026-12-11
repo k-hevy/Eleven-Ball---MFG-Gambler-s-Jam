@@ -5,30 +5,31 @@
 [ext_resource type="PackedScene" uid="uid://ctst12p7rx0gp" path="res://scenes/pocket.tscn" id="3_olpmc"]
 [ext_resource type="Script" uid="uid://cj60ofopq63dc" path="res://scripts/autoload/camera_shake.gd" id="4_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://claa4c371uxx3" path="res://scenes/wave_spawner.tscn" id="4_xdvfk"]
-[ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/hud.tscn" id="5_7ft05"]
-[ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/upgrade_menu.tscn" id="6_4ag8t"]
-[ext_resource type="Texture2D" uid="uid://u2hqpscs4b01" path="res://art/objects/bumper_blue.png" id="6_a43o1"]
-[ext_resource type="Texture2D" uid="uid://lc08amshf6g2" path="res://art/objects/bumper_green.png" id="7_ow1aj"]
-[ext_resource type="Texture2D" uid="uid://lg6j5knu2hhd" path="res://art/objects/bumper_red.png" id="8_6joey"]
+[ext_resource type="PackedScene" uid="uid://367ye6ul6sqv" path="res://scenes/ui/hud_menu.tscn" id="5_7ft05"]
+[ext_resource type="PackedScene" uid="uid://bn8havqckgmj6" path="res://scenes/ui/upgrade_menu.tscn" id="6_4ag8t"]
+[ext_resource type="Texture2D" uid="uid://u2hqpscs4b01" path="res://art/objects/bumpers/bumper_blue.png" id="6_a43o1"]
+[ext_resource type="Texture2D" uid="uid://lc08amshf6g2" path="res://art/objects/bumpers/bumper_green.png" id="7_ow1aj"]
+[ext_resource type="Texture2D" uid="uid://lg6j5knu2hhd" path="res://art/objects/bumpers/bumper_red.png" id="8_6joey"]
 [ext_resource type="PackedScene" uid="uid://j1mebd21dgbt" path="res://scenes/bumper.tscn" id="8_oexds"]
-[ext_resource type="Texture2D" uid="uid://ceynl8xjgu32d" path="res://art/objects/bumper_yellow.png" id="9_7wjmx"]
+[ext_resource type="Texture2D" uid="uid://ceynl8xjgu32d" path="res://art/objects/bumpers/bumper_yellow.png" id="9_7wjmx"]
 [ext_resource type="PackedScene" uid="uid://c8t0jedrk765o" path="res://scenes/overdrive_fx.tscn" id="9_41jku"]
-[ext_resource type="PackedScene" uid="uid://ccrx1npv8kwn5" path="res://scenes/run_menu.tscn" id="9_naajo"]
+[ext_resource type="PackedScene" uid="uid://ccrx1npv8kwn5" path="res://scenes/ui/run_menu.tscn" id="9_naajo"]
 [ext_resource type="Script" uid="uid://csfb0sblhx88p" path="res://scripts/popup_spawner.gd" id="10_41jku"]
-[ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/pause_menu.tscn" id="12_8vbsj"]
+[ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/ui/pause_menu.tscn" id="12_8vbsj"]
 [ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="17_ow1aj"]
+[ext_resource type="PackedScene" uid="uid://dqgnkl3rhf658" path="res://scenes/ui/tutorial.tscn" id="18_6joey"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7gw"]
-size = Vector2(1351, 54)
+size = Vector2(1351, 511.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(44.75, 751)
+size = Vector2(790.125, 751)
 
 [node name="Arena" type="Node2D" unique_id=631111559]
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=222064266]
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=569360344]
 texture = ExtResource("1_ajq0i")
 centered = false
 
@@ -42,19 +43,19 @@ offset_bottom = 666.0
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 
 [node name="Top Wall" type="CollisionShape2D" parent="Walls" unique_id=1445103837 groups=["wall"]]
-position = Vector2(649, -3)
+position = Vector2(653, -234)
 shape = SubResource("RectangleShape2D_ug7gw")
 
 [node name="Left Wall" type="CollisionShape2D" parent="Walls" unique_id=1573763469 groups=["wall"]]
-position = Vector2(-2.25, 342)
+position = Vector2(-375, 347)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Right Wall" type="CollisionShape2D" parent="Walls" unique_id=732636043 groups=["wall"]]
-position = Vector2(1305.375, 344.5)
+position = Vector2(1679, 369)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Bottom Wall" type="CollisionShape2D" parent="Walls" unique_id=933533152 groups=["wall"]]
-position = Vector2(649.5, 693)
+position = Vector2(650, 921)
 shape = SubResource("RectangleShape2D_ug7gw")
 
 [node name="Pockets" type="Node2D" parent="." unique_id=645579139]
@@ -124,7 +125,6 @@ enemies_root = NodePath("../Enemies")
 [node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
 
 [node name="UpgradeMenu" parent="." unique_id=6005457 instance=ExtResource("6_4ag8t")]
-visible = true
 
 [node name="Run" parent="." unique_id=2028891975 instance=ExtResource("9_naajo")]
 
@@ -137,6 +137,9 @@ banner_color = Color(1.1901761, 0.39958805, 0.39958805, 0.69411767)
 
 [node name="PopupSpawner" type="Node" parent="." unique_id=1132812255]
 script = ExtResource("10_41jku")
+color_high = Color(0.881324, 0.93929756, 0.39204487, 1)
 outline_color = Color(0.008236062, 0.082279004, 0.22536612, 1)
 custom_font = ExtResource("17_ow1aj")
 metadata/_custom_type_script = "uid://csfb0sblhx88p"
+
+[node name="Tutorial" parent="." unique_id=815421110 instance=ExtResource("18_6joey")]

@@ -20,6 +20,7 @@ behavior = SubResource("Resource_hlu42")
 display_name = "Exploder"
 color = Color(0.11742244, 0.04239355, 0.05774671, 1)
 radius = 18.0
+stun_time = 2.0
 max_walk_speed = 110.0
 mass = 0.7
 walk_force = 350.0

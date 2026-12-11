@@ -1,58 +1,142 @@
 [gd_scene format=3 uid="uid://cr174gk05xs8x"]
 
 [ext_resource type="Script" uid="uid://lrvogrgc307y" path="res://scripts/menu/upgrade_card.gd" id="1_62kwj"]
+[ext_resource type="Texture2D" uid="uid://cwgdb5ype02sq" path="res://art/objects/cards/card_blue.png" id="2_igsks"]
+[ext_resource type="Texture2D" uid="uid://n7bw8c7t7v3y" path="res://art/objects/cards/card_green.png" id="3_33rkj"]
+[ext_resource type="Texture2D" uid="uid://dd5whi0ctuvjw" path="res://art/objects/cards/card_red.png" id="4_sav2r"]
+[ext_resource type="Texture2D" uid="uid://b0b4ky1fedyc0" path="res://art/objects/cards/card_yellow.png" id="5_x5544"]
+[ext_resource type="Texture2D" uid="uid://csgohtbsrim73" path="res://art/objects/card_img/img_extended_capacitator.png" id="6_33rkj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ew4bf"]
-font_size = 15
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontFile" id="FontFile_wlhug"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+
+[sub_resource type="FontFile" id="FontFile_sav2r"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+cache/0/15/0/ascent = 0.0
+cache/0/15/0/descent = 0.0
+cache/0/15/0/underline_position = 0.0
+cache/0/15/0/underline_thickness = 0.0
+cache/0/15/0/scale = 1.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_2g4tv"]
+font = SubResource("FontFile_sav2r")
 font_size = 12
+font_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeCard" type="Button" unique_id=1724631500]
-custom_minimum_size = Vector2(140, 220)
+custom_minimum_size = Vector2(200, 300)
+custom_maximum_size = Vector2(100, 150)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -640.0
-offset_top = -360.0
-offset_right = -442.0
-offset_bottom = -85.0
+offset_left = -641.0
+offset_top = -372.5
+offset_right = -441.0
+offset_bottom = -72.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_62kwj")
+frames = Array[Texture2D]([ExtResource("2_igsks"), ExtResource("3_33rkj"), ExtResource("4_sav2r"), ExtResource("5_x5544")])
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=700922572]
+[node name="Frame" type="TextureRect" parent="." unique_id=1085265659]
+custom_minimum_size = Vector2(200, 300)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -25.0
-offset_right = 20.0
-offset_bottom = 25.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_right = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("2_igsks")
+expand_mode = 1
 
-[node name="Title" type="Label" parent="VBoxContainer" unique_id=230771014]
+[node name="Title" type="Label" parent="." unique_id=230771014]
 custom_minimum_size = Vector2(50, 0)
-layout_mode = 2
-text = "TITLETITLETITLETITLETITLETITLETITLETITLETITLETITLE"
+layout_mode = 0
+offset_left = -100.0
+offset_top = -74.5
+offset_right = 200.0
+offset_bottom = -11.5
+text = "TITLE"
 label_settings = SubResource("LabelSettings_ew4bf")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
-[node name="Description" type="Label" parent="VBoxContainer" unique_id=1702389336]
+[node name="Description" type="Label" parent="." unique_id=1702389336]
 custom_minimum_size = Vector2(120, 100)
-layout_mode = 2
-text = "DESCRIPTION DESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTION"
+layout_mode = 0
+offset_left = -24.0
+offset_top = 126.5
+offset_right = 127.0
+offset_bottom = 226.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontFile_wlhug")
+text = "DESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTION"
 label_settings = SubResource("LabelSettings_2g4tv")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Icon" type="TextureRect" parent="." unique_id=20512409]
+custom_minimum_size = Vector2(50, 150)
+layout_mode = 0
+offset_left = -63.0
+offset_top = -27.5
+offset_right = 164.0
+offset_bottom = 122.5
+mouse_filter = 2
+texture = ExtResource("6_33rkj")
+expand_mode = 1
+stretch_mode = 5

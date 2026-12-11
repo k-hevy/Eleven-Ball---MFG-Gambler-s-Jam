@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://du804owo1huht"]
 
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_5ik6b"]
+[ext_resource type="Texture2D" uid="uid://b0usdb7l0awoj" path="res://art/objects/card_img/img_quick_feet.png" id="1_7ci4m"]
 
 [resource]
 script = ExtResource("1_5ik6b")
+icon = ExtResource("1_7ci4m")
 title = "Charge Time"
 description = "Charge time -20%"
 stat = 7

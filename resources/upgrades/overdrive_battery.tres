@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://dgjvkphr1nr4d"]
 
+[ext_resource type="Texture2D" uid="uid://dxmxtkkggv7wq" path="res://art/objects/card_img/img_overdrive_battery.png" id="1_tx6wr"]
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_yptp2"]
 
 [resource]
 script = ExtResource("1_yptp2")
+icon = ExtResource("1_tx6wr")
 title = "Overdrive Battery"
 description = "Overdrive lasts 2s longer"
 amount = 2.0

@@ -22,7 +22,7 @@ func tick(e: Enemy, delta: float) -> void:
 		e.sprite.scale = Vector2.ONE * base * (1.0 + 0.35 * p)
 		var adult: EnemyData = load(adult_path)
 		var pulse := sin(Time.get_ticks_msec() * (0.01 + 0.03 * p)) > 0.0
-		e.sprite.modulate = adult.color if pulse else e.data.color
+		e.sprite.self_modulate = adult.color if pulse else e.data.color
 	if left <= 0.0:
 		_grow(e)
 

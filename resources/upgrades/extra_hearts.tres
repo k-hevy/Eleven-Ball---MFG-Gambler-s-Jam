@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://buyqrpo5640qh"]
 
 [ext_resource type="Script" uid="uid://c81jiufbngtha" path="res://scripts/menu/upgrade_data.gd" id="1_0lqa2"]
+[ext_resource type="Texture2D" uid="uid://krsv7vr0a3y0" path="res://art/objects/card_img/img_extra_hearts.png" id="1_tgt5c"]
 
 [resource]
 script = ExtResource("1_0lqa2")
+icon = ExtResource("1_tgt5c")
 title = "Extra Hearts"
 description = "An additional heart starting each round
 "
