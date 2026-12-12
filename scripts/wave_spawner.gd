@@ -5,6 +5,8 @@ extends Node2D
 @export var tease_colors : Array[Color] = [Color("ffd34d"), Color("ff3b3b"), Color("ffd34d"), Color("ffd34d"), Color("ff3b3b")]
 @export var tease_hold_times : PackedFloat32Array = [2.6, 1.8, 2.5, 1.0, 5.0]
 
+@export var banner_font : Font
+@export var pocket_clearance := 100.0
 @export var min_spawning_distance := 300.0
 @export var bumper_clearance := 48.0
 
@@ -82,7 +84,7 @@ func _spawn(data : EnemyData) -> void:
 	enemy.setup(data)
 	enemy.global_position = _random_spawn_point()
 	enemies_root.add_child(enemy)
-	Audio.play("spawn", randf_range(0.9, 1.2), -10.0, enemy.global_position)
+	Audio.play("spawn", randf_range(0.9, 1.2), -16.0, enemy.global_position)
 
 
 func _random_spawn_point() -> Vector2:
@@ -97,6 +99,12 @@ func _random_spawn_point() -> Vector2:
 		if player != null and p.distance_to(player.global_position) < min_spawning_distance:
 			continue
 		if not _is_clear_of_bumpers(p, bumpers):
+			continue
+		var near_pocket := false
+		for pocket in get_tree().get_nodes_in_group("pocket"):
+			if p.distance_to((pocket as Node2D).global_position) < pocket_clearance:
+				near_pocket = true
+		if near_pocket:
 			continue
 			
 		return p

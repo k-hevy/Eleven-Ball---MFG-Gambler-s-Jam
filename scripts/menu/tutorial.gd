@@ -6,6 +6,9 @@ extends CanvasLayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	for b in find_children("*", "Button"):
+		b.mouse_entered.connect(func(): Audio.play("ui_hover", 1.0, -8.0))
+		b.pressed.connect(func(): Audio.play("ui_click"))
 	if RunState.tutorial_seen:
 		queue_free()
 		return

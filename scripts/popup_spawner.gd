@@ -6,6 +6,9 @@ extends Node
 @export var show_score := true
 @export var score_size := 30
 
+@export var color_ramp : Gradient     # left = dial 1, right = dial 11
+@export var score_color := Color("ffd34d")
+
 @export_group("Combo popups")
 @export var milestones : PackedInt32Array = [3, 5, 8, 12, 16, 20, 30, 50, 70, 90, 100, 111]
 @export var combo_text := "COMBO x%d!"
@@ -37,9 +40,9 @@ func _ready() -> void:
 
 
 func _on_event(pos: Vector2, fell: bool) -> void:
-	var tint := color_low.lerp(color_high, Crank.normalized())
+	var tint := _tint()
 	if fell and show_score and _pending_score > 0:
-		_spawn(pos, "+%d" % _pending_score, score_size, tint)
+		_spawn(pos, "+%d" % _pending_score, score_size, score_color)
 		_pending_score = 0
 
 	var c := RunState.chain
@@ -64,11 +67,6 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 	var l := Label.new()
 	l.text = text
 	
-	if custom_font:
-		l.add_theme_font_override("font", custom_font)
-	else:
-		print("missing")
-	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_color_override("font_outline_color", outline_color)
@@ -79,7 +77,8 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 	scene.add_child(l)
 	l.reset_size()
 	l.pivot_offset = l.size / 2.0
-	l.global_position = pos - l.size / 2.0
+	l.global_position = pos + Vector2(randf_range(-24.0, 24.0), randf_range(-12.0, 12.0)) - l.size / 2.0
+	l.rotation = deg_to_rad(randf_range(-8.0, 8.0))
 	l.scale = Vector2.ONE * 0.4
 
 	var s := l.create_tween()
@@ -89,3 +88,9 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 	m.tween_property(l, "global_position:y", l.global_position.y - rise, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	m.tween_property(l, "modulate:a", 0.0, duration * 0.4).set_delay(duration * 0.6)
 	m.chain().tween_callback(l.queue_free)
+
+
+func _tint() -> Color:
+	if color_ramp == null:
+		return color_low.lerp(color_high, Crank.normalized())
+	return color_ramp.sample(Crank.normalized())

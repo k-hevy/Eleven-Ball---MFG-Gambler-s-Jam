@@ -11,12 +11,12 @@ outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2x6jx"]
-font_size = 32
+font_size = 40
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ebd6c"]
-font_size = 24
+font_size = 32
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
@@ -85,10 +85,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Control" type="Control" parent="Control/VBoxContainer" unique_id=5588682]
-custom_minimum_size = Vector2(0, 470)
+modulate = Color(1, 1, 1, 0.8)
+custom_minimum_size = Vector2(0, 460)
 layout_mode = 2
 
 [node name="HintLabel" type="Label" parent="Control/VBoxContainer" unique_id=104076036]
+modulate = Color(1, 1, 1, 0.5)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Press [p] to pause"

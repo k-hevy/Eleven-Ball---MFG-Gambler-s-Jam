@@ -7,8 +7,8 @@
 script = ExtResource("1_7qnjy")
 icon = ExtResource("1_ix4v4")
 title = "Heavy Hitter"
-description = "Dashes launch 15% harder"
+description = "Dashes launch 10% harder"
 stat = 3
-amount = 0.15
-max_stacks = 5
+amount = 0.1
+max_stacks = 3
 metadata/_custom_type_script = "uid://c81jiufbngtha"

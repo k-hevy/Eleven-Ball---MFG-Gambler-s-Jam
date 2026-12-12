@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c8t0jedrk765o"]
 
 [ext_resource type="Script" uid="uid://u225g3a012oo" path="res://scripts/overdrive_fx.gd" id="1_dbc6u"]
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_6i7ep"]
 
 [node name="OverdriveFx" type="CanvasLayer" unique_id=801609004]
 layer = 5
 script = ExtResource("1_dbc6u")
+banner_font = ExtResource("2_6i7ep")
 glow_speed = 8.0
 edge_color = Color(1, 0.628348, 0.5685075, 1)
 edge_strobe_speed = 4.0

@@ -16,6 +16,7 @@
 script = ExtResource("1_plxom")
 pool = Array[ExtResource("2_fpfux")]([ExtResource("3_wlhug"), ExtResource("4_xigjm"), ExtResource("5_2o13q"), ExtResource("6_8ir8l"), ExtResource("7_70xgw"), ExtResource("8_qk78g"), ExtResource("9_xb4tq"), ExtResource("10_2s6n4")])
 card_scene = ExtResource("11_u0k3r")
+choices_count = null
 
 [node name="Control" type="Control" parent="." unique_id=2020238569]
 layout_mode = 3

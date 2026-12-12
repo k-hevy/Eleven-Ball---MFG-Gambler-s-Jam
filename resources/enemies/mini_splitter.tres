@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="1_silnv"]
 [ext_resource type="Texture2D" uid="uid://cha442cfwnxd3" path="res://art/enemies/Grower.png" id="2_0ng0m"]
 [ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="3_ewhk4"]
+[ext_resource type="Texture2D" uid="uid://4r5eqmd7h6qw" path="res://art/eyes/killed.png" id="4_e8lke"]
+[ext_resource type="Texture2D" uid="uid://xof3xa4q2bqw" path="res://art/eyes/hurtt.png" id="4_ewhk4"]
 [ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="4_rsrej"]
 
 [sub_resource type="Resource" id="Resource_h7yqw"]
@@ -16,7 +18,8 @@ script = ExtResource("1_silnv")
 body_texture = ExtResource("2_0ng0m")
 eyes_idle = ExtResource("4_rsrej")
 eyes_angry = ExtResource("3_ewhk4")
-eyes_hurt = ExtResource("3_ewhk4")
+eyes_hurt = ExtResource("4_ewhk4")
+eyes_dead = ExtResource("4_e8lke")
 behavior = SubResource("Resource_h7yqw")
 display_name = "mini_splitter"
 color = Color(0.76954937, 1, 0.7290211, 1)

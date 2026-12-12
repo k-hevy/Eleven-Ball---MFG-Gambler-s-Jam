@@ -16,6 +16,9 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="LabelSettings" id="LabelSettings_7dor3"]
+font_size = 32
+
 [node name="EndMenu" unique_id=710295450 instance=ExtResource("1_6jrcj")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=1021527155]
@@ -24,7 +27,7 @@ position = Vector2(638.5, 358.50003)
 scale = Vector2(0.6880208, 0.712037)
 texture = ExtResource("2_8ch8s")
 
-[node name="Panel" parent="Center" parent_id_path=PackedInt32Array(843325016) index="0" unique_id=1926692316]
+[node name="Panel" parent="Center" parent_id_path=PackedInt32Array(843325016) index="0" unique_id=540002932]
 theme_override_styles/panel = SubResource("StyleBoxFlat_a3v2l")
 
 [node name="Title" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="0" unique_id=735973234]
@@ -34,6 +37,7 @@ text = "ELEVEN BALL ClEARED"
 [node name="Story" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="1" unique_id=628439713]
 theme_override_font_sizes/font_size = 24
 text = "You defeated all the waves, thankyou for playing!"
+label_settings = SubResource("LabelSettings_7dor3")
 horizontal_alignment = 1
 vertical_alignment = 1
 

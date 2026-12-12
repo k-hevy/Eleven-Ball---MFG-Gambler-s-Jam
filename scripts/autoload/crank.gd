@@ -99,7 +99,8 @@ func _window() -> float:
 
 func _set_value(new_value: float) -> void:
 	var old := value
-	value = clampf(new_value, MIN_VALUE, MAX_VALUE)
+	var clamped := clampf(new_value, MIN_VALUE, MAX_VALUE)
+	value = clamped
 	if value != old:
 		changed.emit(value)
 

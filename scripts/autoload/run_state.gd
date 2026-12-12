@@ -1,4 +1,3 @@
-class_name Tutorial
 extends Node
 # Run-wide state and lifecycle. No UI lives here.
 
@@ -64,8 +63,6 @@ func _reset(keep := false) -> void:
 	Crank.reset()
 	Audio.set_loop("charge", false)
 	Audio.set_loop("roll", false)
-	Engine.time_scale = 1.0
-	get_tree().paused = false
 
 
 func restart(keep_progress := false) -> void:

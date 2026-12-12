@@ -17,6 +17,7 @@ func _ready() -> void:
 func open() -> void:
 	
 	var player := get_tree().get_first_node_in_group("player") as Player
+	player.reset_after_menu()
 	var options := pool.filter(func(u): return player.stats.can_offer(u))
 	if options.is_empty():
 		picked.emit()
@@ -41,5 +42,6 @@ func _on_picked(upgrade: UpgradeData) -> void:
 		child.queue_free()
 	hide()
 	get_tree().paused = false
+	player.reset_after_menu()
 	picked.emit()
 	Audio.play("upgrade")

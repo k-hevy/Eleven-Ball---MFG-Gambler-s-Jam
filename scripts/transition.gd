@@ -8,6 +8,8 @@ func change_scene(path: String) -> void:
 	$AnimationPlayer.play("fade_out")
 	await $AnimationPlayer.animation_finished
 	get_tree().change_scene_to_file(path)
+	get_tree().paused = false
+	Engine.time_scale = 1.0
 	$AnimationPlayer.play("fade_in")
 
 func reload() -> void:

@@ -1,7 +1,7 @@
 class_name HealthComponent
 extends Node2D
 
-signal changed(hearts: int)
+signal changed(hearts: int, max_hearts: int)
 signal damaged
 signal died
 
@@ -41,4 +41,4 @@ func heal_full() -> void:
 func add_max(amount: int) -> void:
 	max_hearts += amount
 	hearts += amount
-	changed.emit(hearts)
+	changed.emit(hearts, max_hearts)

@@ -11,6 +11,7 @@ const CRANK_SPEED := 300.0      # min speed for a collision to add crank
 @onready var sprite : Sprite2D = $Body
 @onready var eyes : Eyes = $Body/Eyes
 
+var _last_hit_ms := 0
 var _falling := false
 var behavior : EnemyBehavior
 var stun_timer := 0.0
@@ -44,7 +45,7 @@ func _apply_data() -> void:
 	var circle := CircleShape2D.new()
 	circle.radius = data.radius
 	shape.shape = circle
-	sprite.scale = Vector2.ONE * (data.radius * 2.0 / 128.0)
+	sprite.scale = Vector2.ONE * (data.radius * 2.0 / 117.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -104,7 +105,8 @@ func _on_body_entered(body: Node) -> void:
 	if linear_velocity.length() >= CRANK_SPEED:
 		Crank.add(data.crank_per_hit)
 	
-	if body.is_in_group("enemy") and impact_speed >= SHAKE_MIN_SPEED:
+	if body.is_in_group("enemy") and impact_speed >= SHAKE_MIN_SPEED and Time.get_ticks_msec() - _last_hit_ms > 150:
+		_last_hit_ms = Time.get_ticks_msec()
 		var strength := clampf((impact_speed - SHAKE_MIN_SPEED) / (SHAKE_MAX_SPEED - SHAKE_MIN_SPEED), 0.0, 1.0)
 		var hit_pos := (global_position + (body as Node2D).global_position) * 0.5
 		Events.enemy_hit.emit(hit_pos, strength)
@@ -126,6 +128,7 @@ func fall(hole := Vector2.INF) -> void:
 	if _falling:
 		return
 	_falling = true
+	eyes.set_state(&"dead")
 	behavior.on_fall(self)
 	Crank.add(1)
 	RunState.add_score(data.points)

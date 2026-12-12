@@ -9,6 +9,10 @@ extends Resource
 @export var eyes_hurt: Texture2D
 
 
+@export var eyes_alert: Texture2D   # charger windup / bomber lit
+@export var eyes_dead: Texture2D    # falling into a pocket
+
+
 @export var behavior : EnemyBehavior
 
 @export var display_name := "Grunt"
@@ -29,4 +33,4 @@ extends Resource
 @export var crank_per_hit := 0.5
 
 func eye_set() -> Dictionary:
-	return {&"idle": eyes_idle, &"angry": eyes_angry, &"hurt": eyes_hurt}
+	return {&"idle": eyes_idle, &"angry": eyes_angry, &"hurt": eyes_hurt, &"alert": eyes_alert, &"dead": eyes_dead}

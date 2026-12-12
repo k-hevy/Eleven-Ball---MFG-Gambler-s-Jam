@@ -6,6 +6,7 @@ enum State { IDLE, CHARGING, DASHING }
 @onready var health : HealthComponent = $Health
 @onready var stats : StatModifiers = $Stats
 
+
 @export_group("Eyes")
 @export var eyes_idle: Texture2D   # drag idle.png / angry.png in the Inspector
 @export var eyes_angry: Texture2D
@@ -28,6 +29,7 @@ enum State { IDLE, CHARGING, DASHING }
 @export var fall_sink_time := 0.55
 @export var fall_pop_time := 0.35
 
+var _unpause_timer := 0.0
 var respawn_point := Vector2.ZERO
 var power_multiplier := 1.0
 
@@ -54,6 +56,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
+	_unpause_timer = maxf(0.0, _unpause_timer - delta)
 	var speed_now := linear_velocity.length()
 
 	for body in get_colliding_bodies():
@@ -85,6 +89,7 @@ func _physics_process(delta: float) -> void:
 		eyes.set_state(&"idle")
 	
 	_last_speed = speed_now
+	Audio.set_loop("roll", speed_now > 80.0 and not _falling, remap(clampf(speed_now, 0.0, 1200.0), 0.0, 1200.0, 0.8, 1.5), -18.0)
 	
 	linear_velocity = linear_velocity.limit_length(2200.0)
 	if not Rect2(-20, -20, 1340, 740).has_point(global_position):
@@ -102,13 +107,14 @@ func _move_input() -> Vector2:
 
 func _process_moving() -> void:
 	apply_central_force(move_force * _move_input())
-	if Input.is_action_just_pressed("dash") and _cooldown <= 0.0:
+	if _unpause_timer <= 0.0 and Input.is_action_just_pressed("dash") and _cooldown <= 0.0:
 		_enter_charging()
 
 
 func _process_charging(delta: float) -> void:
 	apply_central_force(move_force * _move_input() * charge_move_multiplier)
 	_charge = minf(_charge + delta / charge_time, 1.0)
+	Audio.set_loop("charge", true, lerpf(0.8, 1.6, _charge), -8.0)
 	if Input.is_action_just_released("dash"):
 		_enter_dashing()
 
@@ -122,9 +128,11 @@ func _process_dashing(delta: float) -> void:
 func _enter_charging() -> void:
 	_state = State.CHARGING
 	_charge = 0.0
+	Audio.set_loop("charge", true, 0.8, -8.0)
 
 
 func _enter_dashing() -> void:
+	Audio.set_loop("charge", false)
 	_state = State.DASHING
 	_dash_timer = dash_duration
 	_cooldown = 0.0 if Crank.overdrive else dash_cooldown
@@ -137,6 +145,7 @@ func _enter_dashing() -> void:
 		power *= 1.4
 	linear_velocity = direction * power
 	Audio.play("dash", lerpf(0.85, 1.3, _charge), 0.0, global_position)
+	
 
 
 func _exit_dashing() -> void:
@@ -170,19 +179,19 @@ func fall(hole := Vector2.INF) -> void:
 	Events.player_fell.emit(global_position)
 	get_tree().paused = true
 	await FallAnim.sink_paused(self, hole, fall_sink_time)
-	print("BEFORE explosion play | _last explosion:", Time.get_ticks_msec() - Audio._last.get("explosion", -99999), " | stream count:", Audio._streams.get("explosion", []).size())
-	Audio.play("explosion", 1.0, 0.0)
-	# Temporarily comment out health.damage() to see if it cuts off the sound:
-	# health.damage()
+	health.damage()
 	if RunState.ended:
 		return
 	_respawn()
 	await FallAnim.pop_in_paused(self, fall_pop_time)
+	Audio.play("thump", randf_range(0.95, 1.05), 0.0, global_position)
+	Fx.smoke(hole if hole != Vector2.INF else global_position)
 	_falling = false
 	get_tree().paused = false
 
 
 func _respawn() -> void:
+	Audio.set_loop("charge", false)
 	_state = State.IDLE
 	linear_velocity = Vector2.ZERO
 	set_deferred("global_position", respawn_point)
@@ -190,8 +199,9 @@ func _respawn() -> void:
 
 
 func _on_wave_started(_number: int) -> void:
-	_respawn()
+	Audio.set_loop("charge", false)
 	health.heal_full()
+
 
 func charge_ratio() -> float:
 	return _charge if _state == State.CHARGING else 0.0
@@ -203,3 +213,10 @@ func is_charging() -> bool:
 
 func is_dashing() -> bool:
 	return _state == State.DASHING
+
+
+func reset_after_menu() -> void:
+	_state = State.IDLE
+	_charge = 0.0
+	_unpause_timer = 0.12
+	Audio.set_loop("charge", false)

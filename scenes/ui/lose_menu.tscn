@@ -16,6 +16,9 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="LabelSettings" id="LabelSettings_qlftp"]
+font_size = 32
+
 [node name="EndMenu" unique_id=710295450 instance=ExtResource("1_d025o")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=1505121326]
@@ -24,7 +27,7 @@ position = Vector2(632, 358)
 scale = Vector2(0.75, 0.77962965)
 texture = ExtResource("2_35fgp")
 
-[node name="Panel" parent="Center" parent_id_path=PackedInt32Array(843325016) index="0" unique_id=1926692316]
+[node name="Panel" parent="Center" parent_id_path=PackedInt32Array(843325016) index="0" unique_id=540002932]
 theme_override_styles/panel = SubResource("StyleBoxFlat_53mlp")
 
 [node name="Title" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="0" unique_id=735973234]
@@ -33,6 +36,7 @@ text = "KNOCKED OUT"
 
 [node name="Story" parent="Center/Panel/Margin/VBox" parent_id_path=PackedInt32Array(691791178) index="1" unique_id=628439713]
 text = "You got knocked out!"
+label_settings = SubResource("LabelSettings_qlftp")
 horizontal_alignment = 1
 vertical_alignment = 1
 

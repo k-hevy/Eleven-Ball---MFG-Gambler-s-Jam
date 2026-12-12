@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://cb7jabjjbc1p" path="res://scripts/objects/pocket.gd" id="1_o3jhw"]
 [ext_resource type="Texture2D" uid="uid://dwpuxdwui3yca" path="res://art/objects/pocket.png" id="2_2q6p7"]
 
+[sub_resource type="Gradient" id="Gradient_2q6p7"]
+offsets = PackedFloat32Array(0.2616279, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4nhtd"]
+gradient = SubResource("Gradient_2q6p7")
+fill = 1
+fill_from = Vector2(0.525641, 0.47008547)
+fill_to = Vector2(0.8632479, 0.22649573)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 33.06055
 
-[node name="Pocket" type="Area2D" unique_id=259806868]
+[node name="Pocket" type="Area2D" unique_id=259806868 groups=["pockets"]]
 script = ExtResource("1_o3jhw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=989156638]
@@ -14,8 +24,20 @@ position = Vector2(9.536743e-07, 2.1250052)
 scale = Vector2(0.36523438, 0.39746097)
 texture = ExtResource("2_2q6p7")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=524454299]
+show_behind_parent = true
+position = Vector2(-3.9999998, 7.0000005)
+scale = Vector2(1.7788086, 1.6784667)
+texture = SubResource("GradientTexture2D_4nhtd")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=913651544]
+show_behind_parent = true
+position = Vector2(9.536743e-07, 2.1250052)
+scale = Vector2(0.36523438, 0.39746097)
+texture = ExtResource("2_2q6p7")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262396747]
-position = Vector2(0, 1)
+position = Vector2(-1, 2)
 shape = SubResource("CircleShape2D_57qmd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

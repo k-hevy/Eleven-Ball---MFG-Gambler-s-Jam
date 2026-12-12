@@ -7,21 +7,22 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
+radius = 11.0
 
 [node name="Enemy" type="RigidBody2D" unique_id=1468456205 groups=["enemy"]]
 physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+lock_rotation = true
 continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_md0e3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108350126]
-shape = SubResource("RectangleShape2D_g4v7s")
+shape = SubResource("CircleShape2D_5uy6h")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1394170232]
 position = Vector2(4.7683716e-07, -4.7683716e-07)
-rotation = 3.1415927
 scale = Vector2(0.20554617, 0.18749562)
 texture = ExtResource("2_5uy6h")
 

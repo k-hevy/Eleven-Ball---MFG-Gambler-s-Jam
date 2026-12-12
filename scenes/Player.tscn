@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://dyowe7m0yqh7x" path="res://scripts/components/dash_ghost.gd" id="6_smehm"]
 [ext_resource type="Script" uid="uid://ba6cp5wejpj3t" path="res://scripts/components/charge_zoom.gd" id="7_ur7pv"]
 [ext_resource type="Script" uid="uid://c8lqvovtemr8c" path="res://scripts/components/charge_fx.gd" id="8_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://ckmgamhy7db6t" path="res://art/ui/smoke.png" id="13_f1ej7"]
+[ext_resource type="Script" uid="uid://bqvqchjxf4aib" path="res://scripts/walk_smoke.gd" id="13_jej6c"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 friction = 0.0
@@ -21,6 +23,10 @@ bounce = 0.8
 radius = 14.0
 
 [sub_resource type="GDScript" id="GDScript_g2els"]
+
+[sub_resource type="Gradient" id="Gradient_f1ej7"]
+offsets = PackedFloat32Array(0.20454545, 0.5113636)
+colors = PackedColorArray(0.78352344, 0.7835234, 0.7835234, 1, 1, 1, 1, 0)
 
 [node name="Player" type="RigidBody2D" unique_id=953388533 groups=["player"]]
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
@@ -72,5 +78,19 @@ metadata/_custom_type_script = "uid://ba6cp5wejpj3t"
 [node name="ChargeFx" type="Node" parent="." unique_id=1311220294]
 script = ExtResource("8_y4r1p")
 metadata/_custom_type_script = "uid://c8lqvovtemr8c"
+
+[node name="WalkSmoke" type="CPUParticles2D" parent="." unique_id=1241776577]
+show_behind_parent = true
+position = Vector2(0, 10)
+amount = 10
+texture = ExtResource("13_f1ej7")
+lifetime = 0.5
+direction = Vector2(0, 1)
+gravity = Vector2(0, -60)
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_f1ej7")
+script = ExtResource("13_jej6c")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

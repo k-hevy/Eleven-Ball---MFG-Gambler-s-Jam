@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://nfi8fcciysho"]
+
+[ext_resource type="Texture2D" uid="uid://ckmgamhy7db6t" path="res://art/ui/smoke.png" id="1_4nhtd"]
+[ext_resource type="Script" uid="uid://b12blwdkmfbpw" path="res://scripts/smoke_puff.gd" id="1_nv7l1"]
+
+[sub_resource type="Curve" id="Curve_nv7l1"]
+_data = [Vector2(0.23711342, 0.30337083), 0.0, 0.0, 0, 0, Vector2(0.90721655, 0.8988764), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="FxSmoke" type="CPUParticles2D" unique_id=307562684]
+z_index = 10
+texture = ExtResource("1_4nhtd")
+lifetime = 0.7
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, -50)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+damping_min = 30.0
+damping_max = 30.0
+scale_amount_min = 0.4
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_nv7l1")
+script = ExtResource("1_nv7l1")

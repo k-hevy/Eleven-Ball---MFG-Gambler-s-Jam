@@ -9,7 +9,8 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_ew4bf"]
 font_size = 20
-font_color = Color(0, 0, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FontFile" id="FontFile_wlhug"]
 subpixel_positioning = 0
@@ -63,11 +64,21 @@ cache/0/15/0/descent = 0.0
 cache/0/15/0/underline_position = 0.0
 cache/0/15/0/underline_thickness = 0.0
 cache/0/15/0/scale = 1.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
+cache/0/20/0/ascent = 0.0
+cache/0/20/0/descent = 0.0
+cache/0/20/0/underline_position = 0.0
+cache/0/20/0/underline_thickness = 0.0
+cache/0/20/0/scale = 1.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_2g4tv"]
 font = SubResource("FontFile_sav2r")
-font_size = 12
-font_color = Color(0, 0, 0, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeCard" type="Button" unique_id=1724631500]
 custom_minimum_size = Vector2(200, 300)
@@ -104,10 +115,10 @@ expand_mode = 1
 [node name="Title" type="Label" parent="." unique_id=230771014]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 0
-offset_left = -100.0
-offset_top = -74.5
-offset_right = 200.0
-offset_bottom = -11.5
+offset_left = -99.0
+offset_top = -78.5
+offset_right = 201.0
+offset_bottom = -15.5
 text = "TITLE"
 label_settings = SubResource("LabelSettings_ew4bf")
 horizontal_alignment = 1
@@ -117,10 +128,10 @@ autowrap_mode = 1
 [node name="Description" type="Label" parent="." unique_id=1702389336]
 custom_minimum_size = Vector2(120, 100)
 layout_mode = 0
-offset_left = -24.0
-offset_top = 126.5
-offset_right = 127.0
-offset_bottom = 226.5
+offset_left = -23.0
+offset_top = 103.5
+offset_right = 128.0
+offset_bottom = 203.5
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontFile_wlhug")
 text = "DESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTION"

@@ -19,7 +19,7 @@ func set_state(s: StringName) -> void:
 	if s == _state:
 		return
 	_state = s
-	texture = textures.get(s, textures.get(&"idle"))
+	texture = textures.get(s) if textures.get(s) != null else textures.get(&"idle")
 
 func _process(delta: float) -> void:
 	var body := get_parent() as Node2D

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn3ywlevfloat" path="res://scripts/wave_spawner.gd" id="1_ab10t"]
 [ext_resource type="PackedScene" uid="uid://bptb7y4o3b6q" path="res://scenes/enemy.tscn" id="2_a3crk"]
+[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_vx3d8"]
 [ext_resource type="Script" uid="uid://bsr1j0vrxk5on" path="res://scripts/wave_entry.gd" id="3_m5u0p"]
 [ext_resource type="Resource" uid="uid://bh4lhywvktnwo" path="res://resources/enemies/grunt.tres" id="3_pu1r8"]
 [ext_resource type="Resource" uid="uid://dyn144wxrg2l5" path="res://resources/enemies/heavy.tres" id="4_m5u0p"]
@@ -13,15 +14,16 @@
 script = ExtResource("3_m5u0p")
 enemy = ExtResource("3_pu1r8")
 first_wave = 0
+last_wave = 6
 base_count = 2
-per_wave = 0.7
+per_wave = 0.5
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
 [sub_resource type="Resource" id="Resource_vtds5"]
 script = ExtResource("3_m5u0p")
 enemy = ExtResource("4_m5u0p")
 first_wave = 3
-per_wave = 0.5
+per_wave = 0.3
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
 [sub_resource type="Resource" id="Resource_u3je4"]
@@ -29,26 +31,33 @@ script = ExtResource("3_m5u0p")
 enemy = ExtResource("6_m5u0p")
 first_wave = 4
 base_count = 2
-per_wave = 0.5
+per_wave = 0.3
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
 [sub_resource type="Resource" id="Resource_cbxp0"]
 script = ExtResource("3_m5u0p")
 enemy = ExtResource("7_socvr")
-first_wave = 5
-per_wave = 0.8
+first_wave = 6
+per_wave = 0.3
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
 [sub_resource type="Resource" id="Resource_h7yqw"]
 script = ExtResource("3_m5u0p")
 enemy = ExtResource("8_cj31g")
-first_wave = 7
-base_count = 2
-per_wave = 0.8
+first_wave = 8
+per_wave = 0.3
+metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
+
+[sub_resource type="Resource" id="Resource_cj31g"]
+script = ExtResource("3_m5u0p")
+enemy = ExtResource("3_pu1r8")
+first_wave = 8
+base_count = 4
+per_wave = 0.5
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 
 [node name="WaveSpawner" type="Node2D" unique_id=164940172]
 script = ExtResource("1_ab10t")
-tease_lines = ["VICTORY!", "...WAIT...", "Somethings wrong?", "...", "ITS NOT OVER YET!!"]
+banner_font = ExtResource("2_vx3d8")
 enemy_scene = ExtResource("2_a3crk")
-entries = Array[ExtResource("3_m5u0p")]([SubResource("Resource_w1tnr"), SubResource("Resource_vtds5"), SubResource("Resource_u3je4"), SubResource("Resource_cbxp0"), SubResource("Resource_h7yqw")])
+entries = Array[ExtResource("3_m5u0p")]([SubResource("Resource_w1tnr"), SubResource("Resource_vtds5"), SubResource("Resource_u3je4"), SubResource("Resource_cbxp0"), SubResource("Resource_h7yqw"), SubResource("Resource_cj31g")])

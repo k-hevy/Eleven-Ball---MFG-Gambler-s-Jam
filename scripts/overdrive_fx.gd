@@ -3,6 +3,7 @@ extends CanvasLayer
 
 const EDGE_SHADER := preload("res://shaders/edge_strobe.gdshader")
 
+@export var banner_font : Font
 @export var glow_color := Color(1.6, 1.2, 0.7)
 @export var glow_speed := 6.0
 @export var edge_color := Color("ff2a1a")
@@ -50,7 +51,7 @@ func _on_started() -> void:
 	set_process(true)
 	_fade_edges(1.0, fade_in)
 	if not Crank.permanent:
-		RunState.banner(banner_text, banner_time, banner_color)
+		RunState.banner(banner_text,  banner_time, banner_color,)
 
 
 func _on_ended() -> void:

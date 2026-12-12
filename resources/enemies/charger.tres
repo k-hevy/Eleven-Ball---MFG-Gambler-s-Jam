@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://du0lod5pgnqtm" path="res://scripts/enemies/charger_behavior.gd" id="1_iabtb"]
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_iabtb"]
 [ext_resource type="Texture2D" uid="uid://5su0muolepdd" path="res://art/enemies/charger.png" id="2_vab4v"]
+[ext_resource type="Texture2D" uid="uid://dtc2hhpj4y6v3" path="res://art/eyes/dash.png" id="3_1txhs"]
 [ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="3_d4syu"]
 [ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="4_58j3d"]
+[ext_resource type="Texture2D" uid="uid://xof3xa4q2bqw" path="res://art/eyes/hurtt.png" id="4_d4syu"]
+[ext_resource type="Texture2D" uid="uid://4r5eqmd7h6qw" path="res://art/eyes/killed.png" id="5_kpmg7"]
 
 [sub_resource type="Resource" id="Resource_iabtb"]
 script = ExtResource("1_iabtb")
@@ -15,7 +18,9 @@ script = ExtResource("2_iabtb")
 body_texture = ExtResource("2_vab4v")
 eyes_idle = ExtResource("4_58j3d")
 eyes_angry = ExtResource("3_d4syu")
-eyes_hurt = ExtResource("3_d4syu")
+eyes_hurt = ExtResource("4_d4syu")
+eyes_alert = ExtResource("3_1txhs")
+eyes_dead = ExtResource("5_kpmg7")
 behavior = SubResource("Resource_iabtb")
 display_name = "Charger"
 color = Color(0.8462887, 0.39187697, 0.30608308, 1)

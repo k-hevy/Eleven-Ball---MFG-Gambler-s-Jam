@@ -4,8 +4,9 @@ extends Node
 # Pass a position to get distance falloff + panning. Omit it for full volume.
 
 const SFX_DIR := "res://audio/sfx/"
-const POOL_SIZE := 16
+const POOL_SIZE := 24
 const MIN_GAP := 0.04   # seconds between plays of the same key
+const GAPS := {"hit_big": 0.3, "hit": 0.1}   # seconds between plays of the same key
 
 var _last_dial := 1.0
 var low_pitch := 0.8
@@ -48,15 +49,15 @@ func _ready() -> void:
 
 
 func play(key: String, pitch := 1.0, db := 0.0, pos := Vector2.INF) -> void:
-	if not _streams.has(key):
+
+	if  not _streams.has(key):
 		push_warning("Audio: no sound named '%s'. Loaded: %s" % [key, _streams.keys()])
 		return
 	var now := Time.get_ticks_msec()
-	if now - _last.get(key, -1000) < MIN_GAP * 1000.0:
+	if now - _last.get(key, -1000) < GAPS.get(key, MIN_GAP) * 1000.0:
 		return
 	_last[key] = now
-	var p := _players[_next]
-	_next = (_next + 1) % POOL_SIZE
+	var p := _free_player()
 	p.stream = _streams[key].pick_random()
 	p.pitch_scale = pitch
 	p.volume_db = db + master_db
@@ -125,7 +126,23 @@ func _load_folder() -> void:
 
 func _on_dial(v: float) -> void:
 	if v > _last_dial:
-		play("dial_up", remap(v, Crank.MIN_VALUE, Crank.MAX_VALUE, 0.8, 1.8), -10.0)
+		if v < Crank.MAX_VALUE:
+			play("dial_up", remap(v, Crank.MIN_VALUE, Crank.MAX_VALUE, 0.8, 1.8), -10.0)
 	else:
 		play("dial_down", 1.0, -10.0)
 	_last_dial = v
+
+
+func _free_player() -> AudioStreamPlayer2D:
+	for p in _players:
+		if not p.playing:
+			return p
+	var p := _players[_next]
+	_next = (_next + 1) % POOL_SIZE
+	return p
+
+
+func _process(_delta: float) -> void:
+	for p in _loops.values():
+		if p.has_meta("on"):
+			p.global_position = _listener_pos()

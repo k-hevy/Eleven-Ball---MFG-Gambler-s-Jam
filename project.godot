@@ -23,9 +23,9 @@ buses/default_bus_layout="uid://cl3jrjyhkf4cj"
 
 Events="*uid://bnic4x3ibslmv"
 Crank="*uid://g1xh6y7ehs72"
+Audio="*uid://dssatgyfi0ws1"
 RunState="*uid://cjteq8tl0bi4l"
 Feel="*uid://bcbn4suwe6v50"
-Audio="*uid://dssatgyfi0ws1"
 Fx="*uid://pvo51vy0flg2"
 Music="*uid://5xjksomepkk7"
 Transition="*uid://b4vxuamg25vjo"
@@ -54,10 +54,27 @@ player=""
 enemy=""
 bumpers=""
 wall=""
+pockets=""
 
 [gui]
 
+theme/custom="uid://bk27wu6eecwi5"
 theme/custom_font="uid://bkux8aqbp348u"
+
+[importer_defaults]
+
+wav={
+"compress/mode": 2,
+"edit/loop_begin": 0,
+"edit/loop_end": -1,
+"edit/loop_mode": 0,
+"edit/normalize": false,
+"edit/trim": false,
+"force/8_bit": false,
+"force/max_rate": false,
+"force/max_rate_hz": 44100,
+"force/mono": false
+}
 
 [input]
 

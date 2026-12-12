@@ -10,7 +10,7 @@ func _ready() -> void:
 	Events.explosion.connect(func(_p, _r): hit_stop(0.1 * _scale()))
 
 func _scale() -> float:
-	return lerpf(1.0, 0.3, inverse_lerp(1.0, 11.0, float(RunState.wave)))
+	return lerpf(1.0, 0.25, inverse_lerp(1.0, 11.0, float(RunState.wave)))
 
 func hit_stop(duration: float) -> void:
 	if _stopping or Time.get_ticks_msec() - _last_end < 120:

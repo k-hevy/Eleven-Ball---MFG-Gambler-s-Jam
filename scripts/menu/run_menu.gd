@@ -20,8 +20,9 @@ func _ready() -> void:
 	)
 
 
-func show_banner(text: String, duration: float, color: Color) -> void:
+func show_banner(text: String, duration: float, color: Color, font : Font) -> void:
 	banner.text = text
+	banner.add_theme_font_override("font", font)
 	banner.add_theme_color_override("font_color", color)
 	banner.modulate.a = 1.0
 	banner.scale = Vector2.ONE * banner_start_scale

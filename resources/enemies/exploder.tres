@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://sxc4fltwtovq" path="res://scripts/enemies/enemy_data.gd" id="2_4rh2y"]
 [ext_resource type="Texture2D" uid="uid://c8eh384slr4v2" path="res://art/enemies/exploder.png" id="2_keogo"]
 [ext_resource type="Texture2D" uid="uid://m7grkmr5m2bm" path="res://art/eyes/angry.png" id="3_egf1b"]
+[ext_resource type="Texture2D" uid="uid://bq5m08gd1ajec" path="res://art/eyes/panick.png" id="3_yfy1v"]
 [ext_resource type="Texture2D" uid="uid://cih5y71yy3d0i" path="res://art/eyes/idle.png" id="4_2moso"]
+[ext_resource type="Texture2D" uid="uid://xof3xa4q2bqw" path="res://art/eyes/hurtt.png" id="4_egf1b"]
+[ext_resource type="Texture2D" uid="uid://4r5eqmd7h6qw" path="res://art/eyes/killed.png" id="5_laf7f"]
 
 [sub_resource type="Resource" id="Resource_hlu42"]
 script = ExtResource("1_mtmse")
@@ -15,11 +18,13 @@ script = ExtResource("2_4rh2y")
 body_texture = ExtResource("2_keogo")
 eyes_idle = ExtResource("4_2moso")
 eyes_angry = ExtResource("3_egf1b")
-eyes_hurt = ExtResource("3_egf1b")
+eyes_hurt = ExtResource("4_egf1b")
+eyes_alert = ExtResource("3_yfy1v")
+eyes_dead = ExtResource("5_laf7f")
 behavior = SubResource("Resource_hlu42")
 display_name = "Exploder"
 color = Color(0.11742244, 0.04239355, 0.05774671, 1)
-radius = 18.0
+radius = 20.0
 stun_time = 2.0
 max_walk_speed = 110.0
 mass = 0.7

@@ -8,6 +8,7 @@ script = ExtResource("1_yptp2")
 icon = ExtResource("1_tx6wr")
 title = "Overdrive Battery"
 description = "Overdrive lasts 2s longer"
+stat = 6
 amount = 2.0
 max_stacks = 3
 metadata/_custom_type_script = "uid://c81jiufbngtha"

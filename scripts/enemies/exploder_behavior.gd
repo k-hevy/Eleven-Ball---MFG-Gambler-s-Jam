@@ -46,6 +46,7 @@ func _tick_chase(e : Enemy) -> void:
 
 
 func _tick_lit(e: Enemy, delta: float) -> void:
+	e.eyes.set_state(&"alert")
 	_t -= delta
 	_contact_grace = maxf(0.0, _contact_grace - delta)
 	

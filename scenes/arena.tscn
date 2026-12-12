@@ -27,9 +27,14 @@ size = Vector2(1351, 511.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(790.125, 751)
 
+[sub_resource type="Gradient" id="Gradient_6joey"]
+offsets = PackedFloat32Array(0.5, 0.6666667, 0.85119045, 0.9880952)
+colors = PackedColorArray(0.96035105, 0.96035105, 0.96035093, 1, 0.76632035, 0.76548606, 0, 1, 0.801869, 0.5592148, 0.17558163, 1, 0.9684604, 0.00047620566, 0.22047943, 1)
+
 [node name="Arena" type="Node2D" unique_id=631111559]
 
 [node name="Sprite2" type="Sprite2D" parent="." unique_id=569360344]
+z_index = -10
 texture = ExtResource("1_ajq0i")
 centered = false
 
@@ -77,7 +82,11 @@ position = Vector2(-10, 639)
 position = Vector2(650, 347)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=561454917]
-zoom = Vector2(1.4, 1.4)
+zoom = Vector2(1.5, 1.5)
+limit_left = 21
+limit_top = 24
+limit_right = 1284
+limit_bottom = 668
 script = ExtResource("4_dpxgc")
 
 [node name="Bumpers" type="Node2D" parent="." unique_id=1871120512]
@@ -137,8 +146,9 @@ banner_color = Color(1.1901761, 0.39958805, 0.39958805, 0.69411767)
 
 [node name="PopupSpawner" type="Node" parent="." unique_id=1132812255]
 script = ExtResource("10_41jku")
+color_ramp = SubResource("Gradient_6joey")
 color_high = Color(0.881324, 0.93929756, 0.39204487, 1)
-outline_color = Color(0.008236062, 0.082279004, 0.22536612, 1)
+outline_color = Color(0, 0, 0, 1)
 custom_font = ExtResource("17_ow1aj")
 metadata/_custom_type_script = "uid://csfb0sblhx88p"
 

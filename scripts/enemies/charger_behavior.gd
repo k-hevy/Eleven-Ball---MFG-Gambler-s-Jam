@@ -17,9 +17,7 @@ var _dir := Vector2.ZERO
 var _line: Line2D
 
 func tick(e : Enemy, delta : float) -> void:
-	if e.is_stunned():
-		print("STUNNED")
-		
+
 	_cd = maxf(0.0, _cd - delta)
 	match _state:
 		State.CHASE:
@@ -43,6 +41,7 @@ func _tick_chase(e : Enemy) -> void:
 
 
 func _tick_windup(e : Enemy, delta : float) -> void:
+	e.eyes.set_state(&"alert")
 	if e.is_stunned():
 		_cancel(e)
 		return
@@ -91,7 +90,7 @@ func _ensure_line(e : Enemy) -> void:
 	_line = Line2D.new()
 	_line.top_level = true
 	_line.width = 6.0
-	_line.z_index = 1
+	_line.z_index = -5
 	_line.add_point(Vector2.ZERO)
 	_line.add_point(Vector2.ZERO)
 	e.add_child(_line)
@@ -100,3 +99,7 @@ func _ensure_line(e : Enemy) -> void:
 func _hide_line() -> void:
 	if _line != null and is_instance_valid(_line):
 		_line.hide()
+
+
+func on_fall(_e: Enemy) -> void:
+	_hide_line()
