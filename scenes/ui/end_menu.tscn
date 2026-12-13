@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duvj7qitbdxj8"]
 
-[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="1_7eej7"]
+[ext_resource type="FontVariation" path="res://fonts/pixelitta_full.tres" id="1_7eej7"]
 [ext_resource type="Script" uid="uid://bbfvv3r76ip8j" path="res://end_menu.gd" id="1_w81hq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34lu3"]

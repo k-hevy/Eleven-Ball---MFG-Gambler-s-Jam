@@ -14,7 +14,7 @@ enum State { CHASE, SWELL }
 
 var _state := State.CHASE
 var _t := 0.0
-var _base_scale := 1.0
+
 
 func tick(e : Enemy, delta : float) -> void:
 	match _state:
@@ -26,7 +26,8 @@ func _tick_chase(e : Enemy) -> void:
 	if e.linear_velocity.length() >= split_speed:
 		_state = State.SWELL
 		_t = swell_time
-		_base_scale = e.sprite.scale.x
+		var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+		if sq: sq.scale_mult = 1.0 + 0.4 * (1.0 - _t / swell_time)
 	elif not e.is_stunned():
 		e.chase()
 
@@ -34,7 +35,8 @@ func _tick_chase(e : Enemy) -> void:
 func _tick_swell(e : Enemy, delta : float) -> void:
 	_t -= delta
 	e.sprite.self_modulate = Color.WHITE
-	e.sprite.scale = Vector2.ONE * _base_scale * (1.0 + 0.4 * (1.0 - _t / swell_time))
+	var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+	if sq: sq.scale_mult = 1.0 + 0.4 * (1.0 - _t / swell_time)
 	if _t <= 0.0:
 		_split(e)
 

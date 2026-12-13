@@ -40,6 +40,7 @@ var _time := 0.0
 var _phase := 0.0
 var _walk := 0.0
 var _walk_phase := 0.0
+var scale_mult := 1.0
 
 
 func _ready() -> void:
@@ -83,7 +84,7 @@ func _process(delta: float) -> void:
 	# breathing fades out while walking, the step bounce fades in
 	var pulse := 1.0 + breath_amount * sin(_time * breath_speed + _phase) * (1.0 - _walk) \
 			+ walk_bounce * absf(step) * _walk
-	var pop := (1.0 + _punch) * pulse
+	var pop := (1.0 + _punch) * pulse * scale_mult
 
 	var stretch := 1.0 + _amount
 	var squash := 1.0 / stretch

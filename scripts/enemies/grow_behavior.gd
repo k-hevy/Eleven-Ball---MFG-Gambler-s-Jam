@@ -18,8 +18,8 @@ func tick(e: Enemy, delta: float) -> void:
 	var left := grow_time - _age
 	if left <= warn_time:
 		var p := 1.0 - left / warn_time
-		var base := e.data.radius * 2.0 / 128.0
-		e.sprite.scale = Vector2.ONE * base * (1.0 + 0.35 * p)
+		var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+		if sq: sq.scale_mult = 1.0 + 0.35 * p
 		var adult: EnemyData = load(adult_path)
 		var pulse := sin(Time.get_ticks_msec() * (0.01 + 0.03 * p)) > 0.0
 		e.sprite.self_modulate = adult.color if pulse else e.data.color
@@ -28,6 +28,8 @@ func tick(e: Enemy, delta: float) -> void:
 
 
 func _grow(e: Enemy) -> void:
+	var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+	if sq: sq.scale_mult = 1.0
 	e.morph(load(adult_path))
 	var target := e.sprite.scale
 	e.setup(e.data)

@@ -32,7 +32,7 @@ extends Node2D
 
 @export var max_enemies := 40
 
-@export var final_wave := 2
+@export var final_wave := 11
 @export var final_max_enemies := 40
 
 

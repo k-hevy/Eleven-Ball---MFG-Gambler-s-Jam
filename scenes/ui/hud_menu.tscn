@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq0hjkfgtfuf8" path="res://scripts/menu/hud.gd" id="1_hflnh"]
 [ext_resource type="PackedScene" uid="uid://mo2w4ul7hn0a" path="res://scenes/ui/hearts.tscn" id="2_eanca"]
-[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_yte2n"]
+[ext_resource type="FontVariation" path="res://fonts/pixelitta_full.tres" id="2_yte2n"]
 [ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="4_yte2n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_o5ycs"]

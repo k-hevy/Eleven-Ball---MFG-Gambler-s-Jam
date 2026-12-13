@@ -94,10 +94,11 @@ func _bump_chain() -> void:
 	max_chain = maxi(max_chain, chain)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_K:
-			kill_all_enemies()
+func _unhandled_input(_event: InputEvent) -> void:
+	pass
+	#if event is InputEventKey and event.pressed and not event.echo:
+	#	if event.keycode == KEY_K:
+	#		kill_all_enemies()
 
 
 func kill_all_enemies() -> void:

@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ccrx1npv8kwn5" path="res://scenes/ui/run_menu.tscn" id="9_naajo"]
 [ext_resource type="Script" uid="uid://csfb0sblhx88p" path="res://scripts/popup_spawner.gd" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/ui/pause_menu.tscn" id="12_8vbsj"]
-[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="17_ow1aj"]
+[ext_resource type="FontVariation" path="res://fonts/pixelitta_full.tres" id="17_ow1aj"]
 [ext_resource type="PackedScene" uid="uid://dqgnkl3rhf658" path="res://scenes/ui/tutorial.tscn" id="18_6joey"]
 [ext_resource type="PackedScene" uid="uid://dil3osmpse0a2" path="res://scenes/ui/arena_decor.tscn" id="19_7wjmx"]
 

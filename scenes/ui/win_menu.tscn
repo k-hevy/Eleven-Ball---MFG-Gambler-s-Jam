@@ -55,7 +55,6 @@ theme_override_font_sizes/font_size = 32
 
 [node name="RetryButton" parent="Center/Panel/Margin/VBox/Buttons" parent_id_path=PackedInt32Array(1929236239) index="0" unique_id=473128245]
 theme_override_font_sizes/font_size = 36
-button_mask = 0
 
 [node name="NewRunButton" parent="Center/Panel/Margin/VBox/Buttons" parent_id_path=PackedInt32Array(1929236239) index="1" unique_id=871828847]
 theme_override_font_sizes/font_size = 36

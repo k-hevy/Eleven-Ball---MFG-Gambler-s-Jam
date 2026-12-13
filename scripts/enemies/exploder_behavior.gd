@@ -18,7 +18,7 @@ var _state := State.CHASE
 var _t := 0.0
 var _panic_t := 0.0
 var _contact_grace := 0.0
-var _base_scale := 1.0
+
 
 
 func tick(e: Enemy, delta: float) -> void:
@@ -39,7 +39,6 @@ func _tick_chase(e : Enemy) -> void:
 		_t = fuse_time
 		_panic_t = 0.0
 		_contact_grace = 0.0
-		_base_scale = e.sprite.scale.x
 		Audio.play("fuse", 1.0, 0.0, e.global_position)
 	elif not e.is_stunned():
 		e.chase()
@@ -53,7 +52,8 @@ func _tick_lit(e: Enemy, delta: float) -> void:
 	var progress := 1.0 - _t / fuse_time
 	var flash := sin(Time.get_ticks_msec() * (0.02 + 0.04 * progress)) > 0.0
 	e.sprite.self_modulate = Color.WHITE if flash else Color.RED
-	e.sprite.scale = Vector2.ONE * _base_scale * (1.0 + 0.5 * progress)
+	var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+	if sq: sq.scale_mult = 1.0 + 0.5 * progress
 
 	_panic_t -= delta
 	if _panic_t <= 0.0:
@@ -128,5 +128,6 @@ func _spawn_flash(e: Enemy, pos: Vector2) -> void:
 func _reset(e: Enemy) -> void:
 	_state = State.BURNOUT
 	_t = burnout_time
-	e.sprite.scale = Vector2.ONE * _base_scale
+	var sq := e.get_node_or_null("SquashStretch") as SquashStretch
+	if sq: sq.scale_mult = 1.0
 	e.sprite.self_modulate = e.data.color.darkened(0.55)

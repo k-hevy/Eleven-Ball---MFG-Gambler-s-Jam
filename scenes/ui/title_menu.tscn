@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtghvsokxnayb"]
 
 [ext_resource type="Script" uid="uid://be7yag353tc5h" path="res://scripts/menu/title.gd" id="1_4ignj"]
-[ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_4uchd"]
+[ext_resource type="FontVariation" path="res://fonts/pixelitta_full.tres" id="2_4uchd"]
 [ext_resource type="Texture2D" uid="uid://gd1dm440duqq" path="res://art/ui/title_background.png" id="2_o5ycs"]
 [ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="3_rn6uu"]
 
