@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0cm77lnr2r8t" path="res://scripts/objects/bumper.gd" id="1_63qnk"]
 [ext_resource type="Texture2D" uid="uid://u2hqpscs4b01" path="res://art/objects/bumpers/bumper_blue.png" id="2_63qnk"]
+[ext_resource type="Script" uid="uid://uy4xdsuoytpr" path="res://scripts/components/shadow_component.gd" id="3_c24v7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s0ip0"]
 bounce = 0.6
@@ -32,3 +33,7 @@ position = Vector2(0, 9.536743e-07)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kick" unique_id=1859600454]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="ShadowComponent" type="Node2D" parent="." unique_id=2078724939]
+script = ExtResource("3_c24v7")
+metadata/_custom_type_script = "uid://uy4xdsuoytpr"

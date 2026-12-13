@@ -14,6 +14,9 @@
 [ext_resource type="Script" uid="uid://c8lqvovtemr8c" path="res://scripts/components/charge_fx.gd" id="8_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://ckmgamhy7db6t" path="res://art/ui/smoke.png" id="13_f1ej7"]
 [ext_resource type="Script" uid="uid://bqvqchjxf4aib" path="res://scripts/walk_smoke.gd" id="13_jej6c"]
+[ext_resource type="Script" uid="uid://uy4xdsuoytpr" path="res://scripts/components/shadow_component.gd" id="15_oprun"]
+[ext_resource type="Script" uid="uid://d01j16xq0oo5k" path="res://scripts/components/dash_indicator.gd" id="16_a8ls1"]
+[ext_resource type="Script" uid="uid://umdsj1hmxsmo" path="res://scripts/components/player_halo.gd" id="17_qfm1y"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
 friction = 0.0
@@ -29,6 +32,7 @@ offsets = PackedFloat32Array(0.20454545, 0.5113636)
 colors = PackedColorArray(0.78352344, 0.7835234, 0.7835234, 1, 1, 1, 1, 0)
 
 [node name="Player" type="RigidBody2D" unique_id=953388533 groups=["player"]]
+z_index = 1
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 lock_rotation = true
 continuous_cd = 2
@@ -92,5 +96,17 @@ initial_velocity_max = 30.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_f1ej7")
 script = ExtResource("13_jej6c")
+
+[node name="ShadowComponent" type="Node2D" parent="." unique_id=114576841]
+script = ExtResource("15_oprun")
+metadata/_custom_type_script = "uid://uy4xdsuoytpr"
+
+[node name="DashIndicator" type="Node2D" parent="." unique_id=648482702]
+script = ExtResource("16_a8ls1")
+metadata/_custom_type_script = "uid://d01j16xq0oo5k"
+
+[node name="PlayerHalo" type="Node2D" parent="." unique_id=1635322557]
+script = ExtResource("17_qfm1y")
+metadata/_custom_type_script = "uid://umdsj1hmxsmo"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

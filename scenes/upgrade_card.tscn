@@ -6,77 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://dd5whi0ctuvjw" path="res://art/objects/cards/card_red.png" id="4_sav2r"]
 [ext_resource type="Texture2D" uid="uid://b0b4ky1fedyc0" path="res://art/objects/cards/card_yellow.png" id="5_x5544"]
 [ext_resource type="Texture2D" uid="uid://csgohtbsrim73" path="res://art/objects/card_img/img_extended_capacitator.png" id="6_33rkj"]
+[ext_resource type="FontFile" uid="uid://bkux8aqbp348u" path="res://fonts/m5x7.ttf" id="6_sav2r"]
+[ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="7_sav2r"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ew4bf"]
-font_size = 20
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="FontFile" id="FontFile_wlhug"]
-subpixel_positioning = 0
-msdf_pixel_range = 14
-msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/12/0/ascent = 0.0
-cache/0/12/0/descent = 0.0
-cache/0/12/0/underline_position = 0.0
-cache/0/12/0/underline_thickness = 0.0
-cache/0/12/0/scale = 1.0
-
-[sub_resource type="FontFile" id="FontFile_sav2r"]
-subpixel_positioning = 0
-msdf_pixel_range = 14
-msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/12/0/ascent = 0.0
-cache/0/12/0/descent = 0.0
-cache/0/12/0/underline_position = 0.0
-cache/0/12/0/underline_thickness = 0.0
-cache/0/12/0/scale = 1.0
-cache/0/15/0/ascent = 0.0
-cache/0/15/0/descent = 0.0
-cache/0/15/0/underline_position = 0.0
-cache/0/15/0/underline_thickness = 0.0
-cache/0/15/0/scale = 1.0
-cache/0/32/0/ascent = 0.0
-cache/0/32/0/descent = 0.0
-cache/0/32/0/underline_position = 0.0
-cache/0/32/0/underline_thickness = 0.0
-cache/0/32/0/scale = 1.0
-cache/0/20/0/ascent = 0.0
-cache/0/20/0/descent = 0.0
-cache/0/20/0/underline_position = 0.0
-cache/0/20/0/underline_thickness = 0.0
-cache/0/20/0/scale = 1.0
-
 [sub_resource type="LabelSettings" id="LabelSettings_2g4tv"]
-font = SubResource("FontFile_sav2r")
+font = ExtResource("6_sav2r")
+font_size = 24
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
@@ -94,6 +33,7 @@ offset_right = -441.0
 offset_bottom = -72.5
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(2.5, 2.5)
 mouse_filter = 1
 script = ExtResource("1_62kwj")
 frames = Array[Texture2D]([ExtResource("2_igsks"), ExtResource("3_33rkj"), ExtResource("4_sav2r"), ExtResource("5_x5544")])
@@ -115,10 +55,10 @@ expand_mode = 1
 [node name="Title" type="Label" parent="." unique_id=230771014]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 0
-offset_left = -99.0
-offset_top = -78.5
-offset_right = 201.0
-offset_bottom = -15.5
+offset_left = -87.0
+offset_top = -70.5
+offset_right = 188.0
+offset_bottom = -23.5
 text = "TITLE"
 label_settings = SubResource("LabelSettings_ew4bf")
 horizontal_alignment = 1
@@ -128,12 +68,11 @@ autowrap_mode = 1
 [node name="Description" type="Label" parent="." unique_id=1702389336]
 custom_minimum_size = Vector2(120, 100)
 layout_mode = 0
-offset_left = -23.0
-offset_top = 103.5
-offset_right = 128.0
-offset_bottom = 203.5
+offset_left = -24.0
+offset_top = 116.6
+offset_right = 127.0
+offset_bottom = 216.6
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("FontFile_wlhug")
 text = "DESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTIONDESCRIPTION"
 label_settings = SubResource("LabelSettings_2g4tv")
 horizontal_alignment = 1
@@ -151,3 +90,7 @@ mouse_filter = 2
 texture = ExtResource("6_33rkj")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Wobble" type="Node" parent="." unique_id=808679119]
+script = ExtResource("7_sav2r")
+metadata/_custom_type_script = "uid://bg6uud2tx4hyg"

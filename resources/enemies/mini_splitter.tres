@@ -22,7 +22,6 @@ eyes_hurt = ExtResource("4_ewhk4")
 eyes_dead = ExtResource("4_e8lke")
 behavior = SubResource("Resource_h7yqw")
 display_name = "mini_splitter"
-color = Color(0.76954937, 1, 0.7290211, 1)
 radius = 11.0
 points = 20
 max_walk_speed = 140.0

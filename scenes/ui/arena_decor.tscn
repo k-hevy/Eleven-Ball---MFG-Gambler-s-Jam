@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dil3osmpse0a2"]
+
+[ext_resource type="Script" uid="uid://dwief3ow61sda" path="res://scripts/menu/arena_decor.gd" id="1_j5vyb"]
+
+[node name="ArenaDecor" type="Node2D" unique_id=2006822230]
+script = ExtResource("1_j5vyb")

@@ -6,7 +6,7 @@ enum State { CHASE, SWELL }
 @export var miniSplitter: EnemyData
 @export var split_speed := 450.0
 @export var swell_time := 0.12
-@export var pieces := 1.5
+@export var pieces := 2
 @export var spread := 0.5          # radians, angle between the pieces
 @export var inherit := 0.9         # how much of the parent's velocity the minis keep
 @export var crank_gain := 1.0
@@ -33,7 +33,7 @@ func _tick_chase(e : Enemy) -> void:
 
 func _tick_swell(e : Enemy, delta : float) -> void:
 	_t -= delta
-	e.self_modulate = Color.WHITE
+	e.sprite.self_modulate = Color.WHITE
 	e.sprite.scale = Vector2.ONE * _base_scale * (1.0 + 0.4 * (1.0 - _t / swell_time))
 	if _t <= 0.0:
 		_split(e)

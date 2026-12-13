@@ -34,6 +34,7 @@ var _next_milestone := 0
 
 
 func _ready() -> void:
+	Events.bumper_scored.connect(_on_bumper_scored)
 	RunState.score_gained.connect(func(a): _pending_score = a)
 	Events.enemy_hit.connect(func(pos, _s): _on_event(pos, false))
 	Events.enemy_fell.connect(func(pos): _on_event(pos, true))
@@ -90,7 +91,13 @@ func _spawn(pos: Vector2, text: String, size: int, color: Color) -> void:
 	m.chain().tween_callback(l.queue_free)
 
 
+
 func _tint() -> Color:
 	if color_ramp == null:
 		return color_low.lerp(color_high, Crank.normalized())
 	return color_ramp.sample(Crank.normalized())
+
+
+func _on_bumper_scored(pos: Vector2, amount: int) -> void:
+	if show_score:
+		_spawn(pos + Vector2(0, -30), "+%d" % amount, score_size - 6, score_color)

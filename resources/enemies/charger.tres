@@ -23,7 +23,6 @@ eyes_alert = ExtResource("3_1txhs")
 eyes_dead = ExtResource("5_kpmg7")
 behavior = SubResource("Resource_iabtb")
 display_name = "Charger"
-color = Color(0.8462887, 0.39187697, 0.30608308, 1)
 stun_time = 0.8
 max_walk_speed = 100.0
 mass = 0.8

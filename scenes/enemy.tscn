@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://d3jj41ca4ju0t" path="res://art/enemies/Grunt.png" id="2_5uy6h"]
 [ext_resource type="Script" uid="uid://bn3ek3nbd3w2n" path="res://scripts/components/squash_stretch.gd" id="3_4ra3w"]
 [ext_resource type="Script" uid="uid://i6sguw75lki8" path="res://scripts/components/eyes.gd" id="3_5uy6h"]
+[ext_resource type="Script" uid="uid://uy4xdsuoytpr" path="res://scripts/components/shadow_component.gd" id="5_c4w8v"]
+[ext_resource type="Script" uid="uid://bhvnpw8gms7v" path="res://scripts/components/stun_component.gd" id="6_xwavj"]
+[ext_resource type="Script" uid="uid://6exa8jyq5twc" path="res://scripts/components/enemy_smoke.gd" id="7_nenq2"]
+[ext_resource type="Script" uid="uid://cyafkc3tds72y" path="res://scripts/components/distance_dim.gd" id="8_md484"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
 
@@ -33,5 +37,21 @@ metadata/_custom_type_script = "uid://i6sguw75lki8"
 [node name="SquashStretch" type="Node" parent="." unique_id=1004460494]
 script = ExtResource("3_4ra3w")
 metadata/_custom_type_script = "uid://bn3ek3nbd3w2n"
+
+[node name="ShadowComponent" type="Node2D" parent="." unique_id=55160330]
+script = ExtResource("5_c4w8v")
+metadata/_custom_type_script = "uid://uy4xdsuoytpr"
+
+[node name="StunFx" type="Node2D" parent="." unique_id=296847239]
+script = ExtResource("6_xwavj")
+metadata/_custom_type_script = "uid://bhvnpw8gms7v"
+
+[node name="EnemySmoke" type="CPUParticles2D" parent="." unique_id=599001156]
+script = ExtResource("7_nenq2")
+metadata/_custom_type_script = "uid://6exa8jyq5twc"
+
+[node name="DistanceDim" type="Node" parent="." unique_id=347757776]
+script = ExtResource("8_md484")
+metadata/_custom_type_script = "uid://cyafkc3tds72y"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

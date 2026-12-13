@@ -22,7 +22,6 @@ eyes_angry = ExtResource("4_r7r52")
 eyes_hurt = ExtResource("5_r7r52")
 eyes_dead = ExtResource("5_boy7t")
 behavior = SubResource("Resource_cj31g")
-color = Color(0.108035676, 0.71764135, 0.42507666, 1)
 radius = 22.0
 max_walk_speed = 110.0
 mass = 0.9

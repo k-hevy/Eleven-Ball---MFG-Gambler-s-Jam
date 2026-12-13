@@ -4,32 +4,24 @@ extends Node
 @onready var game: AudioStreamPlayer = $GamePlayer
 
 const SILENT := -60.0
-const FADE := 0.6                              # menu <-> game crossfade
-const LAYER_FADE := 1.5                        # layers easing in/out with the dial
-const LAYER_AT := {1: 5.0, 2: 99.0, 3: 99.0} # sync stream index : dial value that turns it on
+const FADE := 0.6          # menu <-> game crossfade
+const TRACK_FADE := 1.5    # song to song crossfade
+# sync stream index : first wave that song plays (highest reached wins)
+const TRACK_FROM_WAVE := {0: 1, 1: 4, 2: 7, 3: 10}
+# loudness trim per song in dB (the files were mastered at different levels)
+const TRACK_DB := {0: 2.0, 1: -1.0, 2: 6.0, 3: 0.0}
 
 var _mode := &""
 var _tweens := {}
-var _layer_on := {}
-var _loop_len := INF
-var _game_start_ms := 0
+var _current := -1
 
 
 func _ready() -> void:
 	menu.volume_db = SILENT
 	game.volume_db = SILENT
-	for i in LAYER_AT:
-		_layer_on[i] = false
+	for i in TRACK_FROM_WAVE:
 		game.stream.set_sync_stream_volume(i, SILENT)
-	for i in game.stream.stream_count:
-		_loop_len = minf(_loop_len, game.stream.get_sync_stream(i).get_length())
-	Crank.changed.connect(_on_dial)
-
-
-func _process(_delta: float) -> void:
-	# layers have different lengths, so restart them all together at the shortest one
-	if game.playing and (Time.get_ticks_msec() - _game_start_ms) / 1000.0 >= _loop_len - 0.05:
-		_start_game()
+	Events.wave_started.connect(_on_wave_started)
 
 
 func play_menu() -> void:
@@ -43,34 +35,42 @@ func play_menu() -> void:
 func play_game() -> void:
 	if _mode == &"game": return
 	_mode = &"game"
-	if not game.playing: _start_game()
-	_apply_layers(Crank.value, true)
+	if not game.playing: game.play()
+	# a retry resumes at the lost wave, so start on that wave's song
+	_switch_to(_track_for(RunState.resume_wave + 1), true)
 	_fade(game, 0.0)
 	_fade(menu, SILENT, true)
 
 
-func _start_game() -> void:
-	_game_start_ms = Time.get_ticks_msec()
-	game.play()
+func _on_wave_started(number: int) -> void:
+	var want := _track_for(number)
+	if _mode == &"game" and want != _current:
+		_switch_to(want, false)
 
 
-func _on_dial(v: float) -> void:
-	_apply_layers(v, false)
+func _track_for(wave: int) -> int:
+	var best := 0
+	for i in TRACK_FROM_WAVE:
+		if wave >= TRACK_FROM_WAVE[i]:
+			best = maxi(best, i)
+	return best
 
 
-func _apply_layers(v: float, instant: bool) -> void:
-	for i in LAYER_AT:
-		var on : bool = v >= LAYER_AT[i]
-		if instant:
-			_kill(i)
-			game.stream.set_sync_stream_volume(i, 0.0 if on else SILENT)
-		elif on != _layer_on[i]:
-			_kill(i)
-			var t := create_tween()
-			_tweens[i] = t
-			t.tween_method(func(db: float): game.stream.set_sync_stream_volume(i, db),
-				game.stream.get_sync_stream_volume(i), 0.0 if on else SILENT, LAYER_FADE)
-		_layer_on[i] = on
+func _switch_to(i: int, instant: bool) -> void:
+	_current = i
+	for k in TRACK_FROM_WAVE:
+		_set_track(k, TRACK_DB[k] if k == i else SILENT, instant)
+
+
+func _set_track(k: int, db: float, instant: bool) -> void:
+	_kill(k)
+	if instant:
+		game.stream.set_sync_stream_volume(k, db)
+		return
+	var t := create_tween()
+	_tweens[k] = t
+	t.tween_method(func(v: float): game.stream.set_sync_stream_volume(k, v),
+		game.stream.get_sync_stream_volume(k), db, TRACK_FADE)
 
 
 func _fade(p: AudioStreamPlayer, db: float, stop_after := false) -> void:

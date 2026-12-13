@@ -5,6 +5,18 @@ extends Node2D
 @export var tease_colors : Array[Color] = [Color("ffd34d"), Color("ff3b3b"), Color("ffd34d"), Color("ffd34d"), Color("ff3b3b")]
 @export var tease_hold_times : PackedFloat32Array = [2.6, 1.8, 2.5, 1.0, 5.0]
 
+@export_group("Wave Banner")
+@export var wave_banner_text := "WAVE %d"            # keep the %d, it's replaced by the wave number
+@export var final_wave_banner_text := "FINAL WAVE"
+@export var wave_banner_time := 1.4
+@export var wave_banner_color := Color("ffd34d")
+@export var final_wave_banner_color := Color("ff3b3b")
+
+@export var clear_banner_text := "WAVE %d CLEARED"   # keep the %d
+@export var clear_banner_time := 1.2
+@export var clear_banner_color := Color("7dff8a")
+
+
 @export var banner_font : Font
 @export var pocket_clearance := 100.0
 @export var min_spawning_distance := 300.0
@@ -20,7 +32,7 @@ extends Node2D
 
 @export var max_enemies := 40
 
-@export var final_wave := 11
+@export var final_wave := 2
 @export var final_max_enemies := 40
 
 var wave := 0
@@ -45,10 +57,10 @@ func _process(_delta: float) -> void:
 		Events.wave_cleared.emit(wave)
 		if wave >= final_wave:
 			RunState.end_run(true)
-		elif wave == final_wave -1:
+		elif wave == final_wave - 1:
 			_fake_victory()
 		else:
-			upgrade_menu.open()
+			_finish_wave()
 
 
 func _start_next_wave() -> void:
@@ -57,6 +69,8 @@ func _start_next_wave() -> void:
 	wave += 1
 	RunState.wave = wave
 	Events.wave_started.emit(wave)
+	_show_wave_banner()
+	await get_tree().create_timer(0.8, false).timeout
 	var cap := final_max_enemies if wave >= final_wave else max_enemies
 	for data in _build_wave(wave):
 		while get_tree().get_nodes_in_group("enemy").size() >= cap:
@@ -101,7 +115,7 @@ func _random_spawn_point() -> Vector2:
 		if not _is_clear_of_bumpers(p, bumpers):
 			continue
 		var near_pocket := false
-		for pocket in get_tree().get_nodes_in_group("pocket"):
+		for pocket in get_tree().get_nodes_in_group("pockets"):
 			if p.distance_to((pocket as Node2D).global_position) < pocket_clearance:
 				near_pocket = true
 		if near_pocket:
@@ -119,11 +133,24 @@ func _is_clear_of_bumpers(p: Vector2, bumpers: Array[Node]) -> bool:
 	return true
 
 
+func _show_wave_banner() -> void:
+	var is_final := wave >= final_wave
+	var text := final_wave_banner_text if is_final else wave_banner_text % wave
+	var color := final_wave_banner_color if is_final else wave_banner_color
+	RunState.banner(text, wave_banner_time, color, banner_font)
+
+
 func _fake_victory() -> void:
 	for i in tease_lines.size():
 		Audio.play(["fanfare", "scratch", "eleven"][mini(i, 2)])
-		RunState.banner(tease_lines[i], tease_hold_times[i], tease_colors[i])
+		RunState.banner(tease_lines[i], tease_hold_times[i], tease_colors[i], banner_font)
 		if i == tease_lines.size() - 1:
 			Crank.lock_overdrive()
 		await get_tree().create_timer(tease_hold_times[i], false).timeout
 	_start_next_wave()
+
+
+func _finish_wave() -> void:
+	RunState.banner(clear_banner_text % wave, clear_banner_time, clear_banner_color, banner_font)
+	await get_tree().create_timer(clear_banner_time, false).timeout
+	upgrade_menu.open()

@@ -51,7 +51,7 @@ metadata/_custom_type_script = "uid://bsr1j0vrxk5on"
 [sub_resource type="Resource" id="Resource_cj31g"]
 script = ExtResource("3_m5u0p")
 enemy = ExtResource("3_pu1r8")
-first_wave = 8
+first_wave = 7
 base_count = 4
 per_wave = 0.5
 metadata/_custom_type_script = "uid://bsr1j0vrxk5on"

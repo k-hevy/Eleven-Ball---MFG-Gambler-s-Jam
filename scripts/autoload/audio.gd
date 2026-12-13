@@ -143,6 +143,8 @@ func _free_player() -> AudioStreamPlayer2D:
 
 
 func _process(_delta: float) -> void:
+	var paused := get_tree().paused
 	for p in _loops.values():
+		p.stream_paused = paused          # freezes the loop and resumes it where it was
 		if p.has_meta("on"):
 			p.global_position = _listener_pos()

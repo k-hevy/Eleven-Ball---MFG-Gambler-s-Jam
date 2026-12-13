@@ -65,6 +65,14 @@ label_settings = SubResource("LabelSettings_yf5fn")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Subtitle2" type="Label" parent="VBoxContainer" unique_id=1366965569]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Best run: 0"
+label_settings = SubResource("LabelSettings_yf5fn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=1666358028]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2

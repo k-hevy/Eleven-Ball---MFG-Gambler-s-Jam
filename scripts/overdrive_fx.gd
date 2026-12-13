@@ -51,7 +51,7 @@ func _on_started() -> void:
 	set_process(true)
 	_fade_edges(1.0, fade_in)
 	if not Crank.permanent:
-		RunState.banner(banner_text,  banner_time, banner_color,)
+		RunState.banner(banner_text,  banner_time, banner_color, banner_font)
 
 
 func _on_ended() -> void:

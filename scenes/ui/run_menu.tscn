@@ -3,9 +3,15 @@
 [ext_resource type="Script" uid="uid://clw6p407so423" path="res://scripts/menu/run_menu.gd" id="1_jij3i"]
 [ext_resource type="PackedScene" uid="uid://ciwhfnchkvhep" path="res://scenes/ui/win_menu.tscn" id="2_7sh1c"]
 [ext_resource type="PackedScene" uid="uid://dkjhiqvxexqub" path="res://scenes/ui/lose_menu.tscn" id="3_10xyu"]
+[ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="4_10xyu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cj31g"]
 font_size = 60
+outline_size = 8
+outline_color = Color(0.013301781, 0, 0.23724619, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.582)
+shadow_offset = Vector2(5, 5)
 
 [node name="RunMenu" type="CanvasLayer" unique_id=2028891975]
 script = ExtResource("1_jij3i")
@@ -22,3 +28,8 @@ text = "HHELLO?"
 label_settings = SubResource("LabelSettings_cj31g")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Wobble" type="Node" parent="Banner" unique_id=140365794]
+script = ExtResource("4_10xyu")
+scale_amount = 0.2
+metadata/_custom_type_script = "uid://bg6uud2tx4hyg"

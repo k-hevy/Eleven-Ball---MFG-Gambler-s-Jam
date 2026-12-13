@@ -24,6 +24,7 @@ func apply(u: UpgradeData) -> void:
 			player.health.add_max(int(u.amount))
 		UpgradeData.Stat.MOVE_FORCE:
 			player.move_force *= u.amount
+			player.max_walk_speed *= u.amount
 		UpgradeData.Stat.DASH_COOLDOWN:
 			player.dash_cooldown *= 1.0 - u.amount
 		UpgradeData.Stat.KNOCKBACK:

@@ -2,9 +2,14 @@ extends Node
 # Run-wide state and lifecycle. No UI lives here.
 
 signal score_changed(total: int)
-signal banner_requested(text: String, duration: float, color: Color)
+signal banner_requested(text: String, duration: float, color: Color, font: Font)
 signal run_ended(victory: bool)
 signal score_gained(amount: int)
+
+
+const SAVE_PATH := "user://save.cfg"
+var best_score := 0
+var new_best := false
 
 var resume_wave := 0        # waves already cleared; 0 = fresh run
 var wave_start_score := 0
@@ -20,6 +25,7 @@ var tutorial_seen := false
 
 
 func _ready() -> void:
+	_load_best()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Events.enemy_fell.connect(func(_p): _bump_chain(); knockouts += 1)
 	Events.enemy_hit.connect(func(_p, _s): _bump_chain())
@@ -27,15 +33,16 @@ func _ready() -> void:
 	Crank.changed.connect(func(v): if v <= Crank.MIN_VALUE: chain = 0)
 
 
-func add_score(base: int) -> void:
+func add_score(base: int) -> int:
 	var gained := int(base * Crank.score_multiplier())
 	score += gained
 	score_changed.emit(score)
 	score_gained.emit(gained)
+	return gained
 
 
-func banner(text: String, duration := 2.0, color := Color.WHITE) -> void:
-	banner_requested.emit(text, duration, color)
+func banner(text: String, duration := 2.0, color := Color.WHITE, font : Font = null) -> void:
+	banner_requested.emit(text, duration, color, font)
 
 
 func end_run(victory: bool) -> void:
@@ -45,6 +52,10 @@ func end_run(victory: bool) -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = true
 	resume_wave = 0 if victory else maxi(wave - 1, 0)
+	new_best = score > best_score
+	if new_best:
+		best_score = score
+		_save_best()
 	run_ended.emit(victory)
 
 
@@ -93,3 +104,16 @@ func kill_all_enemies() -> void:
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		if is_instance_valid(enemy):
 			enemy.queue_free()
+
+
+func _load_best() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) == OK:
+		best_score = int(cfg.get_value("scores", "best", 0))
+
+
+func _save_best() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SAVE_PATH)          # keeps any other saved values
+	cfg.set_value("scores", "best", best_score)
+	cfg.save(SAVE_PATH)

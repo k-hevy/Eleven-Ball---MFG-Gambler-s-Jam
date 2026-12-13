@@ -18,8 +18,11 @@
 [ext_resource type="PackedScene" uid="uid://bk8ta80a5y4ds" path="res://scenes/ui/pause_menu.tscn" id="12_8vbsj"]
 [ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="17_ow1aj"]
 [ext_resource type="PackedScene" uid="uid://dqgnkl3rhf658" path="res://scenes/ui/tutorial.tscn" id="18_6joey"]
+[ext_resource type="PackedScene" uid="uid://dil3osmpse0a2" path="res://scenes/ui/arena_decor.tscn" id="19_7wjmx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+friction = 0.0
+bounce = 0.3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7gw"]
 size = Vector2(1351, 511.5)
@@ -63,32 +66,6 @@ shape = SubResource("RectangleShape2D_g4v7s")
 position = Vector2(650, 921)
 shape = SubResource("RectangleShape2D_ug7gw")
 
-[node name="Pockets" type="Node2D" parent="." unique_id=645579139]
-position = Vector2(29, 30)
-
-[node name="TopLeft" parent="Pockets" unique_id=259806868 instance=ExtResource("3_olpmc")]
-position = Vector2(-13, -3)
-
-[node name="TopRight" parent="Pockets" unique_id=386089411 instance=ExtResource("3_olpmc")]
-position = Vector2(1231, 16)
-
-[node name="BottomRight" parent="Pockets" unique_id=1135309330 instance=ExtResource("3_olpmc")]
-position = Vector2(1250, 635)
-
-[node name="BottomLeft" parent="Pockets" unique_id=131693871 instance=ExtResource("3_olpmc")]
-position = Vector2(-10, 639)
-
-[node name="Player" parent="." unique_id=953388533 instance=ExtResource("1_e05a3")]
-position = Vector2(650, 347)
-
-[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=561454917]
-zoom = Vector2(1.5, 1.5)
-limit_left = 21
-limit_top = 24
-limit_right = 1284
-limit_bottom = 668
-script = ExtResource("4_dpxgc")
-
 [node name="Bumpers" type="Node2D" parent="." unique_id=1871120512]
 position = Vector2(643, 386)
 
@@ -122,14 +99,42 @@ bumper_png = ExtResource("8_6joey")
 
 [node name="Bumper6" parent="Bumpers" unique_id=1560736221 instance=ExtResource("8_oexds")]
 position = Vector2(197, -30)
-bumper_png = ExtResource("6_a43o1")
+bumper_png = ExtResource("7_ow1aj")
 
 [node name="WaveSpawner" parent="." unique_id=1262236334 node_paths=PackedStringArray("upgrade_menu", "arena_bounds", "enemies_root") instance=ExtResource("4_xdvfk")]
 upgrade_menu = NodePath("../UpgradeMenu")
 arena_bounds = NodePath("../ArenaBounds")
 enemies_root = NodePath("../Enemies")
 
+[node name="ArenaDecor" parent="." unique_id=2006822230 instance=ExtResource("19_7wjmx")]
+
+[node name="Pockets" type="Node2D" parent="." unique_id=645579139]
+position = Vector2(29, 30)
+
+[node name="TopLeft" parent="Pockets" unique_id=259806868 instance=ExtResource("3_olpmc")]
+position = Vector2(-13, -3)
+
+[node name="TopRight" parent="Pockets" unique_id=386089411 instance=ExtResource("3_olpmc")]
+position = Vector2(1231, 16)
+
+[node name="BottomRight" parent="Pockets" unique_id=1135309330 instance=ExtResource("3_olpmc")]
+position = Vector2(1250, 635)
+
+[node name="BottomLeft" parent="Pockets" unique_id=131693871 instance=ExtResource("3_olpmc")]
+position = Vector2(-10, 639)
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1872749728]
+
+[node name="Player" parent="." unique_id=953388533 instance=ExtResource("1_e05a3")]
+position = Vector2(650, 347)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=561454917]
+zoom = Vector2(1.5, 1.5)
+limit_left = 21
+limit_top = 24
+limit_right = 1284
+limit_bottom = 668
+script = ExtResource("4_dpxgc")
 
 [node name="Hud" parent="." unique_id=1960305 instance=ExtResource("5_7ft05")]
 
@@ -144,6 +149,8 @@ banner_color = Color(1.1901761, 0.39958805, 0.39958805, 0.69411767)
 
 [node name="PauseMenu" parent="." unique_id=31827418 instance=ExtResource("12_8vbsj")]
 
+[node name="Tutorial" parent="." unique_id=815421110 instance=ExtResource("18_6joey")]
+
 [node name="PopupSpawner" type="Node" parent="." unique_id=1132812255]
 script = ExtResource("10_41jku")
 color_ramp = SubResource("Gradient_6joey")
@@ -151,5 +158,3 @@ color_high = Color(0.881324, 0.93929756, 0.39204487, 1)
 outline_color = Color(0, 0, 0, 1)
 custom_font = ExtResource("17_ow1aj")
 metadata/_custom_type_script = "uid://csfb0sblhx88p"
-
-[node name="Tutorial" parent="." unique_id=815421110 instance=ExtResource("18_6joey")]

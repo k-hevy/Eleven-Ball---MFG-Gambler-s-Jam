@@ -17,13 +17,14 @@ enum State { IDLE, CHARGING, DASHING }
 @export_group("Movement")
 @export var move_force := 1200.0
 @export var charge_move_multiplier := 0.4
+@export var max_walk_speed := 400.0   # walking never pushes you past this; dashes and bumpers still can
 
 @export_group("Dash")
 @export var min_power := 600.0
 @export var max_power := 1800.0
 @export var charge_time := 0.6        # seconds to reach full charge
 @export var dash_duration := 0.25
-@export var dash_cooldown := 1.2
+@export var dash_cooldown := 2
 
 @export_group("Falling")
 @export var fall_sink_time := 0.55
@@ -71,7 +72,7 @@ func _physics_process(delta: float) -> void:
 	var was_cooling := _cooldown > 0.0
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if was_cooling and _cooldown <= 0.0:
-		Audio.play("dash_ready", 1.0, -8.0)
+		Audio.play("dash_charged", 1.0, -6.0)
 
 	match _state:
 		State.IDLE:
@@ -91,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	_last_speed = speed_now
 	Audio.set_loop("roll", speed_now > 80.0 and not _falling, remap(clampf(speed_now, 0.0, 1200.0), 0.0, 1200.0, 0.8, 1.5), -18.0)
 	
-	linear_velocity = linear_velocity.limit_length(2200.0)
+	linear_velocity = linear_velocity.limit_length(3200.0)
 	if not Rect2(-20, -20, 1340, 740).has_point(global_position):
 		global_position = global_position.clamp(Vector2(60, 60), Vector2(1240, 640))
 		linear_velocity *= 0.3	
@@ -106,13 +107,13 @@ func _move_input() -> Vector2:
 
 
 func _process_moving() -> void:
-	apply_central_force(move_force * _move_input())
+	_walk(1.0)
 	if _unpause_timer <= 0.0 and Input.is_action_just_pressed("dash") and _cooldown <= 0.0:
 		_enter_charging()
 
 
 func _process_charging(delta: float) -> void:
-	apply_central_force(move_force * _move_input() * charge_move_multiplier)
+	_walk(charge_move_multiplier)
 	_charge = minf(_charge + delta / charge_time, 1.0)
 	Audio.set_loop("charge", true, lerpf(0.8, 1.6, _charge), -8.0)
 	if Input.is_action_just_released("dash"):
@@ -220,3 +221,23 @@ func reset_after_menu() -> void:
 	_charge = 0.0
 	_unpause_timer = 0.12
 	Audio.set_loop("charge", false)
+
+
+func _walk(mult: float) -> void:
+	var input := _move_input()
+	if input == Vector2.ZERO:
+		return
+	# only add speed while we're below the cap in the direction we're steering,
+	# so after a dash you can still steer sideways and brake
+	if linear_velocity.dot(input.normalized()) < max_walk_speed:
+		apply_central_force(move_force * input * mult)
+
+
+func dash_ready_ratio() -> float:        # 0 = just used, 1 = ready
+	if _cooldown <= 0.0 or dash_cooldown <= 0.0:
+		return 1.0
+	return clampf(1.0 - _cooldown / dash_cooldown, 0.0, 1.0)
+
+
+func is_falling() -> bool:
+	return _falling

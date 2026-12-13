@@ -3,6 +3,7 @@ extends Control
 
 func _ready() -> void:
 	$ColorRect.modulate.a = 0.0
+	%Subtitle2.text = "Best Run: " + str(RunState.best_score)
 	if OS.has_feature("web"):
 		$VBox/QuitButton.hide()
 	for b in find_children("*", "Button"):

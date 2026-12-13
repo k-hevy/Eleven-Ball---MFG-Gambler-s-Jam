@@ -35,7 +35,8 @@ func _on_kick_body_entered(body: Node2D) -> void:
 	body.linear_velocity = away * maxf(kick, incoming * 1.1)
 	if body.is_in_group("enemy"):
 		Crank.add(crack_gain)
-		RunState.add_score(points)
+		var gained := RunState.add_score(points)
+		Events.bumper_scored.emit(global_position, gained)
 	Events.bumper_hit.emit(global_position)
 	_punch()
 

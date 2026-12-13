@@ -90,7 +90,6 @@ custom_minimum_size = Vector2(0, 460)
 layout_mode = 2
 
 [node name="HintLabel" type="Label" parent="Control/VBoxContainer" unique_id=104076036]
-modulate = Color(1, 1, 1, 0.5)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Press [p] to pause"

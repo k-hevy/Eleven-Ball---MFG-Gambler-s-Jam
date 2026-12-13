@@ -23,7 +23,6 @@ eyes_alert = ExtResource("3_yfy1v")
 eyes_dead = ExtResource("5_laf7f")
 behavior = SubResource("Resource_hlu42")
 display_name = "Exploder"
-color = Color(0.11742244, 0.04239355, 0.05774671, 1)
 radius = 20.0
 stun_time = 2.0
 max_walk_speed = 110.0

@@ -4,7 +4,7 @@ extends EnemyBehavior
 @export_file("*.tres") var adult_path := ""   # a path, not a direct reference (see note below)
 @export var grow_time := 5.0
 @export var warn_time := 2.0                  # last seconds: pulse + swell
-@export var max_generation := 3             # minis of generation >= this never grow
+@export var max_generation := 2          # minis of generation >= this never grow
 
 var _age := 0.0
 

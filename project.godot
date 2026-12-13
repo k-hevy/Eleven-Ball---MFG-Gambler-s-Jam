@@ -36,6 +36,8 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://cm2bet5kvdbmq"
+mouse_cursor/custom_image_hotspot=Vector2(25, 25)
 
 [file_customization]
 

@@ -3,14 +3,19 @@ extends RigidBody2D
 
 const LAUNCHED_SPEED := 250.0   # above this, the enemy can't steer
 const CRANK_SPEED := 300.0      # min speed for a collision to add crank
+const FLASH_SHADER := preload("res://shaders/flash.gdshader")
+const FLASH_TIME := 0.18
 
 @export var data: EnemyData
 @export var sink_time := 0.35
+
 
 @onready var shape : CollisionShape2D = $CollisionShape2D
 @onready var sprite : Sprite2D = $Body
 @onready var eyes : Eyes = $Body/Eyes
 
+var _flash_mat : ShaderMaterial
+var _flash := 0.0
 var _last_hit_ms := 0
 var _falling := false
 var behavior : EnemyBehavior
@@ -29,6 +34,10 @@ func _ready() -> void:
 	eyes.target = player
 	behavior = data.behavior.duplicate() if data.behavior else EnemyBehavior.new()
 	_apply_data()
+	_flash_mat = ShaderMaterial.new()      # one per enemy, so only the hit one flashes
+	_flash_mat.shader = FLASH_SHADER
+	sprite.material = _flash_mat
+		  # the dizzy stars from section 3
 
 
 
@@ -46,6 +55,12 @@ func _apply_data() -> void:
 	circle.radius = data.radius
 	shape.shape = circle
 	sprite.scale = Vector2.ONE * (data.radius * 2.0 / 117.0)
+
+
+func _process(delta: float) -> void:
+	if _flash > 0.0:
+		_flash = maxf(0.0, _flash - delta / FLASH_TIME)
+		_flash_mat.set_shader_parameter("flash", _flash)
 
 
 func _physics_process(delta: float) -> void:
@@ -93,8 +108,11 @@ func _on_body_entered(body: Node) -> void:
 		var s := clampf(linear_velocity.length() / 1800.0, 0.0, 1.0)
 		if s > 0.12:
 			Events.wall_hit.emit(global_position, s)
+		return
 
 	if body.is_in_group("player"):
+		if body is Player and (body as Player).is_dashing():
+			flash()
 		return
 	if body.is_in_group("enemy") and body.get_instance_id() < get_instance_id():
 		Audio.play("clack", randf_range(0.9, 1.2), -4.0, global_position)
@@ -105,8 +123,12 @@ func _on_body_entered(body: Node) -> void:
 	if linear_velocity.length() >= CRANK_SPEED:
 		Crank.add(data.crank_per_hit)
 	
+	behavior.on_hit(self, body, impact_speed)
+	
 	if body.is_in_group("enemy") and impact_speed >= SHAKE_MIN_SPEED and Time.get_ticks_msec() - _last_hit_ms > 150:
 		_last_hit_ms = Time.get_ticks_msec()
+		flash()
+		(body as Enemy).flash()
 		var strength := clampf((impact_speed - SHAKE_MIN_SPEED) / (SHAKE_MAX_SPEED - SHAKE_MIN_SPEED), 0.0, 1.0)
 		var hit_pos := (global_position + (body as Node2D).global_position) * 0.5
 		Events.enemy_hit.emit(hit_pos, strength)
@@ -134,3 +156,8 @@ func fall(hole := Vector2.INF) -> void:
 	RunState.add_score(data.points)
 	Events.enemy_fell.emit(global_position)
 	FallAnim.sink_and_free(self, hole, sink_time)
+
+
+func flash() -> void:
+	_flash = 1.0
+	_flash_mat.set_shader_parameter("flash", 1.0)
