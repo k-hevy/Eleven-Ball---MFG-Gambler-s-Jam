@@ -101,7 +101,8 @@ vertical_alignment = 2
 script = ExtResource("4_yte2n")
 angle_deg = 0.0
 scale_amount = 0.01
-phase = 15.0
+alert_angle_deg = 1.001
+alert_scale = 0.01
 metadata/_custom_type_script = "uid://bg6uud2tx4hyg"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

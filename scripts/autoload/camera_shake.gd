@@ -6,6 +6,7 @@ extends Camera2D
 
 @export var fall_hold_time := 0.8 # how long camera stays put after fall
 @export var follow_speed := 8.0    # how fast it catches back up
+var cinematic := false
 
 var trauma := 0.0
 var _hold_timer := 0.0

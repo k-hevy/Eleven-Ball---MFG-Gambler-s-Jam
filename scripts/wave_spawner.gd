@@ -35,6 +35,10 @@ extends Node2D
 @export var final_wave := 2
 @export var final_max_enemies := 40
 
+
+
+var _intro_frozen := false
+
 var wave := 0
 var spawning := false
 var waiting_for_pick := false
@@ -43,8 +47,9 @@ var waiting_for_pick := false
 func _ready() -> void:
 	Music.play_game()
 	wave = RunState.resume_wave
+	spawning = true            # blocks the "wave cleared" check during the start delay
 	if wave >= final_wave - 1:
-		Crank.lock_overdrive()   # wave 11 needs the permanent overdrive the tease normally sets
+		Crank.lock_overdrive()
 	upgrade_menu.picked.connect(_start_next_wave)
 	await get_tree().create_timer(1.0).timeout
 	await get_tree().create_timer(1.0, false).timeout
@@ -97,8 +102,11 @@ func _spawn(data : EnemyData) -> void:
 	enemy.data = data
 	enemy.setup(data)
 	enemy.global_position = _random_spawn_point()
+	enemy.drop_in = true
 	enemies_root.add_child(enemy)
-	Audio.play("spawn", randf_range(0.9, 1.2), -16.0, enemy.global_position)
+	Audio.play("spawn", randf_range(0.9, 1.2), -8.0, enemy.global_position)
+	if _intro_frozen:
+		_set_frozen(enemy, true)
 
 
 func _random_spawn_point() -> Vector2:
@@ -147,10 +155,60 @@ func _fake_victory() -> void:
 		if i == tease_lines.size() - 1:
 			Crank.lock_overdrive()
 		await get_tree().create_timer(tease_hold_times[i], false).timeout
-	_start_next_wave()
+	await _wave_11_intro()
 
 
 func _finish_wave() -> void:
 	RunState.banner(clear_banner_text % wave, clear_banner_time, clear_banner_color, banner_font)
 	await get_tree().create_timer(clear_banner_time, false).timeout
 	upgrade_menu.open()
+
+
+func _set_frozen(body: RigidBody2D, on: bool) -> void:
+	body.freeze = on
+	body.set_physics_process(not on)
+
+
+func _wave_11_intro() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	var cam := get_viewport().get_camera_2d()
+	var cz := player.get_node("ChargeZoom") as ChargeZoom
+	var center := arena_bounds.get_global_rect().get_center()
+
+	_intro_frozen = true
+	await Transition.fade_out()
+	_set_frozen(player, true)
+	player.global_position = center
+	player.linear_velocity = Vector2.ZERO
+	cam.cinematic = true
+	cz.enabled = false
+	cam.global_position = center
+	await Transition.fade_in()
+
+	var z := create_tween()                      # zoom out
+	z.tween_property(cam, "zoom", Vector2(1.0, 1.0), 0.8)
+	await z.finished
+
+	await _start_next_wave()                     # frozen enemies pop in
+	await get_tree().create_timer(0.6, false).timeout
+
+	var t := create_tween().set_parallel()       # back to player
+	t.tween_property(cam, "global_position", player.global_position, 0.7)
+	t.tween_property(cam, "zoom", Vector2(1.5, 1.5), 0.7)
+	await t.finished
+	cam.cinematic = false
+
+
+	for n in ["3", "2", "1"]:                    # countdown
+		RunState.banner(n, 0.8, Color("ffd34d"), banner_font)
+		Audio.play("countdown", 1.0 + 0.1 * (3 - n.to_int()))
+		await get_tree().create_timer(0.8, false).timeout
+	RunState.banner("GO!", 0.8, Color("ff3b3b"), banner_font)
+	Audio.play("zoom_in")
+	cz.base = cam.zoom
+	cz.enabled = true
+
+	_intro_frozen = false
+	_set_frozen(player, false)
+	for e in get_tree().get_nodes_in_group("enemy"):
+		_set_frozen(e, false)

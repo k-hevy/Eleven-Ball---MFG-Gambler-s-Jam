@@ -6,6 +6,9 @@ extends CanvasLayer
 @onready var score_label : Label = $Control/VBoxContainer/ScoreLabel
 @onready var hint_label : Label = $Control/VBoxContainer/HintLabel
 @onready var heart_label : HealthBar = $Control/VBoxContainer/Hearts
+@onready var hearts_wobble: Wobble = $Control/Wobble
+var _alert := 0.0
+var _alert_target := 0.0
 
 var display_value := 0.0  # smoothed, so the bar doesn't jump
 
@@ -29,6 +32,9 @@ func _process(delta: float) -> void:
 	bar.value = display_value * 100.0
 	
 	crank_label.text = ("OVERDRIVE ") if Crank.overdrive else "CRANK LEVEL"
+	_alert = lerpf(_alert, _alert_target, 1.0 - exp(-5.0 * delta))
+	hearts_wobble.alert = _alert
+	heart_label.modulate = Color.WHITE.lerp(Color(1.0, 0.45, 0.45), _alert)
 
 
 func on_crank_changed(_value: float) -> void:
@@ -41,6 +47,8 @@ func on_crank_changed(_value: float) -> void:
 
 func _update_hearts(hearts: int, max_health : int) -> void:
 	heart_label.set_health(hearts, max_health)
+	var ratio := float(hearts) / maxf(max_health, 1.0)
+	_alert_target = 1.0 if hearts <= 1 else (0.5 if ratio <= 0.4 else 0.0)
 
 
 

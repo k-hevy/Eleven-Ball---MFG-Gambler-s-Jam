@@ -4,9 +4,9 @@ extends Node
 # and enemies out in the corners fade into the background.
 # Stunned, flying and lunging enemies are always full brightness, so a threat is never hidden.
 
-@export var near_distance := 180.0          # full brightness inside this
+@export var near_distance := 200.0          # full brightness inside this
 @export var far_distance := 450.0           # darkest at this distance and beyond
-@export_range(0.2, 1.0) var min_brightness := 0.6
+@export_range(0.2, 1.0) var min_brightness := 0.4
 @export var smoothing := 8.0                # higher = snappier fades
 
 var _enemy : Enemy

@@ -24,7 +24,7 @@ enum State { IDLE, CHARGING, DASHING }
 @export var max_power := 1800.0
 @export var charge_time := 0.6        # seconds to reach full charge
 @export var dash_duration := 0.25
-@export var dash_cooldown := 2
+@export var dash_cooldown := 2.0
 
 @export_group("Falling")
 @export var fall_sink_time := 0.55
@@ -156,14 +156,14 @@ func _exit_dashing() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body.is_in_group("wall"):
-		var s := clampf(linear_velocity.length() / 1800.0, 0.0, 1.0)
-		if s > 0.12:
-			Events.wall_hit.emit(global_position, s)
-	if _state == State.DASHING and body.is_in_group("enemy") and body.can_hurt():
-		_hit_this_dash = true
-		Crank.add(1)
-		Events.enemy_hit.emit(body.global_position, clampf(_last_speed / max_power, 0.0, 1.0))
+	if _state == State.DASHING and body.is_in_group("enemy"):
+		var s := clampf(_last_speed / max_power, 0.0, 1.0)
+		if body.can_hurt():
+			_hit_this_dash = true
+			Crank.add(1)
+			Events.enemy_hit.emit(body.global_position, s)
+		else:
+			Audio.play("hit", randf_range(0.9, 1.1), -4.0 + 4.0 * s, body.global_position)   # sound only, no extra crank/shake
 
 
 func _knockback_from(source: Node2D, strength := 0.5) -> void:

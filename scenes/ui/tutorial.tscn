@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://tse8xokelvar" path="res://scripts/menu/tutorial.gd" id="1_k8r76"]
 [ext_resource type="FontFile" uid="uid://dulylh4mfyuhi" path="res://fonts/Pixelitta-Regular.ttf" id="2_xlqdv"]
-[ext_resource type="Texture2D" uid="uid://5su0muolepdd" path="res://art/enemies/charger.png" id="3_6e533"]
+[ext_resource type="Texture2D" uid="uid://2qo5f7hqeavb" path="res://art/objects/p1.png" id="3_nrihu"]
 [ext_resource type="Script" uid="uid://bg6uud2tx4hyg" path="res://scripts/components/wobble_component.gd" id="4_4de72"]
+[ext_resource type="Texture2D" uid="uid://y6khpgcugblo" path="res://art/objects/p2.png" id="4_egd42"]
+[ext_resource type="Texture2D" uid="uid://pn3rie5rnijy" path="res://art/objects/p3.png" id="5_ysljr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpsjj"]
 bg_color = Color(0.105882354, 0.09411765, 0.19607843, 1)
@@ -55,6 +57,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1238069584]
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1029325761]
 layout_mode = 2
@@ -76,8 +79,11 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page1" unique_id=1972886371]
+custom_minimum_size = Vector2(500, 350)
 layout_mode = 2
-texture = ExtResource("3_6e533")
+texture = ExtResource("3_nrihu")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page1" unique_id=447232487]
 layout_mode = 2
@@ -104,8 +110,11 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page2" unique_id=804322206]
+custom_minimum_size = Vector2(20, 350)
 layout_mode = 2
-texture = ExtResource("3_6e533")
+texture = ExtResource("4_egd42")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page2" unique_id=370726335]
 layout_mode = 2
@@ -131,9 +140,11 @@ layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="TextureRect" type="TextureRect" parent="Center/Panel/Margin/VBox/Pages/Page3" unique_id=559291207]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(500, 350)
 layout_mode = 2
-texture = ExtResource("3_6e533")
+texture = ExtResource("5_ysljr")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Pages/Page3" unique_id=1654293984]
 layout_mode = 2

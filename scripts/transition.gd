@@ -21,3 +21,12 @@ func reload() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	$AnimationPlayer.play("fade_in")
+
+
+func fade_out() -> void:
+	$AnimationPlayer.play("fade_out")
+	await $AnimationPlayer.animation_finished
+
+func fade_in() -> void:
+	$AnimationPlayer.play("fade_in")
+	await $AnimationPlayer.animation_finished

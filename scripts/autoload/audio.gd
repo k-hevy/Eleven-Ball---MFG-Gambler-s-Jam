@@ -6,14 +6,14 @@ extends Node
 const SFX_DIR := "res://audio/sfx/"
 const POOL_SIZE := 24
 const MIN_GAP := 0.04   # seconds between plays of the same key
-const GAPS := {"hit_big": 0.3, "hit": 0.1}   # seconds between plays of the same key
+const GAPS := {"hit_big": 0.15, "hit": 0.05}
+var attenuation := 0.8
 
 var _last_dial := 1.0
 var low_pitch := 0.8
 var high_pitch := 1.8
 var master_db := 0.0
 var max_distance := 1600.0   # silent at this distance from the player
-var attenuation := 1.3       # higher = quieter sooner
 var panning := 0.6           # 0 = no left/right panning
 
 var _streams := {}      # key -> Array[AudioStream]
@@ -30,7 +30,7 @@ func _ready() -> void:
 		_players.append(_make_player())
 
 	Events.wall_hit.connect(func(pos, s): play("wall", randf_range(0.9, 1.1), -14.0 + 12.0 * s, pos))
-	Events.enemy_hit.connect(func(pos, s): play("hit_big" if s > 0.8 else "hit", _crank_pitch(), -8.0 + 8.0 * s, pos))
+	Events.enemy_hit.connect(func(pos, s): play("hit_big" if s > 0.8 else "hit", _crank_pitch(), -4.0 + 4.0 * s, pos))
 	Events.bumper_hit.connect(func(pos): play("bumper", randf_range(0.9, 1.1), 0.0, pos))
 	Events.enemy_fell.connect(func(pos): play("fall", randf_range(0.95, 1.1), 0.0, pos))
 	Events.player_fell.connect(func(pos): play("fall", 0.8, 0.0, pos))

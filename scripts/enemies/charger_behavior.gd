@@ -9,6 +9,9 @@ enum State { CHASE, WINDUP, LUNGE }
 @export var lunge_speed := 800.0
 @export var cooldown := 1.5
 @export var line_length := 450.0
+const HEAD_LEN := 24.0
+const HEAD_HALF_W := 16.0
+var _head: Polygon2D
 
 var _state := State.CHASE
 var _t := 0.0
@@ -54,9 +57,15 @@ func _tick_windup(e : Enemy, delta : float) -> void:
 	# telegraph: pulsing red body, line turns white when the aim is locked
 	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.03)
 	e.sprite.modulate = e.data.color.lerp(Color.RED, pulse)
+	var tip := e.global_position + _dir * line_length
+	var base := tip - _dir * HEAD_LEN
 	_line.set_point_position(0, e.global_position)
-	_line.set_point_position(1, e.global_position + _dir * line_length)
-	_line.default_color = Color(1, 1, 1, 0.9) if locked else Color(1, 0.2, 0.2, 0.5)
+	_line.set_point_position(1, base)
+	_head.position = base
+	_head.rotation = _dir.angle()
+	var col := Color(1, 1, 1, 0.9) if locked else Color(1, 0.2, 0.2, 0.5)
+	_line.default_color = col
+	_head.color = col
 
 	if _t <= 0.0:
 		e.linear_velocity = _dir * lunge_speed
@@ -89,10 +98,14 @@ func _ensure_line(e : Enemy) -> void:
 		return
 	_line = Line2D.new()
 	_line.top_level = true
-	_line.width = 6.0
+	_line.width = 8.0
 	_line.z_index = -5
 	_line.add_point(Vector2.ZERO)
 	_line.add_point(Vector2.ZERO)
+	_head = Polygon2D.new()
+	_head.polygon = PackedVector2Array([
+		Vector2(HEAD_LEN, 0), Vector2(0, -HEAD_HALF_W), Vector2(0, HEAD_HALF_W)])
+	_line.add_child(_head)
 	e.add_child(_line)
 
 

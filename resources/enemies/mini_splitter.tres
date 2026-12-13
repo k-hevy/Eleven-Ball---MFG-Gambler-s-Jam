@@ -11,6 +11,8 @@
 [sub_resource type="Resource" id="Resource_h7yqw"]
 script = ExtResource("1_q315o")
 adult_path = "uid://ybepa1jau0al"
+grow_time = 8.0
+warn_time = 3.0
 metadata/_custom_type_script = "uid://w8bv8ovbnjg3"
 
 [resource]
@@ -22,11 +24,13 @@ eyes_hurt = ExtResource("4_ewhk4")
 eyes_dead = ExtResource("4_e8lke")
 behavior = SubResource("Resource_h7yqw")
 display_name = "mini_splitter"
-radius = 11.0
+radius = 12.0
 points = 20
 max_walk_speed = 140.0
+detection_range = 350.0
+bumper_avoid = 1.0
 mass = 0.3
-walk_force = 350.0
+walk_force = 300.0
 linear_damp = 0.6
 crank_per_hit = 0.2
 metadata/_custom_type_script = "uid://sxc4fltwtovq"

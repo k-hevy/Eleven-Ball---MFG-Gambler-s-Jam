@@ -29,6 +29,7 @@ extends Node
 @export var walk_full_speed := 220.0   # full walk animation at this speed
 @export var walk_fade_speed := 650.0   # above this, stretch takes over
 
+var spawn_stretch := 0.0   # >0 = tall and thin, <0 = squashed flat
 var _body : RigidBody2D
 var _target : Node2D
 var _effect := Transform2D.IDENTITY   # what this component applied last frame
@@ -92,7 +93,8 @@ func _process(delta: float) -> void:
 		(stretch * u.x * u + squash * w.x * w) * pop,
 		(stretch * u.y * u + squash * w.y * w) * pop,
 		Vector2.ZERO)
-	var new_effect := Transform2D(sway, Vector2.ZERO) * stretch_t
+	var spawn_t := Transform2D(Vector2(1.0 / (1.0 + spawn_stretch), 0.0), Vector2(0.0, 1.0 + spawn_stretch), Vector2.ZERO)
+	var new_effect := Transform2D(sway, Vector2.ZERO) * stretch_t * spawn_t
 
 	# strip last frame's effect to recover the current base size, then re-apply
 	var t := _target.transform

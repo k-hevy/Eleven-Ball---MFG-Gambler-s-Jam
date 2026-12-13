@@ -14,5 +14,7 @@ eyes_idle = ExtResource("3_0t2y0")
 eyes_angry = ExtResource("2_k00ia")
 eyes_hurt = ExtResource("3_k00ia")
 eyes_dead = ExtResource("3_sf8og")
+weave_angle = 40.0
+detection_range = 400.0
 linear_damp = 0.8
 metadata/_custom_type_script = "uid://sxc4fltwtovq"

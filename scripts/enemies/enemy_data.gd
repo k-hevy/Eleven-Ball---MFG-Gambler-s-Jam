@@ -23,6 +23,10 @@ extends Resource
 @export_group("behavior")
 @export var stun_time = 1.0
 @export var max_walk_speed := 120.0   # keep below LAUNCHED_SPEED (250)
+@export var weave_angle := 35.0    # degrees; 0 = straight line
+@export var weave_speed := 2.5
+@export var detection_range := 0.0   # 0 = always chases; otherwise wanders until you get this close
+@export var bumper_avoid := 0.0      # 0 = ignores bumpers, 1 = steers around them
 
 @export_group("physics")
 @export var mass := 0.5
@@ -31,6 +35,8 @@ extends Resource
 
 @export_group("Crank")
 @export var crank_per_hit := 0.5
+
+
 
 func eye_set() -> Dictionary:
 	return {&"idle": eyes_idle, &"angry": eyes_angry, &"hurt": eyes_hurt, &"alert": eyes_alert, &"dead": eyes_dead}
